@@ -105,8 +105,17 @@ function isActive(href: string): boolean {
         </svg>
       </button>
 
-      <a class="kll-nav__signin" href="/login">Iniciar sesión</a>
-      <a class="kll-nav__cta" href="/register">Empezar gratis</a>
+      {/* Estado SIN sesión (visible por defecto; un script lo oculta si hay sesión). */}
+      <span class="kll-nav__guest" data-auth-guest>
+        <a class="kll-nav__signin" href="/login">Iniciar sesión</a>
+        <a class="kll-nav__cta" href="/register">Empezar gratis</a>
+      </span>
+
+      {/* Estado CON sesión (oculto por defecto; el script lo muestra). */}
+      <span class="kll-nav__user" data-auth-user hidden>
+        <a class="kll-nav__link" href="/projects">Mis proyectos</a>
+        <button type="button" class="kll-nav__signout" data-signout>Cerrar sesión</button>
+      </span>
     </div>
   </div>
 </nav>
@@ -134,5 +143,40 @@ function isActive(href: string): boolean {
     });
   }
   setupThemeToggle();
+
+  // ── Estado de sesión en el nav ──────────────────────────────────────────
+  // Consulta la sesión en el cliente y alterna entre el bloque "invitado" y el
+  // bloque "usuario". Logout vía el cliente de Better Auth.
+  async function setupSession() {
+    const guest = document.querySelector('[data-auth-guest]');
+    const user = document.querySelector('[data-auth-user]');
+    if (!guest || !user) return;
+    try {
+      const res = await fetch('/api/auth/get-session', {
+        headers: { 'content-type': 'application/json' },
+        credentials: 'include',
+      });
+      const session = res.ok ? await res.json() : null;
+      const loggedIn = !!(session && session.user);
+      guest.toggleAttribute('hidden', loggedIn);
+      user.toggleAttribute('hidden', !loggedIn);
+    } catch {
+      // Si falla la consulta, mostramos el estado invitado por seguridad.
+      guest.removeAttribute('hidden');
+      user.setAttribute('hidden', '');
+    }
+
+    const signout = document.querySelector('[data-signout]');
+    if (signout && signout.getAttribute('data-bound') !== 'true') {
+      signout.setAttribute('data-bound', 'true');
+      signout.addEventListener('click', async () => {
+        const { authClient } = await import('../lib/auth/client');
+        await authClient.signOut();
+        window.location.href = '/';
+      });
+    }
+  }
+  setupSession();
+  document.addEventListener('astro:page-load', setupSession);
   document.addEventListener('astro:page-load', setupThemeToggle);
 </script>
