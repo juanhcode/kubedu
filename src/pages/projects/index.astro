@@ -1,7 +1,7 @@
 ---
-// Prerenderizado estático: página pública sin dependencia de sesión
-// (en modo server, por defecto sería SSR). Mantiene el coste bajo.
-export const prerender = true;
+// Página protegida: SSR (el middleware exige sesión en cada petición).
+// NO se prerenderiza, si no el middleware no podría protegerla.
+export const prerender = false;
 
 /**
  * projects/index.astro — Lista de proyectos (`/projects`).
