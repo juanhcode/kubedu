@@ -1,0 +1,164 @@
+---
+/**
+ * ModuleLayout.astro — Marco de página de un módulo dentro de un proyecto.
+ *
+ * Envuelve `BaseLayout` (reutilizando su `<head>`, estilos, `Nav` y footer) y
+ * añade el "marco de módulo" exigido por el Requisito 26.2: mientras el Student
+ * está dentro de un Project, se muestran de forma SIMULTÁNEA la barra de
+ * progreso, el indicador de "módulo actual" y las pestañas Teoría / Lab /
+ * Challenge. HTML estático (Requisitos 26.1, 26.4); la interactividad (tabs,
+ * progreso) la aportan `ModuleTabs.astro` y la isla `ProgressBar.tsx`.
+ *
+ * Resiliencia: este layout define únicamente el scaffold del módulo (cabecera
+ * con progreso + módulo actual, y una región de pestañas con slots por panel).
+ * NO importa estáticamente `ProgressBar.tsx` ni `ModuleTabs.astro` —que se
+ * implementan en paralelo (tareas 8.8 y 8.5)— para que el build siga pasando
+ * aunque todavía no existan. La página de módulo (tarea 9.4) compondrá esas
+ * piezas dentro de los slots `progress`, `teoria`, `lab` y `challenge`; si no
+ * se provee ninguna, el layout degrada a un marcador estático accesible.
+ *
+ * Slot por defecto: contenido del módulo (sin pestañas).
+ *
+ * Requisitos: 26.2 (progreso + módulo actual + pestañas simultáneos),
+ * 26.1 y 26.4 (estética y estructura HTML estática heredadas de BaseLayout).
+ */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  /** Título del módulo; alimenta `<title>` vía BaseLayout y la cabecera. */
+  title: string;
+  /** Descripción del módulo; alimenta `<meta name="description">`. */
+  description?: string;
+  /** Slug del proyecto al que pertenece el módulo (para el Progress_Tracker). */
+  projectSlug: string;
+  /** Slug del módulo actual. */
+  moduleSlug: string;
+  /** Título del proyecto, para contextualizar al Student dentro del Project. */
+  projectTitle?: string;
+  /** Posición del módulo en el proyecto (orden ascendente), si se conoce. */
+  moduleOrder?: number;
+  /** Nº total de módulos del proyecto, para el indicador "N de M". */
+  moduleCount?: number;
+}
+
+const {
+  title,
+  description,
+  projectSlug,
+  moduleSlug,
+  projectTitle,
+  moduleOrder,
+  moduleCount,
+} = Astro.props;
+
+// Indicador textual de "módulo actual": "Módulo N de M" cuando hay datos de
+// orden/total, o el título del módulo en caso contrario (Requisito 26.2).
+const positionLabel =
+  typeof moduleOrder === 'number' && typeof moduleCount === 'number'
+    ? `Módulo ${moduleOrder} de ${moduleCount}`
+    : typeof moduleOrder === 'number'
+      ? `Módulo ${moduleOrder}`
+      : null;
+
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="kll-module" data-project={projectSlug} data-module={moduleSlug}>
+    {/* Cabecera del marco: módulo actual + barra de progreso, simultáneos (Req 26.2) */}
+    <header class="kll-module__frame">
+      <div class="kll-module__meta">
+        {projectTitle && (
+          <a class="kll-module__project" href={`/projects/${projectSlug}`}>
+            {projectTitle}
+          </a>
+        )}
+        <h1 class="kll-module__title">{title}</h1>
+        {positionLabel && (
+          <p class="kll-module__current" aria-label="Módulo actual">
+            {positionLabel}
+          </p>
+        )}
+      </div>
+
+      {/*
+        Región de progreso. La página de módulo inyecta aquí la isla
+        `ProgressBar` (p. ej. `<ProgressBar slot="progress" projectSlug={...}
+        client:load />`). Si no se provee, se muestra un marcador estático
+        accesible para no romper el marco.
+      */}
+      <div class="kll-module__progress" aria-label="Progreso del proyecto">
+        <slot name="progress">
+          <p class="kll-module__progress-fallback">
+            El progreso del proyecto aparecerá aquí.
+          </p>
+        </slot>
+      </div>
+    </header>
+
+    {/* Contenido del módulo (sin pestañas: contenido continuo). */}
+    <div class="kll-module__content">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .kll-module {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-5);
+  }
+
+  /* Cabecera: módulo actual (izquierda) y progreso (derecha), simultáneos. */
+  .kll-module__frame {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--kll-space-4);
+    padding-bottom: var(--kll-space-4);
+    border-bottom: 1px solid var(--kll-border);
+  }
+
+  .kll-module__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-1);
+    min-width: 0;
+  }
+
+  .kll-module__project {
+    font-family: var(--kll-font-mono);
+    font-size: 0.85rem;
+    color: var(--kll-text-muted);
+  }
+
+  .kll-module__title {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .kll-module__current {
+    margin: 0;
+    font-family: var(--kll-font-mono);
+    font-size: 0.85rem;
+    color: var(--kll-accent);
+  }
+
+  .kll-module__progress {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+  }
+
+  .kll-module__progress-fallback {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--kll-text-muted);
+  }
+
+  .kll-module__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-4);
+  }
+</style>

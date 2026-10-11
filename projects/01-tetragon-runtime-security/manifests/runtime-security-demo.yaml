@@ -1,0 +1,94 @@
+# =============================================================================
+# Demo_Application: runtime-security-demo
+# =============================================================================
+# Un único Deployment con un contenedor que mantiene el Pod vivo (sleep) y
+# expone OCHO escenarios de runtime security ejecutables de forma INDEPENDIENTE
+# mediante `kubectl exec` sobre el script /opt/demo/scenarios.sh.
+#
+# El objetivo es generar eventos observables por Tetragon (Tetragon_Event) para
+# practicar la observación en tiempo de ejecución.
+#
+# -----------------------------------------------------------------------------
+# CORRECCIÓN TÉCNICA — ¿qué observa Tetragon y cuándo? (Requisito 18.1)
+# -----------------------------------------------------------------------------
+# Tetragon reporta `process_exec` y `process_exit` POR DEFECTO (sin ninguna
+# política). Es decir, cualquier binario que se ejecute dentro del Pod genera
+# estos eventos sin configuración extra.
+#
+# En cambio, la observación de ACCESO A FICHEROS y de RED NO ocurre por defecto:
+# requiere una TracingPolicy explícita (con selectores como `matchBinaries`,
+# `matchArgs` sobre paths como /etc/passwd, hooks de red, etc.).
+#
+# Mapa de los ocho escenarios (ver scenarios.sh para el detalle):
+#   1. Ejecutar un proceso (ls)      -> process_exec/process_exit   | POR DEFECTO
+#   2. Ejecutar una shell (/bin/sh)  -> process_exec (/bin/sh)       | POR DEFECTO
+#   3. Ejecutar curl <url>           -> process_exec + evento de red | exec: POR DEFECTO
+#                                                                     | red:  requiere TracingPolicy
+#   4. Leer un fichero (cat <f>)     -> acceso a fichero             | requiere TracingPolicy (file)
+#   5. Acceder a /etc/passwd         -> acceso a fichero (matchArgs) | requiere TracingPolicy (file)
+#   6. Crear un fichero (touch <f>)  -> acceso/escritura de fichero  | requiere TracingPolicy (file)
+#   7. Conexión de red (socket)      -> evento de red (connect)      | requiere TracingPolicy (network)
+#   8. Binario inesperado            -> process_exec                 | POR DEFECTO
+#
+# Resumen: los escenarios 1, 2, 3 (parte exec) y 8 producen eventos SIN política
+# (process_exec/process_exit). Los escenarios 4, 5, 6, 7 (y la parte de RED del 3)
+# sólo son observables si está aplicada la TracingPolicy correspondiente
+# (ver projects/01-tetragon-runtime-security/policies/).
+#
+# -----------------------------------------------------------------------------
+# SUPUESTO SOBRE LA IMAGEN
+# -----------------------------------------------------------------------------
+# Se usa `nicolaka/netshoot`, una imagen de troubleshooting ampliamente conocida
+# que incluye de forma realista las herramientas que necesitan los escenarios:
+#   - /bin/sh y /bin/bash   (shell)
+#   - cat, touch            (coreutils / busybox)
+#   - curl                  (cliente HTTP)
+#   - nc (netcat)           (abrir sockets de red para el escenario 7)
+# Si prefieres una imagen más minimalista, cualquier imagen basada en Debian/
+# Ubuntu/BusyBox sirve para los escenarios 1, 2, 4, 5, 6 y 8; pero `curl` (3) y
+# `nc` (7) habría que instalarlos o sustituirlos. netshoot evita ese paso.
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: runtime-security-demo
+  namespace: default
+  labels:
+    app: runtime-security-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: runtime-security-demo
+  template:
+    metadata:
+      labels:
+        # Label usado por las TracingPolicies (podSelector/matchLabels) y para
+        # localizar el Pod: `kubectl get pods -l app=runtime-security-demo`.
+        app: runtime-security-demo
+    spec:
+      containers:
+        - name: demo
+          image: nicolaka/netshoot:latest
+          # El contenedor no hace nada por sí mismo: se mantiene vivo con sleep
+          # para que el Student dispare cada escenario a demanda vía kubectl exec.
+          command: ["/bin/sh", "-c", "sleep infinity"]
+          # El script de escenarios se monta desde un ConfigMap en /opt/demo.
+          volumeMounts:
+            - name: scenarios
+              mountPath: /opt/demo
+          # Buenas prácticas mínimas: límites de recursos para un contenedor demo.
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+      volumes:
+        # El script scenarios.sh vive en un ConfigMap (ver scenarios-configmap.yaml)
+        # y se monta como fichero ejecutable dentro del Pod.
+        - name: scenarios
+          configMap:
+            name: runtime-security-demo-scenarios
+            defaultMode: 0755

@@ -1,0 +1,127 @@
+---
+/**
+ * AuthShell.astro — Marco visual compartido de las pantallas de autenticación
+ * (login, registro, recuperar contraseña). SOLO UI: no envía datos a ningún
+ * backend todavía.
+ *
+ * Centra una tarjeta sobre un fondo con un resplandor sutil (identidad "Lumen").
+ * El contenido del formulario llega por el <slot> por defecto; el pie opcional
+ * (enlaces de cambio de pantalla) por el slot "footer".
+ */
+interface Props {
+  /** Título grande de la tarjeta (p. ej. "Inicia sesión"). */
+  heading: string;
+  /** Subtítulo breve bajo el título. */
+  subheading?: string;
+}
+const { heading, subheading } = Astro.props;
+---
+
+<div class="auth">
+  <div class="auth__glow" aria-hidden="true"></div>
+
+  <section class="auth__card" aria-labelledby="auth-heading">
+    <a class="auth__brand" href="/">
+      <span class="auth__brand-mark" aria-hidden="true"></span>
+      Lumen
+    </a>
+
+    <header class="auth__header">
+      <h1 id="auth-heading" class="auth__heading">{heading}</h1>
+      {subheading && <p class="auth__subheading">{subheading}</p>}
+    </header>
+
+    <slot />
+
+    <div class="auth__footer">
+      <slot name="footer" />
+    </div>
+  </section>
+</div>
+
+<style>
+  .auth {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 8rem);
+    padding: var(--kll-space-5) var(--kll-space-3);
+    overflow: hidden;
+  }
+
+  .auth__glow {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 40rem;
+    height: 40rem;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle at center,
+      var(--kll-glow) 0%,
+      var(--kll-glow) 32%,
+      transparent 62%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .auth__card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-4);
+    padding: var(--kll-space-5) var(--kll-space-4);
+    background: var(--kll-bg-elevated);
+    border: 1px solid var(--kll-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px var(--kll-shadow);
+  }
+
+  .auth__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--kll-text);
+  }
+  .auth__brand:hover { text-decoration: none; }
+
+  .auth__brand-mark {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--kll-accent);
+    box-shadow: 0 0 10px 2px rgba(88, 166, 255, 0.6);
+  }
+
+  .auth__header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-1);
+  }
+
+  .auth__heading {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .auth__subheading {
+    margin: 0;
+    color: var(--kll-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .auth__footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--kll-text-muted);
+  }
+</style>

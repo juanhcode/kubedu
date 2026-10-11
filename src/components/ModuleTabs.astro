@@ -1,0 +1,230 @@
+---
+// ModuleTabs.astro
+//
+// Pestañas Teoría / Lab / Challenge que muestran el contenido de la pestaña
+// seleccionada sin recargar la página (Requisito 26.3). Es el componente de
+// pestañas que `ModuleLayout` integra en el marco de módulo (Requisito 26.2).
+//
+// El contenido de cada pestaña se provee mediante slots con nombre:
+//   - slot "teoria"
+//   - slot "lab"
+//   - slot "challenge"
+// Solo se renderizan las pestañas cuyo contenido se ha provisto; una pestaña
+// sin slot asociado no aparece.
+//
+// El estado (qué pestaña está activa) es local y se maneja con un `<script>`
+// de Astro (TS vanilla compilado, sin runtime de framework), coherente con el
+// resto de interacciones ligeras del proyecto (CodeBlock, SolutionReveal).
+//
+// Accesibilidad: implementa el patrón ARIA de pestañas —`role="tablist"`,
+// `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`,
+// navegación con flechas y `tabindex` itinerante (roving tabindex)—.
+
+interface TabDef {
+  /** Clave estable del slot y de los atributos `data`. */
+  key: 'teoria' | 'lab' | 'challenge';
+  /** Etiqueta visible de la pestaña. */
+  label: string;
+}
+
+// Orden canónico de las pestañas del módulo (Requisito 26.2/26.3).
+const ALL_TABS: TabDef[] = [
+  { key: 'teoria', label: 'Teoría' },
+  { key: 'lab', label: 'Lab' },
+  { key: 'challenge', label: 'Challenge' },
+];
+
+// Solo se renderizan las pestañas con contenido provisto por su slot.
+const tabs = ALL_TABS.filter((tab) => Astro.slots.has(tab.key));
+
+// Identificador único por instancia para evitar colisiones de `id` cuando
+// hay varios ModuleTabs en una misma página.
+const uid = `moduletabs-${Math.random().toString(36).slice(2, 10)}`;
+---
+
+{
+  tabs.length > 0 && (
+    <section class="module-tabs" data-module-tabs>
+      <div
+        class="module-tabs__tablist"
+        role="tablist"
+        aria-label="Secciones del módulo"
+      >
+        {tabs.map((tab, index) => (
+          <button
+            type="button"
+            class="module-tabs__tab"
+            role="tab"
+            id={`${uid}-tab-${tab.key}`}
+            aria-controls={`${uid}-panel-${tab.key}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-tab={tab.key}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {tabs.map((tab, index) => (
+        <div
+          class="module-tabs__panel"
+          role="tabpanel"
+          id={`${uid}-panel-${tab.key}`}
+          aria-labelledby={`${uid}-tab-${tab.key}`}
+          data-panel={tab.key}
+          hidden={index !== 0}
+          tabindex={0}
+        >
+          <slot name={tab.key} />
+        </div>
+      ))}
+    </section>
+  )
+}
+
+<style>
+  .module-tabs {
+    margin: 1.5rem 0;
+  }
+
+  .module-tabs__tablist {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid #30363d;
+  }
+
+  .module-tabs__tab {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0.6rem 1rem;
+    color: #8b949e;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      background 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .module-tabs__tab:hover {
+    color: #c9d1d9;
+    background: #161b22;
+  }
+
+  .module-tabs__tab:focus-visible {
+    outline: 2px solid #58a6ff;
+    outline-offset: -2px;
+  }
+
+  /* Pestaña activa: se integra visualmente con el panel inferior. */
+  .module-tabs__tab[aria-selected='true'] {
+    color: #e6edf3;
+    background: #0d1117;
+    border-color: #30363d;
+    border-bottom-color: #0d1117;
+  }
+
+  .module-tabs__panel {
+    padding: 1.25rem;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+
+  .module-tabs__panel:focus-visible {
+    outline: 2px solid #58a6ff;
+    outline-offset: -2px;
+  }
+
+  .module-tabs__panel[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  // Gestiona el estado local de las pestañas Teoría / Lab / Challenge sin
+  // recargar la página (Requisito 26.3). Script vanilla TS, sin framework.
+  //
+  // Implementa el patrón ARIA de pestañas con `tabindex` itinerante:
+  // la pestaña activa tiene `tabindex=0` y el resto `tabindex=-1`; las flechas
+  // mueven el foco entre pestañas y Home/End saltan a la primera/última.
+  function setupModuleTabs(): void {
+    const groups =
+      document.querySelectorAll<HTMLElement>('[data-module-tabs]');
+
+    groups.forEach((group) => {
+      if (group.dataset.tabsBound === 'true') return;
+      group.dataset.tabsBound = 'true';
+
+      const tabs = Array.from(
+        group.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+      );
+      const panels = Array.from(
+        group.querySelectorAll<HTMLElement>('[role="tabpanel"]')
+      );
+
+      function activate(key: string, focusTab: boolean): void {
+        tabs.forEach((tab) => {
+          const selected = tab.dataset.tab === key;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focusTab) tab.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== key;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        // Clic / toque: cambia la pestaña activa sin recargar.
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.tab;
+          if (key) activate(key, false);
+        });
+
+        // Navegación por teclado conforme al patrón ARIA de pestañas.
+        tab.addEventListener('keydown', (event: KeyboardEvent) => {
+          let nextIndex: number | null = null;
+
+          switch (event.key) {
+            case 'ArrowRight':
+            case 'ArrowDown':
+              nextIndex = (index + 1) % tabs.length;
+              break;
+            case 'ArrowLeft':
+            case 'ArrowUp':
+              nextIndex = (index - 1 + tabs.length) % tabs.length;
+              break;
+            case 'Home':
+              nextIndex = 0;
+              break;
+            case 'End':
+              nextIndex = tabs.length - 1;
+              break;
+            default:
+              return;
+          }
+
+          event.preventDefault();
+          const nextTab = tabs[nextIndex];
+          const key = nextTab?.dataset.tab;
+          if (key) activate(key, true);
+        });
+      });
+    });
+  }
+
+  setupModuleTabs();
+  // Re-vincula tras navegaciones del ClientRouter (View Transitions) si existe.
+  document.addEventListener('astro:page-load', setupModuleTabs);
+</script>

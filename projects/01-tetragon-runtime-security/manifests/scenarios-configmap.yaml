@@ -1,0 +1,188 @@
+# =============================================================================
+# ConfigMap: runtime-security-demo-scenarios
+# =============================================================================
+# Embebe el script scenarios.sh que implementa los OCHO escenarios de la
+# Demo_Application. El Deployment (runtime-security-demo.yaml) monta este
+# ConfigMap en /opt/demo con modo 0755 (ejecutable).
+#
+# Mantener sincronizado con manifests/scenarios.sh. Para regenerar este
+# ConfigMap a partir del script, puedes usar (en lugar de editar a mano):
+#   kubectl create configmap runtime-security-demo-scenarios \
+#     --from-file=scenarios.sh=manifests/scenarios.sh \
+#     --namespace default --dry-run=client -o yaml > manifests/scenarios-configmap.yaml
+#
+# CORRECCIÓN TÉCNICA (Requisito 18.1): Tetragon reporta process_exec/process_exit
+# POR DEFECTO. El acceso a ficheros (escenarios 4, 5, 6) y la red (escenario 7 y
+# la parte de red del 3) REQUIEREN una TracingPolicy explícita.
+# =============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: runtime-security-demo-scenarios
+  namespace: default
+  labels:
+    app: runtime-security-demo
+data:
+  scenarios.sh: |
+    #!/bin/sh
+    # =========================================================================
+    # scenarios.sh — Escenarios de la Demo_Application runtime-security-demo
+    # =========================================================================
+    # OCHO escenarios de runtime security, cada uno ejecutable de forma
+    # INDEPENDIENTE (Req 17.1), con confirmación observable de inicio/fin
+    # (Req 17.2) y produciendo al menos un Tetragon_Event (Req 17.3).
+    #
+    # Uso:  scenarios.sh <n|all|list>
+    #   kubectl exec deploy/runtime-security-demo -- /opt/demo/scenarios.sh 5
+    #
+    # CORRECCIÓN TÉCNICA (Req 18.1): Tetragon reporta process_exec/process_exit
+    # POR DEFECTO. Acceso a ficheros (4,5,6) y red (7 y parte del 3) REQUIEREN
+    # una TracingPolicy explícita.
+    # =========================================================================
+    set -u
+
+    start() {
+      echo "=========================================================="
+      echo ">>> [START] Escenario $1: $2"
+      echo "=========================================================="
+    }
+    end() {
+      echo "----------------------------------------------------------"
+      echo "<<< [END]   Escenario $1 completado"
+      echo "----------------------------------------------------------"
+      echo ""
+    }
+
+    # Escenario 1: proceso (ls) -> process_exec/process_exit [POR DEFECTO]
+    scenario_1() {
+      start 1 "Ejecutar un proceso (ls) -> process_exec/process_exit [POR DEFECTO]"
+      echo "Ejecutando: ls -la /"
+      ls -la /
+      end 1
+    }
+
+    # Escenario 2: shell /bin/sh -> process_exec (/bin/sh) [POR DEFECTO]
+    scenario_2() {
+      start 2 "Ejecutar una shell /bin/sh -> process_exec (/bin/sh) [POR DEFECTO]"
+      echo "Lanzando /bin/sh que imprime su propio binario y termina..."
+      /bin/sh -c 'echo "Soy una shell /bin/sh (PID $$), binario: $0"'
+      end 2
+    }
+
+    # Escenario 3: curl <url> -> process_exec [POR DEFECTO] + red [REQUIERE policy]
+    scenario_3() {
+      URL="${DEMO_URL:-http://example.com}"
+      start 3 "Ejecutar curl $URL -> process_exec [POR DEFECTO] + evento de red [REQUIERE policy]"
+      echo "NOTA: el process_exec de curl se ve sin policy; el evento de red (connect)"
+      echo "      sólo se observa con una TracingPolicy de red aplicada."
+      echo "Ejecutando: curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 10 $URL"
+      if command -v curl >/dev/null 2>&1; then
+        curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 10 "$URL" \
+          || echo "curl terminó con error (sin conectividad); el process_exec se registró igualmente."
+      else
+        echo "curl no está disponible; usa la imagen recomendada (nicolaka/netshoot)."
+      fi
+      end 3
+    }
+
+    # Escenario 4: cat <archivo> -> acceso a fichero [REQUIERE TracingPolicy file]
+    scenario_4() {
+      FILE="${DEMO_FILE:-/opt/demo/demo-file.txt}"
+      start 4 "Leer un fichero (cat $FILE) -> acceso a fichero [REQUIERE TracingPolicy file]"
+      echo "NOTA: Tetragon NO reporta accesos a fichero por defecto; necesitas una"
+      echo "      TracingPolicy de fichero aplicada para observar este evento."
+      if [ ! -f "$FILE" ]; then
+        echo "contenido de demostracion para el escenario 4" > "$FILE" 2>/dev/null \
+          || FILE=/etc/hostname
+      fi
+      echo "Ejecutando: cat $FILE"
+      cat "$FILE"
+      end 4
+    }
+
+    # Escenario 5: cat /etc/passwd -> acceso a fichero (matchArgs) [REQUIERE policy file]
+    scenario_5() {
+      start 5 "Acceder a /etc/passwd (cat /etc/passwd) -> acceso a fichero (matchArgs) [REQUIERE TracingPolicy file]"
+      echo "NOTA: caso tipico de deteccion por path concreto: una TracingPolicy"
+      echo "      con matchArgs apuntando a /etc/passwd lo observa."
+      echo "Ejecutando: cat /etc/passwd"
+      cat /etc/passwd
+      end 5
+    }
+
+    # Escenario 6: touch <archivo> -> escritura de fichero [REQUIERE TracingPolicy file]
+    scenario_6() {
+      FILE="${DEMO_NEW_FILE:-/tmp/runtime-security-demo-$(date +%s).txt}"
+      start 6 "Crear un fichero (touch $FILE) -> escritura de fichero [REQUIERE TracingPolicy file]"
+      echo "NOTA: la creacion/escritura de fichero solo es observable con una"
+      echo "      TracingPolicy de fichero aplicada."
+      echo "Ejecutando: touch $FILE"
+      touch "$FILE"
+      echo "Fichero creado:"
+      ls -l "$FILE"
+      end 6
+    }
+
+    # Escenario 7: socket a un host -> evento de red connect [REQUIERE policy network]
+    scenario_7() {
+      HOST="${DEMO_HOST:-example.com}"
+      PORT="${DEMO_PORT:-80}"
+      start 7 "Conexion de red (socket a $HOST:$PORT) -> evento de red connect [REQUIERE TracingPolicy network]"
+      echo "NOTA: Tetragon NO reporta conexiones de red por defecto; necesitas una"
+      echo "      TracingPolicy de red aplicada para observar el connect()."
+      echo "Abriendo socket TCP a $HOST:$PORT ..."
+      if command -v nc >/dev/null 2>&1; then
+        nc -w 5 -z "$HOST" "$PORT" \
+          && echo "Socket a $HOST:$PORT abierto (connect realizado)." \
+          || echo "No se pudo conectar a $HOST:$PORT; el intento de connect() se produjo igualmente."
+      elif command -v curl >/dev/null 2>&1; then
+        echo "nc no disponible; usando curl para generar el connect()."
+        curl -sS -o /dev/null --max-time 10 "http://$HOST:$PORT/" \
+          || echo "curl no pudo conectar; el connect() se intento igualmente."
+      else
+        echo "Ni nc ni curl disponibles; usa la imagen recomendada (nicolaka/netshoot)."
+      fi
+      end 7
+    }
+
+    # Escenario 8: binario inesperado -> process_exec [POR DEFECTO; bloqueo requiere policy]
+    scenario_8() {
+      start 8 "Binario inesperado -> process_exec [POR DEFECTO; el bloqueo requiere policy]"
+      echo "NOTA: el process_exec de un binario atipico se ve sin policy. Detectar"
+      echo "      'lo inesperado' o BLOQUEARLO si requiere una TracingPolicy."
+      if command -v nslookup >/dev/null 2>&1; then
+        echo "Ejecutando binario atipico: nslookup example.com"
+        nslookup example.com 2>&1 | head -n 5 || true
+      elif command -v nc >/dev/null 2>&1; then
+        echo "Ejecutando binario atipico: nc -h"
+        nc -h 2>&1 | head -n 3 || true
+      else
+        echo "Ejecutando binario atipico: id"
+        id
+      fi
+      end 8
+    }
+
+    usage() {
+      echo "Uso: scenarios.sh <n|all|list>  (escenarios 1..8)"
+      echo "Ej:  kubectl exec deploy/runtime-security-demo -- /opt/demo/scenarios.sh 5"
+    }
+
+    main() {
+      if [ "$#" -lt 1 ]; then usage; exit 2; fi
+      case "$1" in
+        1) scenario_1 ;;
+        2) scenario_2 ;;
+        3) scenario_3 ;;
+        4) scenario_4 ;;
+        5) scenario_5 ;;
+        6) scenario_6 ;;
+        7) scenario_7 ;;
+        8) scenario_8 ;;
+        all) scenario_1; scenario_2; scenario_3; scenario_4; scenario_5; scenario_6; scenario_7; scenario_8 ;;
+        list|-h|--help|help) usage ;;
+        *) echo "Escenario desconocido: '$1'" >&2; usage; exit 2 ;;
+      esac
+    }
+
+    main "$@"

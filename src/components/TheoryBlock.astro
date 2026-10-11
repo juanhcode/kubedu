@@ -1,0 +1,124 @@
+---
+// TheoryBlock.astro
+//
+// Renderiza la familia de bloques de teoría basados en texto del Content_Block:
+// `prose`, `heading` y `list` (Requisitos 28.1, 28.2). Recibe un único
+// `ContentBlock` tipado y, según su discriminante `type`, produce el elemento
+// HTML correspondiente con tipografía y espaciado consistentes con la paleta
+// oscura de la plataforma:
+//   - `prose`   → un párrafo <p>.
+//   - `heading` → <h2>/<h3>/<h4> según `level`.
+//   - `list`    → <ol> o <ul> según `ordered`, con sus `items`.
+//
+// El layout y la tipografía los controla la plataforma (no el autor del
+// contenido): este componente es la pieza del Content_Renderer para el texto
+// estructurado. Es HTML/CSS estático, sin JavaScript de cliente.
+//
+// Los tipos se importan de `src/lib/schema.ts` (no se duplican). Se estrecha la
+// unión `ContentBlock` a las tres variantes de teoría mediante `Extract`.
+import type { ContentBlock } from '../lib/schema';
+
+/** Subconjunto de `ContentBlock` que este componente sabe renderizar. */
+type TheoryContentBlock = Extract<
+  ContentBlock,
+  { type: 'prose' | 'heading' | 'list' }
+>;
+
+interface Props {
+  /** Bloque de teoría a renderizar (prose | heading | list). */
+  block: TheoryContentBlock;
+}
+
+const { block } = Astro.props;
+---
+
+{block.type === 'prose' && <p class="theory-block__prose">{block.text}</p>}
+
+{
+  block.type === 'heading' && block.level === 2 && (
+    <h2 class="theory-block__heading theory-block__heading--2">{block.text}</h2>
+  )
+}
+{
+  block.type === 'heading' && block.level === 3 && (
+    <h3 class="theory-block__heading theory-block__heading--3">{block.text}</h3>
+  )
+}
+{
+  block.type === 'heading' && block.level === 4 && (
+    <h4 class="theory-block__heading theory-block__heading--4">{block.text}</h4>
+  )
+}
+
+{
+  block.type === 'list' && block.ordered && (
+    <ol class="theory-block__list theory-block__list--ordered">
+      {block.items.map((item) => (
+        <li class="theory-block__item">{item}</li>
+      ))}
+    </ol>
+  )
+}
+{
+  block.type === 'list' && !block.ordered && (
+    <ul class="theory-block__list theory-block__list--unordered">
+      {block.items.map((item) => (
+        <li class="theory-block__item">{item}</li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  /* Prosa: ritmo de lectura cómodo sobre la paleta oscura. */
+  .theory-block__prose {
+    margin: 0 0 1rem;
+    color: var(--kll-text, #e6edf3);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* Subtítulos dentro de una sección: jerarquía visual clara entre niveles. */
+  .theory-block__heading {
+    color: var(--kll-text, #e6edf3);
+    line-height: 1.3;
+    font-weight: 600;
+    scroll-margin-top: 4rem;
+  }
+
+  .theory-block__heading--2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--kll-border, #30363d);
+  }
+
+  .theory-block__heading--3 {
+    margin: 1.75rem 0 0.6rem;
+    font-size: 1.25rem;
+  }
+
+  .theory-block__heading--4 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.05rem;
+    color: var(--kll-text-muted, #9da7b3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Listas ordenadas y no ordenadas con sangría e interlineado consistentes. */
+  .theory-block__list {
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+    color: var(--kll-text, #e6edf3);
+    line-height: 1.65;
+  }
+
+  .theory-block__item {
+    margin: 0.3rem 0;
+  }
+
+  .theory-block__item::marker {
+    color: var(--kll-accent, #58a6ff);
+  }
+</style>

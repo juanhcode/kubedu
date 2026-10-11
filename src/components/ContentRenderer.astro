@@ -1,0 +1,117 @@
+---
+/**
+ * ContentRenderer.astro
+ *
+ * Recorre un árbol de contenido tipado (`ContentBlock[]`) y delega el render de
+ * cada bloque en el componente dedicado según su discriminante `type`
+ * (Requisitos 8.3, 28.4, 28.5). Preserva el orden del arreglo: emite los bloques
+ * en la misma secuencia en la que llegan.
+ *
+ * Mapa de delegación (Req 28.4):
+ *   - `prose` | `heading` | `list` → `TheoryBlock.astro` (recibe el bloque).
+ *   - `command`   → `CommandBlock.astro` (command / explanation / expectedResult).
+ *   - `code`      → `CodeBlock.astro` (code / lang / explanation).
+ *   - `callout`   → `Callout.astro` (variant + text).
+ *   - `diagram`   → `DiagramRenderer.astro` (ver nota sobre Mermaid más abajo).
+ *   - `image`     → `ImageBlock.astro` (src / alt / caption).
+ *   - `techBadge` → `TechnologyBadge.astro` (category).
+ *
+ * CRÍTICO (Requisitos 8.3, 28.5): si un bloque trae un `type` NO reconocido
+ * (fuera de los nueve de `ContentBlockType`), se OMITE sin romper el render y se
+ * continúa con el resto, conservando el orden. El `switch` sobre `block.type`
+ * tiene un `default` que no renderiza nada (salvo un comentario HTML).
+ *
+ * Los tipos se importan de `src/lib/schema.ts` (no se duplican). Es HTML/CSS
+ * estático: este componente no añade JavaScript de cliente (el único JS proviene
+ * de componentes hoja como `CodeBlock`).
+ *
+ * ── Nota sobre `diagram` (Mermaid desde datos) ───────────────────────────────
+ * `DiagramRenderer` está pensado para envolver el SVG/`<img>` que produce
+ * `rehype-mermaid` en build sobre las vallas ```mermaid de Markdown/MDX (ver
+ * `astro.config.mjs`). Nuestro contenido ahora es dato (no Markdown), así que
+ * esa transformación de build NO se aplica a un bloque `diagram`. Para no romper
+ * el build y mantener la accesibilidad, se renderiza el código Mermaid dentro de
+ * un `<pre class="mermaid">` envuelto por el contenedor accesible de
+ * `DiagramRenderer` (con `alt` como etiqueta accesible y `caption` como leyenda).
+ * El `alt` SIEMPRE está presente (lo exige el esquema), de modo que el diagrama
+ * tiene una alternativa textual aunque el SVG no se genere. Para pintar el
+ * diagrama como gráfico habría que añadir una transformación en build sobre los
+ * datos o un runtime de Mermaid en cliente que procese `<pre class="mermaid">`;
+ * se prefiere este fallback accesible y con build verde a un build roto.
+ */
+import type { CodeLanguage } from 'astro';
+import type { ContentBlock } from '../lib/schema';
+import TheoryBlock from './TheoryBlock.astro';
+import CommandBlock from './CommandBlock.astro';
+import CodeBlock from './CodeBlock.astro';
+import Callout from './Callout.astro';
+import DiagramRenderer from './DiagramRenderer.astro';
+import ImageBlock from './ImageBlock.astro';
+import TechnologyBadge from './TechnologyBadge.astro';
+
+interface Props {
+  /** Árbol de contenido tipado a renderizar en orden. */
+  blocks: ContentBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((block) => {
+    switch (block.type) {
+      // Teoría basada en texto: prose, heading y list comparten renderer.
+      case 'prose':
+      case 'heading':
+      case 'list':
+        return <TheoryBlock block={block} />;
+
+      // Comando de terminal (Reqs 9.2–9.4, 10.3).
+      case 'command':
+        return (
+          <CommandBlock
+            command={block.command}
+            explanation={block.explanation}
+            expectedResult={block.expectedResult}
+          />
+        );
+
+      // Bloque de código resaltado con Shiki en build (Req 9.1).
+      case 'code':
+        return (
+          <CodeBlock
+            code={block.code}
+            lang={block.lang as CodeLanguage}
+            explanation={block.explanation}
+          />
+        );
+
+      // Alerta/nota en sus cuatro variantes (Req 28.2).
+      case 'callout':
+        return <Callout variant={block.variant} text={block.text} />;
+
+      // Diagrama Mermaid desde datos: fallback accesible con <pre class="mermaid">
+      // envuelto por el contenedor de DiagramRenderer (ver nota del encabezado).
+      case 'diagram':
+        return (
+          <DiagramRenderer label={block.alt} caption={block.caption}>
+            <pre class="mermaid">{block.mermaid}</pre>
+          </DiagramRenderer>
+        );
+
+      // Imagen con alt obligatorio y pie opcional (Req 28.2).
+      case 'image':
+        return (
+          <ImageBlock src={block.src} alt={block.alt} caption={block.caption} />
+        );
+
+      // Etiqueta de categoría tecnológica (Reqs 18.2, 18.3).
+      case 'techBadge':
+        return <TechnologyBadge category={block.category} />;
+
+      // Tipo no reconocido: se omite sin romper el render (Reqs 8.3, 28.5).
+      default:
+        return <>{/* ContentRenderer: bloque de tipo no reconocido, omitido. */}</>;
+    }
+  })
+}

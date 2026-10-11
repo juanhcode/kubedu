@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Build / artefactos de Astro
+dist/
+.astro/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Entorno
+.env
+.env.*
+.DS_Store
+
+# Terraform — estado y archivos locales (NO subir: contienen datos sensibles)
+infrastructure/**/.terraform/
+infrastructure/**/.terraform.lock.hcl
+infrastructure/**/terraform.tfstate
+infrastructure/**/terraform.tfstate.*
+infrastructure/**/*.tfplan
+infrastructure/**/crash.log
+
+# Editor
+.vscode/
+.idea/

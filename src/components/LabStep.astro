@@ -1,0 +1,141 @@
+---
+// LabStep.astro
+//
+// Renderiza un paso de laboratorio (LabStep) numerado (Requisitos 10.1, 10.3,
+// 28.2). Un `LabStep` es `{ instruction, commands: Command[], expectedResult? }`:
+//   - `instruction`    → el enunciado del paso.
+//   - `commands`       → cada comando se delega al componente existente
+//                        `CommandBlock.astro` (reutilizado tal cual), pasándole
+//                        `command`, `explanation` y `expectedResult`.
+//   - `expectedResult` → resultado esperado a nivel de paso (opcional), con el
+//                        mismo estilo que el "Resultado esperado" de
+//                        `CommandBlock` para coherencia visual.
+//
+// El índice `index` (0-based) se usa para mostrar el número de paso (1-based).
+// Es HTML/CSS estático salvo el script de copiado que ya trae `CommandBlock`.
+//
+// Los tipos se importan de `src/lib/schema.ts` (no se duplican).
+import type { LabStep } from '../lib/schema';
+import CommandBlock from './CommandBlock.astro';
+
+interface Props {
+  /** El paso de laboratorio a renderizar. */
+  step: LabStep;
+  /** Índice 0-based del paso dentro del lab; se muestra como número 1-based. */
+  index?: number;
+}
+
+const { step, index } = Astro.props;
+
+// Número de paso visible (1-based). Si no se pasa índice, se omite la numeración.
+const stepNumber = typeof index === 'number' ? index + 1 : undefined;
+---
+
+<section class="lab-step">
+  <div class="lab-step__header">
+    {
+      stepNumber !== undefined && (
+        <span class="lab-step__number" aria-hidden="true">
+          {stepNumber}
+        </span>
+      )
+    }
+    <p class="lab-step__instruction">{step.instruction}</p>
+  </div>
+
+  {
+    step.commands.length > 0 && (
+      <div class="lab-step__commands">
+        {step.commands.map((cmd) => (
+          <CommandBlock
+            command={cmd.command}
+            explanation={cmd.explanation}
+            expectedResult={cmd.expectedResult}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    step.expectedResult && (
+      <div class="lab-step__expected">
+        <p class="lab-step__expected-label">Resultado esperado</p>
+        <p class="lab-step__expected-text">{step.expectedResult}</p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .lab-step {
+    margin: 1.5rem 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    background: #161b22;
+  }
+
+  .lab-step__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  /* Marcador numérico circular del paso. */
+  .lab-step__number {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: #58a6ff;
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .lab-step__instruction {
+    margin: 0;
+    padding-top: 0.15rem;
+    color: #e6edf3;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .lab-step__commands {
+    margin-top: 0.75rem;
+  }
+
+  /* Resultado esperado a nivel de paso: mismo lenguaje visual que el de
+     CommandBlock (fondo verdoso, borde y etiqueta en verde). */
+  .lab-step__expected {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    background: #0d1a12;
+    border: 1px solid #238636;
+    border-radius: 8px;
+  }
+
+  .lab-step__expected-label {
+    margin: 0 0 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #3fb950;
+  }
+
+  .lab-step__expected-text {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #c9d1d9;
+  }
+</style>

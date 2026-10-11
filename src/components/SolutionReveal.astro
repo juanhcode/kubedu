@@ -1,0 +1,208 @@
+---
+// SolutionReveal.astro
+//
+// Oculta la solución de un challenge por defecto y la revela bajo demanda
+// (Requisitos 11.2, 11.3). La solución nunca se muestra de entrada: parte
+// colapsada y solo aparece cuando el Student pulsa el botón "Mostrar solución".
+//
+// Si el challenge no tiene una solución asociada, muestra el mensaje "la
+// solución no está disponible" (Requisito 11.5). La disponibilidad se resuelve
+// en tiempo de contenido/build mediante la prop `hasSolution` (derivada de la
+// relación challenge↔solution, `solutionSlug` opcional): el componente no
+// decide esto en el cliente.
+//
+// El contenido de la solución (explicación, errores comunes, YAML, etc.;
+// Requisitos 12.1, 12.2) se pasa por el slot por defecto, de modo que la página
+// de módulo compone la solución con `CodeBlock`/`CommandBlock` según convenga.
+//
+// Accesibilidad: el botón expone `aria-expanded` y controla la región revelada
+// vía `aria-controls`; la región usa el atributo `hidden` para quedar fuera del
+// árbol de accesibilidad mientras está oculta.
+//
+// El único JavaScript de cliente es el script de alternado (toggle). Es vanilla
+// TS, sin framework, idempotente, y se re-vincula tras las navegaciones del
+// ClientRouter (`astro:page-load`), igual que `CodeBlock`.
+
+interface Props {
+  /**
+   * Indica si el challenge tiene una solución asociada. Se resuelve en build a
+   * partir de la relación challenge↔solution (Requisito 11.5). Si es `false`,
+   * se muestra el mensaje de solución no disponible y no se renderiza el toggle.
+   */
+  hasSolution: boolean;
+}
+
+const { hasSolution } = Astro.props;
+
+// Identificador único para asociar el botón con su región revelable cuando hay
+// varios SolutionReveal en la misma página (p. ej. varios challenges).
+const regionId = `solution-${Math.random().toString(36).slice(2, 10)}`;
+---
+
+<section class="solution-reveal" data-solution-reveal>
+  {
+    hasSolution ? (
+      <>
+        <button
+          type="button"
+          class="solution-reveal__toggle"
+          data-solution-toggle
+          data-solution-target={regionId}
+          aria-expanded="false"
+          aria-controls={regionId}
+        >
+          <span class="solution-reveal__icon" aria-hidden="true" />
+          <span data-solution-label>Mostrar solución</span>
+        </button>
+
+        <div
+          id={regionId}
+          class="solution-reveal__body"
+          data-solution-body
+          hidden
+        >
+          <slot />
+        </div>
+      </>
+    ) : (
+      <p class="solution-reveal__unavailable" role="note">
+        La solución no está disponible.
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .solution-reveal {
+    margin: 1.5rem 0;
+    border: 1px solid var(--kll-border);
+    border-radius: 10px;
+    background: var(--kll-bg);
+    overflow: hidden;
+  }
+
+  .solution-reveal__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    color: var(--kll-text);
+    background: var(--kll-bg-elevated);
+    border: none;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .solution-reveal__toggle:hover {
+    background: var(--kll-hover);
+  }
+
+  .solution-reveal__toggle:focus-visible {
+    outline: 2px solid #58a6ff;
+    outline-offset: -2px;
+  }
+
+  /* Triángulo que rota al expandir, señal visual del estado abierto/cerrado. */
+  .solution-reveal__icon {
+    width: 0;
+    height: 0;
+    border-left: 0.4rem solid currentColor;
+    border-top: 0.3rem solid transparent;
+    border-bottom: 0.3rem solid transparent;
+    flex: none;
+    transition: transform 0.15s ease;
+  }
+
+  .solution-reveal__toggle[aria-expanded='true'] {
+    color: #3fb950;
+    border-bottom-color: var(--kll-border);
+  }
+
+  .solution-reveal__toggle[aria-expanded='true'] .solution-reveal__icon {
+    transform: rotate(90deg);
+  }
+
+  .solution-reveal__body {
+    padding: 0.9rem;
+    color: var(--kll-text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* El atributo `hidden` mantiene la región fuera de vista y del árbol de
+     accesibilidad mientras la solución no se ha revelado (Requisitos 11.2, 11.3). */
+  .solution-reveal__body[hidden] {
+    display: none;
+  }
+
+  /* Normaliza el margen superior del primer bloque dentro de la solución para
+     que no se sume al padding del contenedor. */
+  .solution-reveal__body > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .solution-reveal__body > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  /* Mensaje de solución no disponible (Requisito 11.5). */
+  .solution-reveal__unavailable {
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--kll-text-muted);
+  }
+</style>
+
+<script>
+  // Alterna la visibilidad de la solución bajo demanda (Requisitos 11.2, 11.3).
+  // Script vanilla TS, sin framework. Idempotente: no re-vincula un botón ya
+  // enlazado. Se ejecuta en el cliente para habilitar el revelado.
+  function setupSolutionToggles() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      '[data-solution-toggle]',
+    );
+
+    buttons.forEach((button) => {
+      if (button.dataset.solutionBound === 'true') return;
+      button.dataset.solutionBound = 'true';
+
+      button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-solution-target');
+        const body = targetId ? document.getElementById(targetId) : null;
+        if (!body) return;
+
+        const willExpand = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(willExpand));
+
+        if (willExpand) {
+          body.removeAttribute('hidden');
+        } else {
+          body.setAttribute('hidden', '');
+        }
+
+        const label = button.querySelector<HTMLElement>(
+          '[data-solution-label]',
+        );
+        if (label) {
+          label.textContent = willExpand
+            ? 'Ocultar solución'
+            : 'Mostrar solución';
+        }
+      });
+    });
+  }
+
+  setupSolutionToggles();
+  // Re-vincula tras navegaciones del ClientRouter (View Transitions) si existe.
+  document.addEventListener('astro:page-load', setupSolutionToggles);
+</script>

@@ -1,0 +1,64 @@
+# =============================================================================
+# TracingPolicy 03 — Detección de /bin/sh en Pods app=payment-api  [Requisito 16.4]
+# =============================================================================
+#
+# Propósito general:
+# Esta es la policy de DETECCIÓN del CHALLENGE FINAL. Hace observable la
+# ejecución de una shell `/bin/sh`, pero RESTRINGIDA exclusivamente a los Pods
+# del workload payment-api (label `app=payment-api`). Una API de pagos no debería
+# ejecutar jamás una shell interactiva: detectar ese `/bin/sh` revela el Pod que
+# exhibe el comportamiento inesperado. Recuerda que, por defecto, Tetragon solo
+# reporta `process_exec`/`process_exit`; esta TracingPolicy añade el filtrado y
+# el enfoque necesarios para aislar el evento relevante (Requisito 16.1 / 18.1).
+#
+# Cómo se aplica:
+#   kubectl apply -f 03-detect-sh-payment-api.yaml
+# Para retirarla:
+#   kubectl delete -f 03-detect-sh-payment-api.yaml
+#
+# Qué hace observable:
+# Genera un evento de Tetragon SOLO cuando un proceso dentro de un Pod etiquetado
+# `app=payment-api` ejecuta el binario `/bin/sh`. Aparece en `tetra getevents`
+# como un `process_exec` del binario `/bin/sh` asociado a ese Pod.
+#
+# Selectores usados (en orden) [Requisito 16.3]:
+#   1. podSelector   -> acota el ámbito a ciertos Pods de Kubernetes.
+#   2. matchLabels   -> dentro del podSelector, selecciona por el label app=payment-api.
+#   3. matchBinaries -> dentro de los selectores, exige que el binario sea /bin/sh.
+#   Esta policy COMBINA varios tipos de selector (podSelector/matchLabels +
+#   matchBinaries), por lo que se presenta DESPUÉS de las policies 01 y 02, que
+#   usan un único tipo de selector [Requisito 16.3].
+# =============================================================================
+
+# apiVersion del CRD de Tetragon que define el tipo TracingPolicy.
+apiVersion: cilium.io/v1alpha1
+# Tipo de recurso: TracingPolicy, el CRD que Tetragon reconoce para instalar hooks.
+kind: TracingPolicy
+# Metadatos del objeto de Kubernetes.
+metadata:
+  # Nombre identificativo de la policy dentro del clúster.
+  name: detect-sh-payment-api
+# Especificación del comportamiento a observar.
+spec:
+  # podSelector acota la policy a los Pods de Kubernetes que cumplan el filtro.
+  podSelector:
+    # matchLabels exige que el Pod tenga TODAS las etiquetas listadas.
+    matchLabels:
+      # Solo Pods con la etiqueta app=payment-api (el workload del challenge final).
+      app: payment-api
+  # Lista de kprobes: puntos de enganche sobre funciones del kernel.
+  kprobes:
+    # Enganchamos `sys_execve`, la syscall que ejecuta un nuevo programa.
+    - call: "sys_execve"
+      # syscall: true indica que el símbolo enganchado es una llamada al sistema.
+      syscall: true
+      # Selectores: filtran QUÉ ejecuciones generan un evento.
+      selectors:
+        # Un bloque de coincidencia dentro de la lista de selectores.
+        - matchBinaries:
+            # Operador: la ruta del binario ejecutado debe ser igual a un valor.
+            - operator: "In"
+              # Valores de binario a detectar.
+              values:
+                # Detectamos la ejecución de la shell POSIX `/bin/sh`.
+                - "/bin/sh"

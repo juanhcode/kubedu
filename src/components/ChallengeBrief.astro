@@ -1,0 +1,123 @@
+---
+// ChallengeBrief.astro
+//
+// Renderiza el enunciado estructurado de un challenge (ChallengeBrief;
+// Requisito 28.3). Un `ChallengeBrief` es
+// `{ objective, acceptanceCriteria[], deliverables[] }` y se muestra como una
+// tarjeta con tres secciones claramente separadas:
+//   - Objetivo (prominente, encabeza la tarjeta).
+//   - Criterios de aceptación (lista).
+//   - Entregables (lista; puede estar vacía, en cuyo caso no se renderiza).
+//
+// IMPORTANTE: esto es SOLO el enunciado del challenge. No incluye ni revela la
+// solución (la solución se compone aparte con `SolutionReveal`). Es HTML/CSS
+// estático, sin JavaScript de cliente.
+//
+// Los tipos se importan de `src/lib/schema.ts` (no se duplican).
+import type { ChallengeBrief } from '../lib/schema';
+
+interface Props {
+  /** El enunciado del challenge a renderizar. */
+  brief: ChallengeBrief;
+}
+
+const { brief } = Astro.props;
+---
+
+<section class="challenge-brief" aria-label="Enunciado del challenge">
+  <div class="challenge-brief__objective">
+    <p class="challenge-brief__eyebrow">Objetivo</p>
+    <p class="challenge-brief__objective-text">{brief.objective}</p>
+  </div>
+
+  <div class="challenge-brief__section">
+    <h3 class="challenge-brief__heading">Criterios de aceptación</h3>
+    <ul class="challenge-brief__list">
+      {
+        brief.acceptanceCriteria.map((criterion) => (
+          <li class="challenge-brief__item">{criterion}</li>
+        ))
+      }
+    </ul>
+  </div>
+
+  {
+    brief.deliverables.length > 0 && (
+      <div class="challenge-brief__section">
+        <h3 class="challenge-brief__heading">Entregables</h3>
+        <ul class="challenge-brief__list">
+          {brief.deliverables.map((deliverable) => (
+            <li class="challenge-brief__item">{deliverable}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .challenge-brief {
+    margin: 1.5rem 0;
+    border: 1px solid var(--kll-border);
+    border-radius: 10px;
+    background: var(--kll-bg-elevated);
+    overflow: hidden;
+  }
+
+  /* Objetivo destacado: encabeza la tarjeta con un acento azul lateral. */
+  .challenge-brief__objective {
+    padding: 1rem 1.1rem;
+    background: var(--kll-hover);
+    border-left: 4px solid var(--kll-accent);
+    border-bottom: 1px solid var(--kll-border);
+  }
+
+  .challenge-brief__eyebrow {
+    margin: 0 0 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #58a6ff;
+  }
+
+  .challenge-brief__objective-text {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--kll-text);
+  }
+
+  .challenge-brief__section {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .challenge-brief__section + .challenge-brief__section {
+    border-top: 1px solid var(--kll-border);
+  }
+
+  .challenge-brief__heading {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--kll-text-muted);
+  }
+
+  .challenge-brief__list {
+    margin: 0;
+    padding-left: 1.3rem;
+    color: var(--kll-text);
+    line-height: 1.6;
+  }
+
+  .challenge-brief__item {
+    margin: 0.3rem 0;
+  }
+
+  .challenge-brief__item::marker {
+    color: var(--kll-accent);
+  }
+</style>

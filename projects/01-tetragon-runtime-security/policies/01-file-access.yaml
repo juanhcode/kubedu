@@ -1,0 +1,63 @@
+# =============================================================================
+# TracingPolicy 01 — Acceso a fichero sensible (/etc/passwd)  [Requisito 16.4]
+# =============================================================================
+#
+# Propósito general:
+# Esta TracingPolicy hace OBSERVABLE el acceso al fichero sensible `/etc/passwd`.
+# Por defecto Tetragon reporta únicamente los eventos de proceso `process_exec`
+# y `process_exit` (Requisito 16.1 / 18.1). La observación de accesos a ficheros
+# NO ocurre de forma automática: hay que declararla explícitamente mediante una
+# TracingPolicy que enganche (hook) la syscall de apertura de ficheros. Eso es
+# justo lo que hace este manifiesto.
+#
+# Cómo se aplica:
+#   kubectl apply -f 01-file-access.yaml
+# Para retirarla:
+#   kubectl delete -f 01-file-access.yaml
+#
+# Qué hace observable:
+# Genera un evento de Tetragon cada vez que CUALQUIER proceso del clúster abre
+# el fichero `/etc/passwd`. El evento aparece en `tetra getevents` como una
+# llamada a la función enganchada (`sys_openat`) con el argumento del path.
+#
+# Selectores usados (en orden) [Requisito 16.3]:
+#   - matchArgs  (ÚNICO selector; esta es una policy de un solo tipo de selector,
+#                 por eso se presenta antes que la policy combinada 03).
+#   NO usa podSelector ni matchBinaries: aplica a todo el clúster y a cualquier
+#   binario, filtrando solo por el ARGUMENTO (el path del fichero).
+# =============================================================================
+
+# apiVersion del CRD de Tetragon que define el tipo TracingPolicy.
+apiVersion: cilium.io/v1alpha1
+# Tipo de recurso: TracingPolicy, el CRD que Tetragon reconoce para instalar hooks.
+kind: TracingPolicy
+# Metadatos del objeto de Kubernetes.
+metadata:
+  # Nombre identificativo de la policy dentro del clúster.
+  name: file-access-etc-passwd
+# Especificación del comportamiento a observar.
+spec:
+  # Lista de kprobes: puntos de enganche sobre funciones del kernel.
+  kprobes:
+    # Enganchamos `sys_openat`, la syscall que abre ficheros en Linux moderno.
+    - call: "sys_openat"
+      # syscall: true indica que el símbolo enganchado es una llamada al sistema.
+      syscall: true
+      # Declaración de los argumentos de la syscall que queremos capturar.
+      args:
+        # Argumento en el índice 1 de `openat`: el PATH del fichero a abrir.
+        - index: 1
+          # Tipo del argumento: cadena terminada en nulo (el nombre del fichero).
+          type: "string"
+      # Selectores: filtran QUÉ invocaciones generan un evento.
+      selectors:
+        # Un bloque de coincidencia dentro de la lista de selectores.
+        - matchArgs:
+            # Filtramos por el argumento capturado arriba (índice 1 = el path).
+            - index: 1
+              # Operador de comparación: igualdad exacta con alguno de los valores.
+              operator: "Equal"
+              # Valor exacto a detectar: el path del fichero sensible.
+              values:
+                # El fichero `/etc/passwd` contiene las cuentas de usuario del host.
+                - "/etc/passwd"

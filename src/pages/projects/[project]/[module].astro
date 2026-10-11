@@ -1,0 +1,534 @@
+---
+/**
+ * projects/[project]/[module].astro — Página de un módulo del proyecto.
+ *
+ * Ruta dinámica `/projects/[project]/[module]` (design: tabla de rutas). Se
+ * genera una página por cada módulo VÁLIDO de la colección `modules`
+ * (`getStaticPaths()` alimentado por `getCollection`), de modo que solo el
+ * contenido que cumple el esquema zod produce página (Requisito 1.6/8.4, nota
+ * de rutas del diseño). Mientras no exista contenido educativo (Fase D), la
+ * colección está vacía y no se genera ninguna página: `getStaticPaths` lo
+ * maneja devolviendo un array vacío y el build pasa igualmente.
+ *
+ * El módulo se renderiza dentro de `ModuleLayout` (marco de módulo: progreso +
+ * módulo actual + pestañas simultáneos, Requisito 26.2):
+ * - slot `progress`  → isla `ProgressBar` (porcentaje 0–100 del proyecto),
+ *   hidratada en cliente (Requisitos 23.3, 26.2).
+ * - slot `teoria`    → la "Teoría" del módulo (Requisitos 7.2, 7.3, 7.4, 9.1).
+ * - slot `lab`       → el laboratorio del módulo (Requisitos 9.2, 9.3, 10.3).
+ * - slot `challenge` → el/los challenge(s) del módulo (Requisitos 11.2, 11.3,
+ *   12.1, 12.2).
+ *
+ * CONTENIDO ESTRUCTURADO vs. LEGADO (tarea 32.4, Requisitos 28.1, 28.2, 28.3):
+ * cada pestaña prefiere el `body` tipado del módulo (añadido OPCIONAL en
+ * `content.config.ts`: `body?: { theory, lab, challenge? }`) y lo materializa
+ * con los componentes del Content_Renderer; si el `body` falta (o la parte
+ * concreta está vacía), cae al render Markdown/legado anterior. Así el build se
+ * mantiene verde ANTES de la migración de contenido (tarea 33), que poblará
+ * `body` en los 15 módulos:
+ * - Teoría   → `ContentRenderer` sobre `body.theory` si existe y no está vacío;
+ *   si no, el cuerpo Markdown/MDX (`<Content />`) de siempre.
+ * - Lab      → `LabStep` por cada paso de `body.lab` si existe y no está vacío;
+ *   si no, los `moduleLabs` legados vía `CommandBlock`.
+ * - Challenge→ `ChallengeBrief` sobre `body.challenge` si existe (más la
+ *   `SolutionReveal` del challenge asociado si procede); si no, los
+ *   `moduleChallenges` legados.
+ *
+ * El cambio de pestaña sin recargar lo aporta `ModuleTabs.astro`
+ * (Requisito 26.3). Las categorías tecnológicas del módulo se muestran con
+ * `TechnologyBadge` (Requisito 18.2); `hasSolution` se resuelve en build vía los
+ * helpers de `lib/content.ts` (Requisitos 11.2, 11.5).
+ *
+ * Requisitos: 7.2, 7.3, 7.4, 9.1, 9.2, 9.3, 11.2, 11.3, 12.1, 12.2, 26.2, 26.3,
+ * 28.1, 28.2, 28.3.
+ */
+import { getCollection, render } from 'astro:content';
+import ModuleLayout from '../../../layouts/ModuleLayout.astro';
+import CommandBlock from '../../../components/CommandBlock.astro';
+import SolutionReveal from '../../../components/SolutionReveal.astro';
+import TechnologyBadge from '../../../components/TechnologyBadge.astro';
+import ProgressBar from '../../../components/ProgressBar.tsx';
+// Componentes del Content_Renderer para el contenido estructurado (tarea 32.4,
+// Requisitos 28.1–28.3). Los tipos del `body` llegan ya tipados desde la
+// colección `modules` (schema en `lib/schema.ts`), por lo que no se duplican.
+import ContentRenderer from '../../../components/ContentRenderer.astro';
+import LabStep from '../../../components/LabStep.astro';
+import ChallengeBrief from '../../../components/ChallengeBrief.astro';
+import {
+  challengesForModule,
+  hasSolution,
+  modulesForProject,
+  resolveSolution,
+  type ChallengeLike,
+  type SolutionLike,
+} from '../../../lib/content';
+
+/**
+ * Genera una ruta por cada módulo válido. Se resuelven en build todas las
+ * relaciones que la página necesita (proyecto, labs, challenges, soluciones)
+ * para no tocar colecciones en el render del cuerpo.
+ *
+ * Si una colección está vacía (todavía no hay contenido, Fase D),
+ * `getCollection` devuelve `[]` y esta función devuelve `[]` sin error: no se
+ * genera ninguna página de módulo y el build pasa.
+ */
+export async function getStaticPaths() {
+  const [modules, projects, labs, challenges, solutions] = await Promise.all([
+    getCollection('modules'),
+    getCollection('projects'),
+    getCollection('labs'),
+    getCollection('challenges'),
+    getCollection('solutions'),
+  ]);
+
+  return modules.map((moduleEntry) => {
+    const data = moduleEntry.data;
+
+    // Proyecto al que pertenece el módulo (para título, total de módulos, etc.).
+    const project =
+      projects.find((p) => p.data.slug === data.projectSlug) ?? null;
+
+    // Total de módulos del proyecto: `moduleCount` declarado si hay proyecto;
+    // si no, el número real de módulos que apuntan a este `projectSlug`.
+    const projectModules = project
+      ? modulesForProject(project.data, modules.map((m) => m.data))
+      : modules
+          .filter((m) => m.data.projectSlug === data.projectSlug)
+          .map((m) => m.data);
+    const totalModules = project?.data.moduleCount ?? projectModules.length;
+
+    // Labs de este módulo (relación `moduleSlug`).
+    const moduleLabs = labs
+      .filter((lab) => lab.data.moduleSlug === data.slug)
+      .map((lab) => lab.data);
+
+    // Challenges de este módulo (relación `moduleSlug` + `challengeSlugs`), con
+    // la disponibilidad de solución resuelta en build (Requisitos 11.2, 11.5).
+    const challengeData = challenges.map((c) => c.data as ChallengeLike);
+    const solutionData = solutions.map((s) => s.data as SolutionLike);
+    const moduleChallenges = challengesForModule(
+      {
+        slug: data.slug,
+        projectSlug: data.projectSlug,
+        challengeSlugs: data.challengeSlugs,
+        sections: data.sections,
+        technologyCategory: data.technologyCategory,
+      },
+      challengeData,
+    ).map((challenge) => {
+      const solution = resolveSolution(challenge, solutionData);
+      const solutionEntry = solution
+        ? solutions.find((s) => s.data.slug === solution.slug)?.data ?? null
+        : null;
+      return {
+        slug: challenge.slug,
+        title:
+          challenges.find((c) => c.data.slug === challenge.slug)?.data.title ??
+          challenge.slug,
+        statement:
+          challenges.find((c) => c.data.slug === challenge.slug)?.data
+            .statement ?? '',
+        hasSolution: hasSolution(challenge, solutionData),
+        solution: solutionEntry,
+      };
+    });
+
+    // Módulos anterior y siguiente para la navegación al pie de la página.
+    const sortedModules = [...projectModules].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const currentIdx = sortedModules.findIndex((m) => m.slug === data.slug);
+    const prevModule = currentIdx > 0 ? sortedModules[currentIdx - 1] : null;
+    const nextModule = currentIdx < sortedModules.length - 1 ? sortedModules[currentIdx + 1] : null;
+
+    return {
+      params: {
+        project: data.projectSlug,
+        module: data.slug,
+      },
+      props: {
+        moduleEntry,
+        projectTitle: project?.data.title,
+        totalModules,
+        moduleLabs,
+        moduleChallenges,
+        prevModule: prevModule ? { slug: prevModule.slug, title: (prevModule as any).title ?? prevModule.slug } : null,
+        nextModule: nextModule ? { slug: nextModule.slug, title: (nextModule as any).title ?? nextModule.slug } : null,
+      },
+    };
+  });
+}
+
+const { moduleEntry, projectTitle, totalModules, moduleLabs, moduleChallenges, prevModule, nextModule } =
+  Astro.props;
+const data = moduleEntry.data;
+
+// Cuerpo Markdown/MDX del módulo (la "Teoría" legada), renderizado en build.
+// Solo se usa cuando el módulo NO trae contenido estructurado (`body`).
+const { Content } = await render(moduleEntry);
+
+// Contenido estructurado del módulo (tarea 32.4, Requisitos 28.1–28.3).
+// Mientras no exista `body` (migración, tarea 33), estas referencias son
+// `undefined` y cada pestaña cae al render Markdown/legado.
+const body = data.body;
+// ¿Hay teoría estructurada que renderizar? (array presente y no vacío.)
+const hasStructuredTheory = (body?.theory?.length ?? 0) > 0;
+// ¿Hay pasos de laboratorio estructurados? (array presente y no vacío.)
+const hasStructuredLab = (body?.lab?.length ?? 0) > 0;
+// ¿Hay enunciado de challenge estructurado? (ChallengeBrief opcional presente.)
+const structuredChallenge = body?.challenge;
+---
+
+<ModuleLayout
+  title={data.title}
+  description={data.objective}
+  projectSlug={data.projectSlug}
+  moduleSlug={data.slug}
+  projectTitle={projectTitle}
+  moduleOrder={data.order}
+  moduleCount={totalModules}
+>
+  {/* Barra de progreso del proyecto (isla Preact hidratada en cliente). */}
+  <ProgressBar
+    slot="progress"
+    client:load
+    projectSlug={data.projectSlug}
+    totalModules={totalModules}
+  />
+
+  {/* ── Objetivo + badges ──────────────────────────────────── */}
+  <header class="module-header">
+    <p class="module-header__objective">
+      <strong>Objetivo:</strong> {data.objective}
+    </p>
+    {data.technologyCategory.length > 0 && (
+      <div class="module-header__badges">
+        {data.technologyCategory.map((category) => (
+          <TechnologyBadge category={category} />
+        ))}
+      </div>
+    )}
+  </header>
+
+  {/* ── Teoría ──────────────────────────────────────────────── */}
+  <section class="module-section" aria-labelledby="section-teoria">
+    <h2 id="section-teoria" class="module-section__heading">
+      <span class="module-section__icon" aria-hidden="true">📖</span>
+      Teoría
+    </h2>
+    <div class="module-section__body">
+      {hasStructuredTheory ? (
+        <ContentRenderer blocks={body!.theory} />
+      ) : (
+        <Content />
+      )}
+    </div>
+  </section>
+
+  {/* ── Lab ─────────────────────────────────────────────────── */}
+  {(hasStructuredLab || moduleLabs.length > 0) && (
+    <section class="module-section" aria-labelledby="section-lab">
+      <h2 id="section-lab" class="module-section__heading">
+        <span class="module-section__icon" aria-hidden="true">🧪</span>
+        Lab
+      </h2>
+      <div class="module-section__body">
+        {hasStructuredLab ? (
+          body!.lab.map((step, i) => <LabStep step={step} index={i} />)
+        ) : (
+          moduleLabs.map((lab) => (
+            <section class="module-lab__item">
+              <h3 class="module-lab__title">{lab.title}</h3>
+              <CommandBlock command={lab.commands} expectedResult={lab.expectedResult} />
+            </section>
+          ))
+        )}
+      </div>
+    </section>
+  )}
+
+  {/* ── Challenge ───────────────────────────────────────────── */}
+  {(structuredChallenge || moduleChallenges.length > 0) && (
+    <section class="module-section" aria-labelledby="section-challenge">
+      <h2 id="section-challenge" class="module-section__heading">
+        <span class="module-section__icon" aria-hidden="true">🎯</span>
+        Challenge
+      </h2>
+      <div class="module-section__body">
+        {structuredChallenge ? (
+          <>
+            <ChallengeBrief brief={structuredChallenge} />
+            {moduleChallenges.map((challenge) => (
+              <SolutionReveal hasSolution={challenge.hasSolution}>
+                {challenge.solution && (
+                  <div class="module-challenge__solution">
+                    <CommandBlock
+                      command={challenge.solution.content}
+                      explanation={challenge.solution.explanation}
+                    />
+                    {challenge.solution.commonErrors.length > 0 && (
+                      <div class="module-challenge__errors">
+                        <p class="module-challenge__errors-title">Errores comunes</p>
+                        <ul>
+                          {challenge.solution.commonErrors.map((err) => <li>{err}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </SolutionReveal>
+            ))}
+          </>
+        ) : (
+          moduleChallenges.map((challenge) => (
+            <section class="module-challenge__item">
+              <h3 class="module-challenge__title">{challenge.title}</h3>
+              <p class="module-challenge__statement">{challenge.statement}</p>
+              <SolutionReveal hasSolution={challenge.hasSolution}>
+                {challenge.solution && (
+                  <div class="module-challenge__solution">
+                    <CommandBlock
+                      command={challenge.solution.content}
+                      explanation={challenge.solution.explanation}
+                    />
+                    {challenge.solution.commonErrors.length > 0 && (
+                      <div class="module-challenge__errors">
+                        <p class="module-challenge__errors-title">Errores comunes</p>
+                        <ul>
+                          {challenge.solution.commonErrors.map((err) => <li>{err}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </SolutionReveal>
+            </section>
+          ))
+        )}
+      </div>
+    </section>
+  )}
+
+  {/* ── Navegación entre módulos ────────────────────────────── */}
+  <nav class="module-nav" aria-label="Navegación entre módulos">
+    <div class="module-nav__inner">
+      {prevModule ? (
+        <a
+          class="module-nav__btn module-nav__btn--prev"
+          href={`/projects/${data.projectSlug}/${prevModule.slug}`}
+        >
+          <span class="module-nav__arrow" aria-hidden="true">←</span>
+          <span class="module-nav__label">
+            <span class="module-nav__hint">Módulo anterior</span>
+            <span class="module-nav__title">{prevModule.title}</span>
+          </span>
+        </a>
+      ) : (
+        <a
+          class="module-nav__btn module-nav__btn--prev module-nav__btn--back"
+          href={`/projects/${data.projectSlug}`}
+        >
+          <span class="module-nav__arrow" aria-hidden="true">←</span>
+          <span class="module-nav__label">
+            <span class="module-nav__hint">Volver al proyecto</span>
+            <span class="module-nav__title">Vista general</span>
+          </span>
+        </a>
+      )}
+
+      {nextModule ? (
+        <a
+          class="module-nav__btn module-nav__btn--next"
+          href={`/projects/${data.projectSlug}/${nextModule.slug}`}
+        >
+          <span class="module-nav__label">
+            <span class="module-nav__hint">Módulo siguiente</span>
+            <span class="module-nav__title">{nextModule.title}</span>
+          </span>
+          <span class="module-nav__arrow" aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <a
+          class="module-nav__btn module-nav__btn--next module-nav__btn--finish"
+          href={`/projects/${data.projectSlug}`}
+        >
+          <span class="module-nav__label">
+            <span class="module-nav__hint">¡Proyecto completado!</span>
+            <span class="module-nav__title">Volver al proyecto</span>
+          </span>
+          <span class="module-nav__arrow" aria-hidden="true">🎉</span>
+        </a>
+      )}
+    </div>
+  </nav>
+</ModuleLayout>
+
+<style>
+  /* ── Cabecera del módulo: objetivo + badges ──────────────── */
+  .module-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-2);
+    padding: var(--kll-space-3) var(--kll-space-4);
+    background: var(--kll-bg-elevated);
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius);
+  }
+
+  .module-header__objective {
+    margin: 0;
+    color: var(--kll-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .module-header__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kll-space-1);
+  }
+
+  /* ── Secciones del módulo (Teoría / Lab / Challenge) ─────── */
+  .module-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-3);
+  }
+
+  .module-section__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.3rem;
+    padding-bottom: var(--kll-space-2);
+    border-bottom: 2px solid var(--kll-border);
+  }
+
+  .module-section__icon {
+    font-size: 1.1rem;
+  }
+
+  .module-section__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-3);
+  }
+
+  /* ── Lab / Challenge internos ────────────────────────────── */
+  .module-lab__item,
+  .module-challenge__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-2);
+  }
+
+  .module-lab__title,
+  .module-challenge__title {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .module-challenge__statement {
+    margin: 0;
+    color: var(--kll-text-muted);
+    line-height: 1.6;
+  }
+
+  .module-challenge__errors {
+    margin-top: var(--kll-space-2);
+    font-size: 0.9rem;
+    color: var(--kll-text-muted);
+  }
+
+  .module-challenge__errors-title {
+    margin: 0 0 var(--kll-space-1);
+    font-weight: 600;
+  }
+
+  /* ── Navegación entre módulos ────────────────────────────── */
+  .module-nav {
+    margin-top: var(--kll-space-5);
+    padding-top: var(--kll-space-4);
+    border-top: 1px solid var(--kll-border);
+  }
+
+  .module-nav__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--kll-space-3);
+  }
+
+  @media (max-width: 560px) {
+    .module-nav__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .module-nav__btn {
+    display: flex;
+    align-items: center;
+    gap: var(--kll-space-2);
+    padding: var(--kll-space-3) var(--kll-space-4);
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius);
+    background: var(--kll-bg-elevated);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+    min-width: 0;
+  }
+
+  .module-nav__btn:hover,
+  .module-nav__btn:focus-visible {
+    border-color: var(--kll-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+  }
+
+  .module-nav__btn--next {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .module-nav__btn--finish {
+    border-color: #238636;
+    background: #0d1a12;
+  }
+
+  .module-nav__btn--finish:hover {
+    border-color: #3fb950;
+  }
+
+  .module-nav__arrow {
+    font-size: 1.2rem;
+    flex: none;
+    color: var(--kll-accent);
+  }
+
+  .module-nav__label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .module-nav__hint {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--kll-text-muted);
+  }
+
+  .module-nav__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--kll-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

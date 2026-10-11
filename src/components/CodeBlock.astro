@@ -1,0 +1,165 @@
+---
+// CodeBlock.astro
+//
+// Renderiza un bloque de código con resaltado de sintaxis Shiki según el
+// lenguaje declarado (Requisito 9.1). El resaltado lo produce el componente
+// `Code` de Astro en tiempo de build, de modo que no se envía JavaScript de
+// resaltado al cliente. El único JS de cliente es el script de "Copiar"
+// (Requisito 9.4). Opcionalmente admite una explicación asociada que describe
+// qué hace el código y qué debe observar el Student (Requisito 9.3).
+import { Code } from 'astro:components';
+import type { CodeLanguage } from 'astro';
+
+interface Props {
+  /** El código a mostrar y resaltar. */
+  code: string;
+  /** Lenguaje para el resaltado Shiki. Por defecto `plaintext`. */
+  lang?: CodeLanguage;
+  /** Explicación opcional: qué hace el código / qué observar. */
+  explanation?: string;
+}
+
+const { code, lang = 'plaintext', explanation } = Astro.props;
+
+// Identificador único para asociar el botón "Copiar" con su bloque concreto
+// cuando hay varios CodeBlock en la misma página.
+const blockId = `codeblock-${Math.random().toString(36).slice(2, 10)}`;
+---
+
+<figure class="code-block" data-code-block>
+  <div class="code-block__surface">
+    <button
+      type="button"
+      class="code-block__copy"
+      data-copy-button
+      data-copy-target={blockId}
+      aria-label="Copiar el código al portapapeles"
+    >
+      <span data-copy-label>Copiar</span>
+    </button>
+    <div class="code-block__code" id={blockId} data-copy-source>
+      <Code code={code} lang={lang} theme="github-dark" />
+    </div>
+  </div>
+
+  {
+    explanation && (
+      <figcaption class="code-block__explanation">{explanation}</figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .code-block {
+    margin: 1.25rem 0;
+  }
+
+  .code-block__surface {
+    position: relative;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0d1117;
+  }
+
+  .code-block__copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    font: inherit;
+    font-size: 0.8rem;
+    line-height: 1;
+    padding: 0.35rem 0.6rem;
+    color: #c9d1d9;
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .code-block__copy:hover {
+    background: #30363d;
+  }
+
+  .code-block__copy:focus-visible {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+  }
+
+  .code-block__copy[data-copied='true'] {
+    color: #3fb950;
+    border-color: #238636;
+  }
+
+  .code-block__code :global(pre.astro-code) {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  .code-block__explanation {
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #8b949e;
+    border-left: 3px solid #30363d;
+  }
+</style>
+
+<script>
+  // Copia al portapapeles el texto del bloque de código asociado (Requisito 9.4).
+  // Script vanilla TS, sin framework. Se ejecuta en el cliente para habilitar
+  // el botón "Copiar".
+  function setupCopyButtons() {
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>('[data-copy-button]');
+
+    buttons.forEach((button) => {
+      if (button.dataset.copyBound === 'true') return;
+      button.dataset.copyBound = 'true';
+
+      button.addEventListener('click', async () => {
+        const targetId = button.getAttribute('data-copy-target');
+        const source = targetId ? document.getElementById(targetId) : null;
+        const text = source?.textContent ?? '';
+        const label = button.querySelector<HTMLElement>('[data-copy-label]');
+
+        try {
+          await navigator.clipboard.writeText(text);
+          button.setAttribute('data-copied', 'true');
+          if (label) label.textContent = 'Copiado';
+        } catch {
+          // Fallback para navegadores sin Clipboard API disponible.
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'absolute';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            document.execCommand('copy');
+            button.setAttribute('data-copied', 'true');
+            if (label) label.textContent = 'Copiado';
+          } catch {
+            if (label) label.textContent = 'Error';
+          } finally {
+            document.body.removeChild(area);
+          }
+        }
+
+        window.setTimeout(() => {
+          button.removeAttribute('data-copied');
+          if (label) label.textContent = 'Copiar';
+        }, 2000);
+      });
+    });
+  }
+
+  setupCopyButtons();
+  // Re-vincula tras navegaciones del ClientRouter (View Transitions) si existe.
+  document.addEventListener('astro:page-load', setupCopyButtons);
+</script>

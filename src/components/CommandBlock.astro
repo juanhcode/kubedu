@@ -1,0 +1,139 @@
+---
+// CommandBlock.astro
+//
+// Variante de bloque para comandos de terminal con un estilo visual distinto
+// del texto explicativo (Requisito 9.2). Muestra el comando con un marco de
+// terminal, un botón "Copiar" que copia el contenido del comando al
+// portapapeles (Requisito 9.4), la explicación asociada de qué hace y qué
+// observar (Requisito 9.3) y, opcionalmente, el resultado esperado tras
+// ejecutarlo (Requisito 10.3).
+//
+// El resaltado lo produce `CodeBlock` (Shiki en build, sin JS de resaltado en
+// cliente); aquí se añade el cromado de terminal y la sección de resultado
+// esperado.
+import CodeBlock from './CodeBlock.astro';
+
+interface Props {
+  /** El comando de terminal a mostrar. */
+  command: string;
+  /** Explicación opcional: qué hace el comando / qué observar (Req 9.3). */
+  explanation?: string;
+  /** Resultado esperado tras ejecutar el comando (Req 10.3). */
+  expectedResult?: string;
+}
+
+const { command, explanation, expectedResult } = Astro.props;
+---
+
+<section class="command-block" data-command-block>
+  <div class="command-block__terminal">
+    <div class="command-block__chrome" aria-hidden="true">
+      <span class="command-block__dot command-block__dot--red"></span>
+      <span class="command-block__dot command-block__dot--amber"></span>
+      <span class="command-block__dot command-block__dot--green"></span>
+      <span class="command-block__title">terminal</span>
+    </div>
+    <div class="command-block__body">
+      <CodeBlock code={command} lang="bash" explanation={explanation} />
+    </div>
+  </div>
+
+  {
+    expectedResult && (
+      <div class="command-block__expected">
+        <p class="command-block__expected-label">Resultado esperado</p>
+        <p class="command-block__expected-text">{expectedResult}</p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .command-block {
+    margin: 1.5rem 0;
+  }
+
+  /* Estilo de terminal, visualmente distinto del texto explicativo (Req 9.2). */
+  .command-block__terminal {
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b0f14;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .command-block__chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+  }
+
+  .command-block__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .command-block__dot--red {
+    background: #ff5f56;
+  }
+  .command-block__dot--amber {
+    background: #ffbd2e;
+  }
+  .command-block__dot--green {
+    background: #27c93f;
+  }
+
+  .command-block__title {
+    margin-left: 0.5rem;
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: #8b949e;
+    text-transform: uppercase;
+  }
+
+  .command-block__body {
+    padding: 0.25rem 0.5rem;
+  }
+
+  /* El bloque de código interno ya trae su propio marco; dentro de la terminal
+     lo neutralizamos para que se integre sin doble borde. */
+  .command-block__body :global(.code-block) {
+    margin: 0.5rem 0;
+  }
+
+  .command-block__body :global(.code-block__surface) {
+    border: none;
+    background: transparent;
+  }
+
+  .command-block__expected {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    background: #0d1a12;
+    border: 1px solid #238636;
+    border-radius: 8px;
+  }
+
+  .command-block__expected-label {
+    margin: 0 0 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #3fb950;
+  }
+
+  .command-block__expected-text {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #c9d1d9;
+  }
+</style>

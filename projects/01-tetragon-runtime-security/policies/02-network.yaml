@@ -1,0 +1,52 @@
+# =============================================================================
+# TracingPolicy 02 — Actividad de red (conexiones TCP salientes)  [Requisito 16.4]
+# =============================================================================
+#
+# Propósito general:
+# Esta TracingPolicy hace OBSERVABLE la actividad de red, concretamente las
+# conexiones TCP que un proceso inicia (`tcp_connect`). Igual que con los
+# accesos a ficheros, Tetragon NO observa la red por defecto: solo reporta
+# `process_exec` y `process_exit` hasta que una TracingPolicy declara el hook
+# correspondiente (Requisito 16.1 / 18.1). Este manifiesto añade ese hook.
+#
+# Cómo se aplica:
+#   kubectl apply -f 02-network.yaml
+# Para retirarla:
+#   kubectl delete -f 02-network.yaml
+#
+# Qué hace observable:
+# Genera un evento de Tetragon cada vez que un proceso del clúster inicia una
+# conexión TCP (por ejemplo, un `curl` saliente). El evento aparece en
+# `tetra getevents` con el socket involucrado (familia, protocolo, dirección y
+# puerto de destino).
+#
+# Selectores usados (en orden) [Requisito 16.3]:
+#   - (ninguno) Esta policy no filtra por selectores: captura toda conexión TCP.
+#   Al no usar varios tipos de selector, sigue siendo una policy "simple" y se
+#   presenta antes que la policy combinada 03.
+# =============================================================================
+
+# apiVersion del CRD de Tetragon que define el tipo TracingPolicy.
+apiVersion: cilium.io/v1alpha1
+# Tipo de recurso: TracingPolicy, el CRD que Tetragon reconoce para instalar hooks.
+kind: TracingPolicy
+# Metadatos del objeto de Kubernetes.
+metadata:
+  # Nombre identificativo de la policy dentro del clúster.
+  name: network-tcp-connect
+# Especificación del comportamiento a observar.
+spec:
+  # Lista de kprobes: puntos de enganche sobre funciones del kernel.
+  kprobes:
+    # Enganchamos `tcp_connect`, la función del kernel que inicia una conexión TCP.
+    - call: "tcp_connect"
+      # syscall: false porque `tcp_connect` es una función interna del kernel,
+      # no una llamada al sistema directa.
+      syscall: false
+      # Declaración de los argumentos de la función que queremos capturar.
+      args:
+        # Argumento en el índice 0: el puntero al socket (`struct sock *`).
+        - index: 0
+          # Tipo `sock`: Tetragon lo decodifica a datos de red legibles
+          # (direcciones IP de origen/destino, puertos y protocolo).
+          type: "sock"

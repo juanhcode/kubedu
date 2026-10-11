@@ -1,0 +1,48 @@
+---
+// ImageBlock.astro
+//
+// Renderiza un bloque de imagen del Content_Block (Req 28.2) como una `<figure>`
+// responsive: la imagen escala al ancho disponible conservando su relación de
+// aspecto, con `alt` obligatorio por accesibilidad y un pie `<figcaption>`
+// opcional. Es HTML/CSS estático, sin JavaScript de cliente.
+interface Props {
+  /** Ruta/URL de la imagen (p. ej. un asset bajo `public/`). */
+  src: string;
+  /** Texto alternativo accesible, obligatorio. */
+  alt: string;
+  /** Pie de figura visible opcional. */
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="image-block">
+  <img class="image-block__img" src={src} alt={alt} loading="lazy" decoding="async" />
+  {caption && <figcaption class="image-block__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .image-block {
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+
+  /* Marco sobrio sobre la paleta oscura; la imagen nunca desborda el ancho. */
+  .image-block__img {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--kll-border, #30363d);
+    border-radius: 8px;
+    background: var(--kll-bg, #0d1117);
+  }
+
+  .image-block__caption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--kll-text-muted, #9da7b3);
+    text-align: center;
+  }
+</style>

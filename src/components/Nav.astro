@@ -1,0 +1,138 @@
+---
+/**
+ * Nav.astro — Navegación principal de la plataforma.
+ *
+ * Navegación estática entre Home (`/`), proyectos (`/projects`) y las páginas
+ * de módulo (`/projects/<project>/<module>`). HTML puro sin framework ni JS en
+ * el cliente (Requisitos 26.1, 26.4): el resaltado de la sección activa se
+ * calcula en build comparando con la ruta actual.
+ *
+ * Requisitos: 26.1, 26.4.
+ */
+
+interface Props {
+  /**
+   * Ruta de la página actual (p. ej. `Astro.url.pathname`). Se usa para marcar
+   * el enlace de la sección activa con `aria-current="page"`.
+   */
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+
+/**
+ * Normaliza una ruta eliminando la barra final (salvo la raíz) para comparar
+ * de forma estable `/projects` y `/projects/`.
+ */
+function normalize(path: string): string {
+  if (path.length > 1 && path.endsWith('/')) {
+    return path.slice(0, -1);
+  }
+  return path;
+}
+
+const current = normalize(currentPath);
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Proyectos' },
+];
+
+/**
+ * Un enlace está activo si su ruta coincide exactamente con la actual, o si la
+ * ruta actual es una subsección de ella (p. ej. `/projects/<project>/<module>`
+ * activa el enlace de "Proyectos"). La raíz solo se marca activa en coincidencia
+ * exacta para no activarse en todas las rutas.
+ */
+function isActive(href: string): boolean {
+  if (href === '/') {
+    return current === '/';
+  }
+  return current === href || current.startsWith(`${href}/`);
+}
+---
+
+<nav class="kll-nav" aria-label="Navegación principal">
+  <div class="kll-nav__inner">
+    <a class="kll-nav__brand" href="/">
+      <span class="kll-nav__brand-mark" aria-hidden="true"></span>
+      Lumen
+    </a>
+
+    <ul class="kll-nav__links">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              class="kll-nav__link"
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {/* Acciones de sesión, empujadas a la derecha (solo UI por ahora). */}
+    <div class="kll-nav__auth">
+      {/* Botón de cambio de tema claro/oscuro. */}
+      <button
+        type="button"
+        class="kll-theme-toggle"
+        data-theme-toggle
+        aria-label="Cambiar entre tema claro y oscuro"
+        title="Cambiar tema"
+      >
+        {/* Icono sol (visible en tema oscuro, invita a pasar a claro). */}
+        <svg class="kll-theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="12" y1="2.5" x2="12" y2="5" />
+            <line x1="12" y1="19" x2="12" y2="21.5" />
+            <line x1="2.5" y1="12" x2="5" y2="12" />
+            <line x1="19" y1="12" x2="21.5" y2="12" />
+            <line x1="5.1" y1="5.1" x2="6.8" y2="6.8" />
+            <line x1="17.2" y1="17.2" x2="18.9" y2="18.9" />
+            <line x1="5.1" y1="18.9" x2="6.8" y2="17.2" />
+            <line x1="17.2" y1="6.8" x2="18.9" y2="5.1" />
+          </g>
+        </svg>
+        {/* Icono luna (visible en tema claro, invita a pasar a oscuro). */}
+        <svg class="kll-theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a0.6 0.6 0 0 0-.82-.78A9 9 0 1 0 20.8 15.3a0.6 0.6 0 0 0-.8-.8z" />
+        </svg>
+      </button>
+
+      <a class="kll-nav__signin" href="/login">Iniciar sesión</a>
+      <a class="kll-nav__cta" href="/register">Empezar gratis</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Alterna el tema claro/oscuro y lo persiste en localStorage. El tema inicial
+  // ya lo aplica el script anti-flash del <head> de BaseLayout; aquí solo
+  // reaccionamos al clic del usuario.
+  function setupThemeToggle() {
+    const buttons = document.querySelectorAll('[data-theme-toggle]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.themeBound === 'true') return;
+      btn.dataset.themeBound = 'true';
+      btn.addEventListener('click', () => {
+        const root = document.documentElement;
+        const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('kll-theme', next);
+        } catch (e) {
+          /* almacenamiento no disponible: el cambio vale solo para esta sesión */
+        }
+      });
+    });
+  }
+  setupThemeToggle();
+  document.addEventListener('astro:page-load', setupThemeToggle);
+</script>

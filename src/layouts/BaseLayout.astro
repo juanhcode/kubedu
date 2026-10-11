@@ -1,0 +1,69 @@
+---
+/**
+ * BaseLayout.astro — Estructura HTML común de todas las páginas.
+ *
+ * Define el documento (`<head>` con charset, viewport, título y descripción),
+ * incluye los estilos globales y la navegación (`Nav`), y expone un `<slot />`
+ * para el contenido de cada página. HTML estático sin JS de framework
+ * (Requisitos 26.1, 26.4).
+ *
+ * Requisitos: 26.1, 26.4.
+ */
+import Nav from '../components/Nav.astro';
+import '../styles/global.css';
+
+interface Props {
+  /** Título de la página; se usa en `<title>`. */
+  title: string;
+  /** Descripción de la página; alimenta `<meta name="description">`. */
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Entorno de aprendizaje práctico y basado en proyectos para dominar el ecosistema Kubernetes y Docker: contenedores, orquestación, observabilidad, redes y seguridad.',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    {/*
+      Script anti-flash del tema: se ejecuta ANTES de pintar para aplicar el
+      tema guardado (o la preferencia del sistema) sin parpadeo. Sin este
+      bloque inline en el <head>, al cargar en modo claro se vería un
+      destello oscuro. Es la única excepción al "cero JS de framework".
+    */}
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('kll-theme');
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = stored || (prefersLight ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="kll-skip-link" href="#contenido">Saltar al contenido</a>
+    <Nav currentPath={currentPath} />
+    <main id="contenido" class="kll-main">
+      <slot />
+    </main>
+    <footer class="kll-footer">
+      <p>Lumen — aprende Docker y cloud native haciendo. Contenido estático, sin backend.</p>
+    </footer>
+  </body>
+</html>

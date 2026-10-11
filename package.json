@@ -1,0 +1,27 @@
+{
+  "name": "kubernetes-learning-lab",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Lumen — plataforma educativa de Docker y cloud native basada en proyectos, construida con Astro (SSG).",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.1",
+    "@astrojs/mdx": "^8.0.2",
+    "@astrojs/preact": "^6.0.5",
+    "astro": "^7.3.5",
+    "preact": "^10.29.8",
+    "rehype-mermaid": "^3.0.0"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2",
+    "playwright": "^1.63.0",
+    "vitest": "^5.0.2"
+  }
+}

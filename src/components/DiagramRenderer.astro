@@ -1,0 +1,68 @@
+---
+/**
+ * DiagramRenderer.astro
+ *
+ * Contenedor accesible y responsive para los diagramas de Mermaid.
+ *
+ * Mermaid se renderiza a SVG en build mediante `rehype-mermaid` sobre los
+ * bloques de código ```mermaid de las lecciones Markdown/MDX (ver
+ * `astro.config.mjs`, estrategia `img-svg`). Este componente NO ejecuta Mermaid:
+ * su responsabilidad es envolver el SVG/`<img>` ya generado —pasado por el slot
+ * por defecto— en una `<figure>` accesible y adaptable, aportando una etiqueta
+ * accesible y una leyenda opcional (Requisito 8.2 / "Componentes clave").
+ *
+ * No envía JavaScript al cliente: es HTML/CSS estático.
+ */
+interface Props {
+  /**
+   * Etiqueta accesible del diagrama, anunciada por lectores de pantalla.
+   * Describe de qué trata el diagrama (p. ej. "Flujo de eventos de Tetragon").
+   */
+  label: string;
+  /**
+   * Leyenda visible opcional bajo el diagrama. Si se omite, no se renderiza
+   * `<figcaption>`; la etiqueta accesible sigue estando disponible vía
+   * `aria-label`.
+   */
+  caption?: string;
+}
+
+const { label, caption } = Astro.props;
+---
+
+<figure class="diagram" role="group" aria-label={label}>
+  <div class="diagram__viewport">
+    <slot />
+  </div>
+  {caption && <figcaption class="diagram__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .diagram {
+    margin: 1.5rem 0;
+  }
+
+  /* Contenedor responsive: el diagrama nunca desborda el ancho disponible y
+     permite scroll horizontal en pantallas estrechas para diagramas anchos. */
+  .diagram__viewport {
+    max-width: 100%;
+    overflow-x: auto;
+    text-align: center;
+  }
+
+  /* El SVG/`<img>` generado por rehype-mermaid escala con el contenedor
+     conservando su relación de aspecto. */
+  .diagram__viewport :global(svg),
+  .diagram__viewport :global(img) {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .diagram__caption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #555;
+    text-align: center;
+  }
+</style>

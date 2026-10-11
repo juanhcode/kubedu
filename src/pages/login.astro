@@ -1,0 +1,44 @@
+---
+/**
+ * login.astro — Pantalla de inicio de sesión (SOLO UI).
+ *
+ * Botones de Google/GitHub, separador, y formulario email + contraseña.
+ * El formulario no envía a ningún backend todavía (autenticación pendiente).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthShell from '../components/auth/AuthShell.astro';
+import OAuthButtons from '../components/auth/OAuthButtons.astro';
+---
+
+<BaseLayout
+  title="Iniciar sesión — Lumen"
+  description="Accede a tu cuenta de Lumen para continuar aprendiendo."
+>
+  <AuthShell heading="Inicia sesión" subheading="Bienvenido de nuevo a Lumen">
+    <OAuthButtons action="Continuar con" />
+
+    <div class="auth-sep"><span>o con tu correo</span></div>
+
+    {/* SOLO UI: el formulario no envía datos todavía. */}
+    <form class="auth-form" onsubmit="return false">
+      <label class="auth-field">
+        <span class="auth-field__label">Correo electrónico</span>
+        <input class="auth-field__input" type="email" name="email" autocomplete="email" placeholder="tu@correo.com" required />
+      </label>
+
+      <label class="auth-field">
+        <span class="auth-field__label">
+          Contraseña
+          <a class="auth-field__aside" href="/forgot-password">¿La olvidaste?</a>
+        </span>
+        <input class="auth-field__input" type="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+      </label>
+
+      <button class="auth-submit" type="submit">Iniciar sesión</button>
+    </form>
+
+    <p slot="footer">
+      ¿No tienes cuenta? <a href="/register">Regístrate gratis</a>
+    </p>
+  </AuthShell>
+</BaseLayout>

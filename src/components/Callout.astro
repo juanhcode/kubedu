@@ -1,0 +1,121 @@
+---
+// Callout.astro
+//
+// Renderiza una alerta/nota del Content_Block en cuatro variantes (Req 28.2):
+// `info` (azul), `warning` (ámbar), `danger` (rojo) y `tip` (verde). Cada
+// variante tiene su propio color de acento e icono, y la nota se expone con
+// `role="note"` para que los lectores de pantalla la anuncien como contenido
+// auxiliar (accesibilidad).
+//
+// El texto puede llegar por la prop `text` (uso desde datos, p. ej. un bloque
+// `callout` del Content_Renderer) o por el <slot> por defecto (uso inline desde
+// una página/componente). Si se pasan ambos, se renderizan los dos; lo habitual
+// es usar solo uno. Es HTML/CSS estático, sin JavaScript de cliente.
+type Variant = 'info' | 'warning' | 'danger' | 'tip';
+
+interface Props {
+  /** Variante visual y semántica de la nota. */
+  variant: Variant;
+  /** Texto de la nota cuando se usa desde datos (opcional si se usa el slot). */
+  text?: string;
+}
+
+const { variant, text } = Astro.props;
+
+// Etiqueta accesible/visible y símbolo por variante. El icono es decorativo
+// (aria-hidden); la etiqueta aporta el significado en texto.
+const META: Record<Variant, { label: string; icon: string }> = {
+  info: { label: 'Información', icon: 'ℹ' },
+  warning: { label: 'Aviso', icon: '⚠' },
+  danger: { label: 'Peligro', icon: '✕' },
+  tip: { label: 'Consejo', icon: '💡' },
+};
+
+const { label, icon } = META[variant];
+---
+
+<aside class={`callout callout--${variant}`} role="note" aria-label={label}>
+  <span class="callout__icon" aria-hidden="true">{icon}</span>
+  <div class="callout__content">
+    <p class="callout__label">{label}</p>
+    {text && <p class="callout__text">{text}</p>}
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--callout-border);
+    border-left-width: 4px;
+    border-radius: 8px;
+    background: var(--callout-bg);
+    color: var(--kll-text, #e6edf3);
+  }
+
+  .callout__icon {
+    flex: none;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--callout-accent);
+  }
+
+  .callout__content {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .callout__label {
+    margin: 0 0 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--callout-accent);
+  }
+
+  .callout__text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Normaliza márgenes del contenido pasado por slot para alinearlo con el
+     texto de datos. */
+  .callout__content > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  /* ---- Variantes: color de acento + fondo + borde --------------------- */
+  /* info → azul (coherente con el acento de la plataforma). */
+  .callout--info {
+    --callout-accent: #58a6ff;
+    --callout-border: #1f6feb;
+    --callout-bg: #0d1b2e;
+  }
+
+  /* warning → ámbar. */
+  .callout--warning {
+    --callout-accent: #d29922;
+    --callout-border: #9e6a03;
+    --callout-bg: #211a0d;
+  }
+
+  /* danger → rojo. */
+  .callout--danger {
+    --callout-accent: #f85149;
+    --callout-border: #b62324;
+    --callout-bg: #2a1215;
+  }
+
+  /* tip → verde. */
+  .callout--tip {
+    --callout-accent: #3fb950;
+    --callout-border: #238636;
+    --callout-bg: #0d1a12;
+  }
+</style>

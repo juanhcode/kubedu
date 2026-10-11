@@ -1,0 +1,1217 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Crear el proyecto Astro con TypeScript e integraciones": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403728715
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403737838
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790405203540
+      }
+    ],
+    "1.2 Configurar el runner de tests y fast-check": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403728840
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790405207317
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790406137346
+      }
+    ],
+    "2. Checkpoint — El proyecto compila y los tests corren": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403728913
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502370
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928813405
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928854082
+      }
+    ],
+    "3.1 Definir enums y tipos base del contenido": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403728956
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790405208387
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790406138349
+      }
+    ],
+    "3.2 Definir las cinco content collections con glob loaders": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403728998
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790406145557
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502452
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928510714
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928788051
+      }
+    ],
+    "4.1 Implementar `lib/progress.ts` (lógica pura, sin DOM ni localStorage)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729063
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790406146942
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502489
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928512200
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928789389
+      }
+    ],
+    "4.6 Implementar `lib/storage.ts` (acceso a localStorage con fallback)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729097
+      },
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790406147934
+      },
+      {
+        "executionId": "f957e0f8-7706-46c8-b8aa-c6814aaf08e2",
+        "chatSessionId": "sess_b31abe1f-8c10-44e9-9cea-84bf113b3c90",
+        "timestamp": 1790928392954
+      },
+      {
+        "executionId": "f957e0f8-7706-46c8-b8aa-c6814aaf08e2",
+        "chatSessionId": "sess_b31abe1f-8c10-44e9-9cea-84bf113b3c90",
+        "timestamp": 1790928400934
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502532
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928513228
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928790369
+      }
+    ],
+    "5.1 Implementar `lib/learning-path.ts`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729147
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502575
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928874391
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928924392
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929110670
+      }
+    ],
+    "5.4 Implementar `lib/content.ts` (relaciones y validaciones de orden/estructura)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729188
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502615
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928875319
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928925644
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929112074
+      }
+    ],
+    "6. Checkpoint — Modelo de contenido y dominio validados": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729232
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502655
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929117512
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929158890
+      }
+    ],
+    "7.1 Implementar `BaseLayout.astro` y `Nav.astro`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729270
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502694
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929163799
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929431141
+      }
+    ],
+    "7.2 Implementar `ModuleLayout.astro`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729311
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502734
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929440134
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929592327
+      }
+    ],
+    "8.1 Implementar `CodeBlock.astro` y `CommandBlock.astro`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729347
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502774
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929172140
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929433573
+      }
+    ],
+    "8.3 Implementar `SolutionReveal.astro`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729393
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502814
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929441178
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929594526
+      }
+    ],
+    "8.5 Implementar `ModuleTabs.astro`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729429
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502875
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929442558
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929590918
+      }
+    ],
+    "8.7 Implementar `TechnologyBadge.astro` y `DiagramRenderer.astro`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729467
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502914
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929173184
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929432559
+      }
+    ],
+    "8.8 Implementar la isla Preact `ProgressBar.tsx`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729514
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502950
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929443441
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929590002
+      }
+    ],
+    "8.9 Implementar la isla Preact `LearningPathList.tsx`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729554
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928502991
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929444510
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929593777
+      }
+    ],
+    "9.1 Implementar `index.astro` (Home) y `404.astro`": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729595
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503025
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929600410
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929816443
+      }
+    ],
+    "9.2 Implementar `projects/index.astro` (lista de proyectos)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729637
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503064
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929601809
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929817808
+      }
+    ],
+    "9.3 Implementar `projects/[project]/index.astro` (página de proyecto)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729673
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503100
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929603253
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929818758
+      }
+    ],
+    "9.4 Implementar `projects/[project]/[module].astro` (página de módulo)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729716
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503143
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929604093
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929819941
+      }
+    ],
+    "10. Checkpoint — La plataforma renderiza con contenido de prueba mínimo": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729789
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503185
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929826488
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929995717
+      }
+    ],
+    "11.1 Crear la estructura de `projects/01-tetragon-runtime-security/` y su README + prerequisites": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729834
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503223
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930065391
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930316662
+      }
+    ],
+    "11.2 Crear los documentos de nivel superior (Requisito 24.3, 24.4)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729887
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503267
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930064390
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930317664
+      }
+    ],
+    "12. Crear el módulo 01 completo — Introducción a Runtime Security": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729951
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503301
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930323221
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930535105
+      }
+    ],
+    "13. Crear el módulo 02 completo — Preparación del entorno": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403729990
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503345
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930324615
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930536549
+      }
+    ],
+    "14. Crear el módulo 03 completo — Introducción a eBPF": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730029
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503378
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930325575
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930537439
+      }
+    ],
+    "15. Crear el módulo 04 completo — Instalación de Tetragon": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730066
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503414
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930326962
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930538889
+      }
+    ],
+    "16. Crear el módulo 05 completo — Primeros eventos": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730101
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503460
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930328994
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930540235
+      }
+    ],
+    "17.1 Crear esqueletos de módulos 06–11 (INTERMEDIATE)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730140
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503508
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930545756
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930775875
+      }
+    ],
+    "17.2 Crear esqueletos de módulos 12–15 (ADVANCED)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730180
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503542
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930546698
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930777670
+      }
+    ],
+    "18.1 Crear los manifests y el script de escenarios de la Demo_Application": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730222
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503585
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930548099
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930778200
+      }
+    ],
+    "18.2 Crear los manifests de payment-api para el challenge final": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730264
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503633
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930549046
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930779185
+      }
+    ],
+    "19. Crear las TracingPolicies de ejemplo con explicación línea por línea": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730302
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503709
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930787122
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930979907
+      }
+    ],
+    "20. Crear los labs reproducibles con resultado esperado": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730336
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503746
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930788560
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930981304
+      }
+    ],
+    "21.1 Crear los challenges (enunciado sin solución incrustada)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730366
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503778
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930790043
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930983591
+      }
+    ],
+    "21.2 Crear las soluciones (YAML + explicación + errores comunes)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730401
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503811
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930988098
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790931339778
+      }
+    ],
+    "22. Crear el contenido del experimento de identidad de Kubernetes (módulo 07) y su verificación": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730433
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503883
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930791021
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930982708
+      }
+    ],
+    "23. Checkpoint — El contenido válida contra el esquema y el build pasa": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730466
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503925
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790931345282
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790931511799
+      }
+    ],
+    "24. Crear la infraestructura de Minikube": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730502
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928503962
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790931521253
+      }
+    ],
+    "25.1 Crear los módulos Terraform/OpenTofu de EKS": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730535
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928504008
+      },
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790931522217
+      }
+    ],
+    "25.2 Documentar la ruta EKS (diferencias, responsabilidades, verificación)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730571
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928504041
+      }
+    ],
+    "26. Verificar el build estático y la validación de content collections": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730612
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928504078
+      }
+    ],
+    "27. Ejecutar la suite completa de tests (unit + PBT)": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730655
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928504115
+      }
+    ],
+    "28. Validar el recorrido \"como estudiante desde cero\" de los módulos 01–05 en Minikube": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790403730715
+      },
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928504156
+      }
+    ],
+    "1. Inicializar el proyecto Astro y su configuración base": [
+      {
+        "executionId": "eb555be5-3c2d-41c1-ac93-f7f984e71200",
+        "chatSessionId": "sess_ccf33a57-b0be-4938-a324-9780412280a8",
+        "timestamp": 1790406137396
+      }
+    ],
+    "3. Definir el modelo de contenido (content collections + esquemas zod)": [
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928788145
+      }
+    ],
+    "4. Implementar la lógica pura del Progress_Tracker (`lib/progress.ts` + `lib/storage.ts`)": [
+      {
+        "executionId": "e17abff5-b3d7-46fa-88ac-d7e65dd74b15",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790928790412
+      }
+    ],
+    "5. Implementar el Learning_Path y los helpers de contenido (`lib/learning-path.ts` + `lib/content.ts`)": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929112207
+      }
+    ],
+    "7. Implementar layouts y navegación": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929592378
+      }
+    ],
+    "8. Implementar los componentes de presentación e interacción": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929594566
+      }
+    ],
+    "9. Implementar las páginas y el enrutado estático": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790929819980
+      }
+    ],
+    "11. Crear la estructura de repositorio y los documentos de nivel de proyecto (Requisito 24)": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930317713
+      }
+    ],
+    "17. Crear los módulos 06–15 como esqueleto con frontmatter válido": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930777724
+      }
+    ],
+    "18. Crear la Demo_Application runtime-security-demo": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790930779245
+      }
+    ],
+    "21. Crear los challenges y sus soluciones": [
+      {
+        "executionId": "745430b7-40c7-4994-a8cb-b16f14f994aa",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790931339834
+      }
+    ],
+    "30.1 Descargar los SVG oficiales a `public/icons/` y documentar atribución": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790953503086
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954378863
+      }
+    ],
+    "30.2 Registro tipado y componente `TechIcon`": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954383503
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954539757
+      }
+    ],
+    "30.4 Integrar `TechIcon` en tarjetas de proyecto y de módulo": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954543122
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954715969
+      }
+    ],
+    "30. Sistema de iconos oficiales de tecnologías (`TechIcon`)": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954716128
+      }
+    ],
+    "31.1 Definir el esquema de `Content_Block` y tipos de sección en `src/lib/schema.ts`": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954722512
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954871225
+      }
+    ],
+    "31.2 Actualizar las content collections al contenido estructurado": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954877212
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954965007
+      }
+    ],
+    "31. Modelo de contenido como bloques tipados (`Content_Block`)": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954965238
+      }
+    ],
+    "32.1 Implementar los componentes de bloque": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790954971012
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955158088
+      }
+    ],
+    "32.2 Implementar `ContentRenderer.astro`": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955159869
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955319866
+      }
+    ],
+    "32.4 Conectar la página de módulo al Content_Renderer": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955320748
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955768511
+      }
+    ],
+    "32. Content_Renderer y catálogo de componentes de bloque": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955768606
+      }
+    ],
+    "33. Migrar el contenido del Tetragon_Project al modelo de bloques": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955775503
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790956711983
+      }
+    ],
+    "29. Reposicionar la plataforma a ecosistema Kubernetes + Docker": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790955776510
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790956711197
+      }
+    ],
+    "34. Checkpoint — Nuevo enfoque integrado": [
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790956716402
+      },
+      {
+        "executionId": "eb1cc794-3168-438c-9dd8-8c23f282c6fc",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1790957186429
+      }
+    ]
+  }
+}

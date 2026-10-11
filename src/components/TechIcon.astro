@@ -1,0 +1,109 @@
+---
+/**
+ * TechIcon.astro
+ *
+ * Renderiza el icono oficial de una categoría tecnológica a partir del registro
+ * tipado `tech-icons.ts` (Requisitos 27.1, 27.3). El icono es un asset estático
+ * SVG servido desde `/icons/...` y se pinta con un `<img>` perezoso.
+ *
+ * Accesibilidad (Requisito 27.5): el `<img>` lleva `alt` y `aria-label` con la
+ * etiqueta accesible de la categoría, de modo que lectores de pantalla anuncian
+ * la tecnología.
+ *
+ * Degradación elegante (Requisito 27.6): si la categoría no tiene icono en el
+ * registro (categoría desconocida o `src` vacío del fallback), no se renderiza
+ * una imagen rota; en su lugar se pinta una insignia genérica accesible con las
+ * iniciales de la etiqueta.
+ *
+ * Es HTML/CSS estático: no envía JavaScript al cliente.
+ */
+import type { TechnologyCategory } from '../lib/schema';
+import { techIcon } from '../lib/tech-icons';
+
+interface Props {
+  /** Categoría del concepto. Validada contra `TechnologyCategory` en origen. */
+  category: TechnologyCategory;
+  /** Lado del icono en píxeles. Por defecto 20px. */
+  size?: number;
+  /** Título opcional (tooltip nativo). Si se omite, se usa la etiqueta. */
+  title?: string;
+}
+
+const { category, size = 20, title } = Astro.props;
+
+const icon = techIcon(category);
+const label = icon.label;
+const resolvedTitle = title ?? label;
+
+// Hay icono utilizable solo si el registro devolvió un `src` no vacío. El
+// fallback (categoría desconocida) tiene `src` vacío y activa la insignia.
+const hasIcon = icon.src.length > 0;
+
+// Iniciales para la insignia de reserva: hasta dos caracteres de la etiqueta.
+const initials = label
+  .split(/\s+/)
+  .map((word) => word.charAt(0))
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+{
+  hasIcon ? (
+    <img
+      class="tech-icon"
+      src={icon.src}
+      alt={label}
+      aria-label={label}
+      title={resolvedTitle}
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      style={`--tech-icon-size: ${size}px;`}
+      data-category={category}
+    />
+  ) : (
+    <span
+      class="tech-icon tech-icon--fallback"
+      role="img"
+      aria-label={label}
+      title={resolvedTitle}
+      style={`--tech-icon-size: ${size}px;`}
+      data-category={category}
+    >
+      <span class="tech-icon__initials" aria-hidden="true">
+        {initials || '?'}
+      </span>
+    </span>
+  )
+}
+
+<style>
+  .tech-icon {
+    display: inline-block;
+    width: var(--tech-icon-size, 20px);
+    height: var(--tech-icon-size, 20px);
+    vertical-align: middle;
+    object-fit: contain;
+  }
+
+  /* Insignia genérica de reserva cuando no hay icono (Requisito 27.6). */
+  .tech-icon--fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: #e6e6e6;
+    color: #1a1a1a;
+    border: 1px solid #c7c7c7;
+    box-sizing: border-box;
+  }
+
+  .tech-icon__initials {
+    font-size: calc(var(--tech-icon-size, 20px) * 0.5);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+</style>
