@@ -2,27 +2,23 @@
 /**
  * Nav.astro — Navegación principal de la plataforma.
  *
+ * Header minimalista: solo la marca "Lumen" a la izquierda y, a la derecha, el
+ * toggle de tema y las acciones de sesión. Se retiran los enlaces de navegación
+ * (Home/Proyectos) y el selector de idioma para dejar el header limpio.
+ *
  * Estado de sesión (híbrido, sin bug de "Cerrar sesión" para invitados):
- *   1. En el SERVIDOR leemos `Astro.locals.user` (lo publica el middleware).
- *      - En páginas SSR (`/projects/**`) esto YA es el estado real.
- *      - En páginas estáticas (home, login, 404…) siempre es `null`, por eso
- *        el estado por defecto es SIEMPRE "invitado": un invitado NUNCA ve
- *        "Cerrar sesión".
+ *   1. En el SERVIDOR se lee `Astro.locals.user` (lo publica el middleware). En
+ *      páginas SSR es el estado real; en estáticas es null, así que el estado
+ *      por defecto es SIEMPRE "invitado".
  *   2. En el CLIENTE, solo en páginas estáticas y solo si aún no sabemos que hay
- *      sesión, consultamos `/api/auth/get-session`. Si (y solo si) confirma un
- *      usuario, mostramos el bloque de usuario. Mejora progresiva: si el fetch
- *      falla, se queda el estado invitado.
+ *      sesión, se consulta `/api/auth/get-session` y, si confirma usuario, se
+ *      muestra el bloque de usuario.
  *
- * El resaltado de la sección activa se calcula comparando con la ruta actual.
- *
- * Internacionalización (tareas 11.1 y 10.2): todas las UI_String se resuelven
- * por el locale activo vía t(locale, key) desde el UI_Dictionary, y el
- * LanguageSwitcher se aloja en la barra persistente. La lógica de sesión, el
- * toggle de tema y los scripts cliente permanecen intactos; solo cambian las
- * cadenas visibles y las etiquetas aria.
+ * La internacionalización sigue activa (rutas /en, hreflang en el <head>); el
+ * único cambio es que el control de cambio de idioma ya no vive en el header.
+ * Las UI_String visibles se resuelven por el locale activo con t(locale, key).
  */
 import { t, DEFAULT_LOCALE, type Locale } from '../i18n';
-import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
   /** Ruta de la página actual (p. ej. `Astro.url.pathname`). */
@@ -31,37 +27,13 @@ interface Props {
 
 const { currentPath = '' } = Astro.props;
 
-// Locale activo resuelto por el I18n_Router (disponible en SSR y prerender);
-// si faltara, se cae al Default_Locale ('es').
+// Locale activo resuelto por el I18n_Router (disponible en SSR y prerender).
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
-
-/** Normaliza una ruta quitando la barra final (salvo la raíz). */
-function normalize(path: string): string {
-  if (path.length > 1 && path.endsWith('/')) {
-    return path.slice(0, -1);
-  }
-  return path;
-}
-
-const current = normalize(currentPath);
 
 // Usuario resuelto en el servidor. En páginas estáticas será null (el script
 // cliente lo corrige); en SSR es el estado real.
 const user = Astro.locals.user ?? null;
 const isLoggedIn = !!user;
-
-const links = [
-  { href: '/', label: t(locale, 'nav.home') },
-  { href: '/projects', label: t(locale, 'nav.projects') },
-];
-
-/** Un enlace está activo si coincide con la ruta actual o es su sección padre. */
-function isActive(href: string): boolean {
-  if (href === '/') {
-    return current === '/';
-  }
-  return current === href || current.startsWith(`${href}/`);
-}
 ---
 
 <nav class="kll-nav" aria-label={t(locale, 'nav.ariaLabel')}>
@@ -71,26 +43,7 @@ function isActive(href: string): boolean {
       {t(locale, 'nav.brand')}
     </a>
 
-    <ul class="kll-nav__links">
-      {
-        links.map((link) => (
-          <li>
-            <a
-              class="kll-nav__link"
-              href={link.href}
-              aria-current={isActive(link.href) ? 'page' : undefined}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
     <div class="kll-nav__auth">
-      {/* Selector de idioma, en la barra persistente visible sin scroll. */}
-      <LanguageSwitcher currentPath={currentPath} />
-
       {/* Botón de cambio de tema claro/oscuro. */}
       <button
         type="button"
@@ -173,9 +126,6 @@ function isActive(href: string): boolean {
         });
         const session = res.ok ? await res.json() : null;
         const loggedIn = !!(session && session.user);
-        // Solo revelamos el bloque de usuario si HAY sesión confirmada.
-        // Si no, el estado invitado (ya visible) se mantiene: nunca mostramos
-        // "Cerrar sesión" a un invitado.
         if (loggedIn) {
           guest.setAttribute('hidden', '');
           user.removeAttribute('hidden');
