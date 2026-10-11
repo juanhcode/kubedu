@@ -1,4 +1,8 @@
 ---
+// Prerenderizado estático: página pública sin dependencia de sesión
+// (en modo server, por defecto sería SSR). Mantiene el coste bajo.
+export const prerender = true;
+
 /**
  * projects/[project]/[module].astro — Página de un módulo del proyecto.
  *
