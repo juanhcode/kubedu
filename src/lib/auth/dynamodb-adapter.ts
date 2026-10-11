@@ -154,11 +154,25 @@ function stripKeys<T extends Record<string, unknown>>(item: T | undefined) {
 export const dynamoDBAdapter = (config: DynamoDBAdapterConfig = {}) => {
   const tableName = config.tableName ?? process.env.AUTH_TABLE ?? 'lumen-auth';
   const region = config.region ?? process.env.AWS_REGION ?? 'us-east-1';
+  // En desarrollo se puede apuntar a DynamoDB Local (contenedor) con
+  // DYNAMODB_ENDPOINT=http://localhost:8000. En AWS esta variable no se define y
+  // el SDK usa el endpoint real de la región.
+  const endpoint = process.env.DYNAMODB_ENDPOINT || undefined;
   const doc =
     config.client ??
-    DynamoDBDocumentClient.from(new DynamoDBClient({ region }), {
-      marshallOptions: { removeUndefinedValues: true },
-    });
+    DynamoDBDocumentClient.from(
+      new DynamoDBClient({
+        region,
+        ...(endpoint
+          ? {
+              endpoint,
+              // Credenciales ficticias: DynamoDB Local no las valida.
+              credentials: { accessKeyId: 'local', secretAccessKey: 'local' },
+            }
+          : {}),
+      }),
+      { marshallOptions: { removeUndefinedValues: true } },
+    );
 
   /** ¿El `where` es exactamente una igualdad por `id`? → GetItem directo. */
   function singleIdEq(where: WhereClause[]): string | null {
