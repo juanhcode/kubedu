@@ -1,3 +1,4 @@
+import "dotenv/config";
 /**
  * auth.ts — Instancia de servidor de Better Auth.
  *
@@ -27,6 +28,19 @@ export const auth = betterAuth({
   database: dynamoDBAdapter({
     tableName: process.env.AUTH_TABLE ?? 'lumen-auth',
   }),
+
+  // Campo adicional OPCIONAL del perfil de usuario: la preferencia de idioma
+  // (Language_Preference). Al declararlo en `additionalFields`, Better Auth lo
+  // reconoce en su esquema y lo persiste junto al resto de atributos del
+  // usuario en el ítem de DynamoDB (diseño de tabla única). Es análogo al patrón
+  // "recordar el último método de acceso": una comodidad, nunca un requisito
+  // para autenticarse. `required: false` + `input: true` permiten actualizarlo
+  // sin que su ausencia bloquee el registro ni el login (Requisito 12.3).
+  user: {
+    additionalFields: {
+      languagePreference: { type: 'string', required: false, input: true },
+    },
+  },
 
   // Proveedor social principal: GitHub. clientId/clientSecret vienen del deploy.
   socialProviders: {

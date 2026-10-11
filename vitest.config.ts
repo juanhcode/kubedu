@@ -11,7 +11,7 @@ export default defineConfig({
     // Entorno Node: la lógica pura no requiere DOM.
     environment: 'node',
     // Solo se testea la lógica pura ubicada en `src/lib/`.
-    include: ['src/lib/**/*.{test,spec}.{ts,tsx}'],
+    include: ['src/lib/**/*.{test,spec}.{ts,tsx}', 'src/i18n/**/*.{test,spec}.{ts,tsx}', 'src/components/**/*.{test,spec}.{ts,tsx}'],
     // No se recorren artefactos de build ni dependencias.
     exclude: ['node_modules', 'dist', '.astro'],
     // Salida clara y determinista.

@@ -1,54 +1,21 @@
 ---
-// UI estática de autenticación; la lógica vive en /api/auth/*.
+// UI estatica de autenticacion; la logica vive en /api/auth/*.
 export const prerender = true;
 
 /**
- * register.astro — Pantalla de registro (SOLO UI).
+ * register.astro — Wrapper fino de la pantalla de registro espanola (/register).
  *
- * Botones de Google/GitHub, separador, y formulario nombre + email +
- * contraseña + aceptación de términos. No envía datos todavía.
+ * El markup real (AuthShell + OAuthButtons + formulario) vive en el componente
+ * compartido RegisterPage.astro bajo src/pages/_shared/ (no enrutado). Esta
+ * pagina solo resuelve el locale y delega, para que el wrapper ingles reutilice
+ * el mismo cuerpo (tarea 15.1).
+ *
+ * Requisitos: 2.5, 14.1, 14.2.
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import AuthShell from '../components/auth/AuthShell.astro';
-import OAuthButtons from '../components/auth/OAuthButtons.astro';
+import RegisterPage from './_shared/RegisterPage.astro';
+import { type Locale } from '../i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
 ---
 
-<BaseLayout
-  title="Crear cuenta — Lumen"
-  description="Crea tu cuenta gratuita de Lumen y empieza a aprender el ecosistema cloud native."
->
-  <AuthShell heading="Crea tu cuenta" subheading="Empieza gratis en Lumen">
-    <OAuthButtons action="Regístrate con" />
-
-    <div class="auth-sep"><span>o con tu correo</span></div>
-
-    {/* SOLO UI: el formulario no envía datos todavía. */}
-    <form class="auth-form" onsubmit="return false">
-      <label class="auth-field">
-        <span class="auth-field__label">Nombre</span>
-        <input class="auth-field__input" type="text" name="name" autocomplete="name" placeholder="Tu nombre" required />
-      </label>
-
-      <label class="auth-field">
-        <span class="auth-field__label">Correo electrónico</span>
-        <input class="auth-field__input" type="email" name="email" autocomplete="email" placeholder="tu@correo.com" required />
-      </label>
-
-      <label class="auth-field">
-        <span class="auth-field__label">Contraseña</span>
-        <input class="auth-field__input" type="password" name="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required />
-      </label>
-
-      <label class="auth-check">
-        <input type="checkbox" name="terms" required />
-        <span>Acepto los <a href="#">términos de servicio</a> y la <a href="#">política de privacidad</a>.</span>
-      </label>
-
-      <button class="auth-submit" type="submit">Crear cuenta</button>
-    </form>
-
-    <p slot="footer">
-      ¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
-    </p>
-  </AuthShell>
-</BaseLayout>
+<RegisterPage locale={locale} />

@@ -12,8 +12,15 @@
  * (`Difficulty`, `TechnologyCategory`, `PedagogicalSection`,
  * `PEDAGOGICAL_SECTIONS`).
  *
- * Requisitos: 3.1, 4.3, 6.1, 6.5, 7.1, 7.2, 7.5, 11.2, 11.5, 14.1, 16.2, 16.3,
- * 18.2, 18.3, 22.1, 22.2.
+ * Multi-idioma: cada entrada puede declarar su `lang` (`'es'` | `'en'`,
+ * Requisito 7.4). La capa aditiva al final del fichero
+ * (`groupByLocale`, `validateStructureByLocale`, `validateChallengeSolutionsByLocale`)
+ * ejecuta las validaciones cruzadas de forma independiente por locale sin
+ * modificar las funciones base, de modo que una variante inválida en un locale
+ * no afecta a la validación de los demás.
+ *
+ * Requisitos: 3.1, 4.3, 6.1, 6.5, 7.1, 7.2, 7.4, 7.5, 11.2, 11.5, 14.1, 16.2,
+ * 16.3, 18.2, 18.3, 22.1, 22.2.
  */
 import {
   PEDAGOGICAL_SECTIONS,
@@ -34,6 +41,13 @@ import {
 export interface ProjectLike {
   slug: string;
   moduleCount: number;
+  /**
+   * Locale de la variante (`'es'` | `'en'`, Requisito 7.4). Opcional y
+   * retrocompatible: su ausencia se interpreta como `'es'` (Default_Locale) en
+   * los helpers por locale, de modo que los llamantes/tests previos siguen
+   * compilando sin cambios.
+   */
+  lang?: string;
 }
 
 /**
@@ -49,6 +63,11 @@ export interface ModuleLike {
   sections: readonly PedagogicalSection[];
   /** Categorías de los conceptos que introduce el módulo (≥1). */
   technologyCategory: readonly TechnologyCategory[];
+  /**
+   * Locale de la variante (`'es'` | `'en'`, Requisito 7.4). Opcional; su
+   * ausencia se trata como `'es'` en los helpers por locale.
+   */
+  lang?: string;
 }
 
 /** Vista mínima de un Challenge (Requisitos 11.2, 11.5). */
@@ -57,12 +76,22 @@ export interface ChallengeLike {
   moduleSlug: string;
   /** Referencia a lo sumo una solución; opcional (Requisitos 11.2, 11.5). */
   solutionSlug?: string;
+  /**
+   * Locale de la variante (`'es'` | `'en'`, Requisito 7.4). Opcional; su
+   * ausencia se trata como `'es'` en los helpers por locale.
+   */
+  lang?: string;
 }
 
 /** Vista mínima de una Solution. */
 export interface SolutionLike {
   slug: string;
   challengeSlug: string;
+  /**
+   * Locale de la variante (`'es'` | `'en'`, Requisito 7.4). Opcional; su
+   * ausencia se trata como `'es'` en los helpers por locale.
+   */
+  lang?: string;
 }
 
 /**
@@ -766,4 +795,167 @@ function sortByOrder<T extends { order?: number }>(modules: readonly T[]): T[] {
 /** Devuelve los elementos únicos preservando el orden de primera aparición. */
 function unique<T>(items: readonly T[]): T[] {
   return [...new Set(items)];
+}
+
+// ---------------------------------------------------------------------------
+// Validación cruzada por locale (capa aditiva, Requisitos 7.4, 11.2, 11.5)
+// ---------------------------------------------------------------------------
+
+/**
+ * Locale por defecto cuando una entrada no declara `lang`. Coincide con el
+ * Default_Locale del I18n_Router (`es`): el contenido histórico es español.
+ */
+export const DEFAULT_CONTENT_LOCALE = 'es';
+
+/**
+ * Devuelve el locale efectivo de una entrada: su `lang` declarado o
+ * `DEFAULT_CONTENT_LOCALE` (`'es'`) cuando está ausente (Requisito 7.4).
+ */
+function localeOf(entry: { lang?: string }): string {
+  return entry.lang ?? DEFAULT_CONTENT_LOCALE;
+}
+
+/**
+ * Agrupa un conjunto de entradas por su locale (`lang`), tratando la ausencia
+ * de `lang` como `DEFAULT_CONTENT_LOCALE` (`'es'`). Preserva el orden relativo
+ * de entrada dentro de cada grupo (estable). Es la base para ejecutar las
+ * validaciones cruzadas de forma independiente por locale: una variante
+ * inválida de `en` no debe afectar a la validación de `es` ni viceversa
+ * (Requisito 7.4).
+ *
+ * @returns Un objeto cuyas claves son los locales presentes y cuyos valores son
+ *   las entradas de cada locale, en orden de aparición.
+ */
+export function groupByLocale<T extends { lang?: string }>(
+  entries: readonly T[],
+): Record<string, T[]> {
+  const grouped: Record<string, T[]> = {};
+  for (const entry of entries) {
+    const locale = localeOf(entry);
+    (grouped[locale] ??= []).push(entry);
+  }
+  return grouped;
+}
+
+/**
+ * Resultado de validar la estructura del Tetragon_Project por locale
+ * (Requisitos 6.1, 6.5, 7.4). Mapea cada locale presente a su
+ * `StructureValidation` independiente; `valid` es el conjunto global (todos los
+ * locales válidos) para una comprobación rápida.
+ */
+export interface StructureValidationByLocale {
+  /** `true` sii la estructura es válida en TODOS los locales presentes. */
+  valid: boolean;
+  /** Resultado de `validateTetragonStructure` por locale. */
+  byLocale: Record<string, StructureValidation>;
+}
+
+/**
+ * Ejecuta `validateTetragonStructure` de forma independiente para cada locale
+ * (Requisito 7.4): el conjunto de los 15 slugs esperados se valida por separado
+ * en `es` y en `en`, de modo que una variante faltante o inválida en un locale
+ * no rompe la validación del otro. Reutiliza la función base sin duplicar su
+ * lógica.
+ *
+ * @param modules Módulos (con `slug` y, opcionalmente, `lang`) de todos los
+ *   locales mezclados; se agrupan internamente por locale.
+ * @param expected Lista de slugs esperados; por defecto el Tetragon_Project.
+ */
+export function validateStructureByLocale(
+  modules: readonly { slug: string; lang?: string }[],
+  expected: readonly string[] = TETRAGON_EXPECTED_SLUGS,
+): StructureValidationByLocale {
+  const grouped = groupByLocale(modules);
+  const byLocale: Record<string, StructureValidation> = {};
+  for (const [locale, entries] of Object.entries(grouped)) {
+    byLocale[locale] = validateTetragonStructure(entries, expected);
+  }
+  return {
+    valid: Object.values(byLocale).every((r) => r.valid),
+    byLocale,
+  };
+}
+
+/**
+ * Resultado de validar las 8 secciones pedagógicas por locale (Requisitos 7.1,
+ * 7.2, 7.4). Para cada locale, mapea el slug del módulo a su
+ * `SectionsValidation`; `complete` es el conjunto global.
+ */
+export interface SectionsValidationByLocale {
+  /** `true` sii todos los módulos de todos los locales están completos. */
+  complete: boolean;
+  /** Por locale, resultado de `validateSections` indexado por slug de módulo. */
+  byLocale: Record<string, Record<string, SectionsValidation>>;
+}
+
+/**
+ * Ejecuta `validateSections` de forma independiente por locale (Requisito 7.4),
+ * validando las secciones de cada módulo dentro de su propio locale. Reutiliza
+ * la función base sin duplicar su lógica.
+ *
+ * @param modules Módulos (con `slug`, `sections` y, opcionalmente, `lang`) de
+ *   todos los locales mezclados.
+ */
+export function validateSectionsByLocale(
+  modules: readonly ModuleLike[],
+): SectionsValidationByLocale {
+  const grouped = groupByLocale(modules);
+  const byLocale: Record<string, Record<string, SectionsValidation>> = {};
+  let complete = true;
+  for (const [locale, entries] of Object.entries(grouped)) {
+    const perModule: Record<string, SectionsValidation> = {};
+    for (const module of entries) {
+      const result = validateSections(module.sections);
+      perModule[module.slug] = result;
+      if (!result.complete) complete = false;
+    }
+    byLocale[locale] = perModule;
+  }
+  return { complete, byLocale };
+}
+
+/**
+ * Resultado de validar la relación challenge↔solución por locale (Requisitos
+ * 11.2, 11.5, 7.4). Mapea cada locale a su `ChallengeSolutionValidation`;
+ * `valid` es el conjunto global.
+ */
+export interface ChallengeSolutionValidationByLocale {
+  /** `true` sii la relación es válida en TODOS los locales presentes. */
+  valid: boolean;
+  /** Resultado de `validateChallengeSolutions` por locale. */
+  byLocale: Record<string, ChallengeSolutionValidation>;
+}
+
+/**
+ * Ejecuta `validateChallengeSolutions` de forma independiente por locale
+ * (Requisitos 11.2, 11.5, 7.4): cada challenge solo se empareja con las
+ * soluciones de su mismo locale, de modo que una referencia resuelta en `es` no
+ * depende de la presencia de la variante `en` ni viceversa. Reutiliza la
+ * función base sin duplicar su lógica.
+ *
+ * @param challenges Challenges de todos los locales mezclados.
+ * @param solutions Soluciones de todos los locales mezcladas.
+ */
+export function validateChallengeSolutionsByLocale(
+  challenges: readonly ChallengeLike[],
+  solutions: readonly SolutionLike[],
+): ChallengeSolutionValidationByLocale {
+  const challengesByLocale = groupByLocale(challenges);
+  const solutionsByLocale = groupByLocale(solutions);
+  const locales = unique([
+    ...Object.keys(challengesByLocale),
+    ...Object.keys(solutionsByLocale),
+  ]);
+
+  const byLocale: Record<string, ChallengeSolutionValidation> = {};
+  for (const locale of locales) {
+    byLocale[locale] = validateChallengeSolutions(
+      challengesByLocale[locale] ?? [],
+      solutionsByLocale[locale] ?? [],
+    );
+  }
+  return {
+    valid: Object.values(byLocale).every((r) => r.valid),
+    byLocale,
+  };
 }

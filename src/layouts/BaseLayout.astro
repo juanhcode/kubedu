@@ -7,9 +7,21 @@
  * para el contenido de cada página. HTML estático sin JS de framework
  * (Requisitos 26.1, 26.4).
  *
- * Requisitos: 26.1, 26.4.
+ * Internacionalización (tareas 11.1 y 12): el idioma del documento es dinámico
+ * (html lang = locale activo), las UI_String (skip-link, footer, descripción
+ * por defecto) se resuelven con t(locale, key), y el head emite los enlaces
+ * hreflang por locale disponible más un unico x-default (Requisito 13).
+ *
+ * Requisitos: 26.1, 26.4, 3.4, 3.5, 6.3, 6.4, 13.1, 13.2, 13.3, 13.4, 13.5.
  */
 import Nav from '../components/Nav.astro';
+import {
+  SUPPORTED_LOCALES,
+  DEFAULT_LOCALE,
+  t,
+  type Locale,
+} from '../i18n';
+import { buildAlternates, absoluteUrlForLocale } from '../i18n/routing';
 import '../styles/global.css';
 
 interface Props {
@@ -17,23 +29,51 @@ interface Props {
   title: string;
   /** Descripción de la página; alimenta `<meta name="description">`. */
   description?: string;
+  /**
+   * Locales en que la página tiene variante. Por defecto, ambos locales
+   * (SUPPORTED_LOCALES): la mayoría de las páginas existen en es y en.
+   */
+  availableLocales?: Locale[];
 }
+
+// Locale activo resuelto por el I18n_Router (disponible en SSR y prerender).
+const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
 
 const {
   title,
-  description = 'Entorno de aprendizaje práctico y basado en proyectos para dominar el ecosistema Kubernetes y Docker: contenedores, orquestación, observabilidad, redes y seguridad.',
+  description = t(locale, 'layout.defaultDescription'),
+  availableLocales = [...SUPPORTED_LOCALES],
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+
+// SEO multi-idioma (Requisito 13): URLs absolutas de las variantes por locale.
+// Astro.site viene de la config; si faltara, se usa el dominio de CloudFront.
+const site = Astro.site ?? new URL('https://d3biq16yvr221f.cloudfront.net');
+const path = Astro.url.pathname;
+const alternates = buildAlternates(site, path, availableLocales);
+const xDefaultHref = absoluteUrlForLocale(site, path, DEFAULT_LOCALE);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+
+    {/*
+      Enlaces alternate hreflang por cada locale disponible (Req 13.2, 13.4) más
+      exactamente un x-default apuntando a la variante en Default_Locale (es)
+      (Req 13.3). Las URLs son absolutas y siguen el esquema del Requisito 2.
+    */}
+    {
+      alternates.map((a) => (
+        <link rel="alternate" hreflang={a.loc} href={a.href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
 
     {/*
       Script anti-flash del tema: se ejecuta ANTES de pintar para aplicar el
@@ -57,13 +97,13 @@ const currentPath = Astro.url.pathname;
     </script>
   </head>
   <body>
-    <a class="kll-skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="kll-skip-link" href="#contenido">{t(locale, 'layout.skipLink')}</a>
     <Nav currentPath={currentPath} />
     <main id="contenido" class="kll-main">
       <slot />
     </main>
     <footer class="kll-footer">
-      <p>Lumen — aprende Docker y cloud native haciendo. Contenido estático, sin backend.</p>
+      <p>{t(locale, 'footer.tagline')}</p>
     </footer>
   </body>
 </html>

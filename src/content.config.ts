@@ -16,6 +16,18 @@
  * La validación zod ocurre en build: un fichero que no cumpla el esquema hace
  * fallar o quedar excluido el build (Requisitos 1.2, 6.5, 8.4).
  *
+ * ──────────────────────────────────────────────────────────────────────────
+ * CARGA MULTI-IDIOMA (tarea 5.2, Requisito 7)
+ * ──────────────────────────────────────────────────────────────────────────
+ * Los loaders usan `i18nGlob` (envoltorio de `glob()` en `src/lib/i18n-loader`)
+ * en lugar de `glob()` a secas. Los patrones son los MISMOS (ya capturan tanto
+ * `index.md` como su hermano `index.en.md`), pero el envoltorio infiere el
+ * `lang` del nombre de fichero —`*.en.md` ⇒ `en`; cualquier otro ⇒ `es`— y fija
+ * el `translationKey` por defecto al slug base, de modo que las variantes
+ * `es`↔`en` se apareen. El frontmatter explícito siempre prevalece sobre la
+ * inferencia. Mientras no exista ningún `*.en.md`, el comportamiento es idéntico
+ * al de `glob()` y el build se mantiene en verde (Requisitos 7.1, 7.3–7.7).
+ *
  * Reutiliza los enums/tipos base definidos en `src/lib/schema.ts`
  * (`Difficulty`, `TechnologyCategory`, `PedagogicalSection`), tarea 3.1.
  *
@@ -41,13 +53,15 @@
  * 10.3, 11.2, 11.5, 12.1, 12.2, 28.1, 28.2, 28.3.
  */
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { i18nGlob } from './lib/i18n-loader';
 import {
   ChallengeBrief,
   ContentBlock,
   Difficulty,
   LabStep,
+  Locale,
   PedagogicalSection,
+  ReviewStatus,
   TechnologyCategory,
 } from './lib/schema';
 
@@ -68,7 +82,7 @@ const nonEmptyStringList = z.array(z.string()).nonempty();
  * expresa el rango de dificultad con los valores del enum `Difficulty`.
  */
 const projects = defineCollection({
-  loader: glob({ pattern: '*/README.md', base: PROJECTS_BASE }),
+  loader: i18nGlob({ pattern: '*/README.md', base: PROJECTS_BASE }),
   schema: z.object({
     slug: z.string(),
     title: z.string(),
@@ -89,6 +103,10 @@ const projects = defineCollection({
     primaryTechnology: TechnologyCategory,
     // Posición del proyecto en la lista (Requisito 3.1).
     order: z.number().int(),
+    // Campos de internacionalización (Requisitos 7.1, 11.3, 11.4).
+    lang: Locale.default('es'),
+    translationKey: z.string().optional(),
+    reviewStatus: ReviewStatus.default('published'),
   }),
 });
 
@@ -101,7 +119,7 @@ const projects = defineCollection({
  * `challengeSlugs` enlazan con las colecciones `projects` y `challenges`.
  */
 const modules = defineCollection({
-  loader: glob({ pattern: '*/lessons/**/*.{md,mdx}', base: PROJECTS_BASE }),
+  loader: i18nGlob({ pattern: '*/lessons/**/*.{md,mdx}', base: PROJECTS_BASE }),
   schema: z.object({
     slug: z.string(),
     // Orden del módulo dentro del proyecto (Requisitos 5.1, 6.1).
@@ -129,6 +147,10 @@ const modules = defineCollection({
         challenge: ChallengeBrief.optional(),
       })
       .optional(),
+    // Campos de internacionalización (Requisitos 7.1, 11.3, 11.4).
+    lang: Locale.default('es'),
+    translationKey: z.string().optional(),
+    reviewStatus: ReviewStatus.default('published'),
   }),
 });
 
@@ -140,7 +162,7 @@ const modules = defineCollection({
  * esperado (Requisito 10.3).
  */
 const labs = defineCollection({
-  loader: glob({ pattern: '*/labs/**/*.{md,mdx}', base: PROJECTS_BASE }),
+  loader: i18nGlob({ pattern: '*/labs/**/*.{md,mdx}', base: PROJECTS_BASE }),
   schema: z.object({
     slug: z.string(),
     moduleSlug: z.string(),
@@ -153,6 +175,10 @@ const labs = defineCollection({
     // (strings) para no romper el contenido Markdown actual y mantener el build
     // verde. Una tarea posterior podrá exigirlo y retirar los campos legados.
     steps: z.array(LabStep).optional(),
+    // Campos de internacionalización (Requisitos 7.1, 11.3, 11.4).
+    lang: Locale.default('es'),
+    translationKey: z.string().optional(),
+    reviewStatus: ReviewStatus.default('published'),
   }),
 });
 
@@ -163,7 +189,7 @@ const labs = defineCollection({
  * mediante `solutionSlug` (opcional), no se incrusta (Requisitos 11.2, 11.5).
  */
 const challenges = defineCollection({
-  loader: glob({ pattern: '*/challenges/**/*.{md,mdx}', base: PROJECTS_BASE }),
+  loader: i18nGlob({ pattern: '*/challenges/**/*.{md,mdx}', base: PROJECTS_BASE }),
   schema: z.object({
     slug: z.string(),
     moduleSlug: z.string(),
@@ -177,6 +203,10 @@ const challenges = defineCollection({
     // contenido Markdown actual y mantener el build verde. Una tarea posterior
     // podrá exigirlo y retirar `statement`.
     brief: ChallengeBrief.optional(),
+    // Campos de internacionalización (Requisitos 7.1, 11.3, 11.4).
+    lang: Locale.default('es'),
+    translationKey: z.string().optional(),
+    reviewStatus: ReviewStatus.default('published'),
   }),
 });
 
@@ -188,7 +218,7 @@ const challenges = defineCollection({
  * errores comunes (Requisitos 12.1, 12.2).
  */
 const solutions = defineCollection({
-  loader: glob({ pattern: '*/solutions/**/*.{md,mdx}', base: PROJECTS_BASE }),
+  loader: i18nGlob({ pattern: '*/solutions/**/*.{md,mdx}', base: PROJECTS_BASE }),
   schema: z.object({
     slug: z.string(),
     challengeSlug: z.string(),
@@ -201,6 +231,10 @@ const solutions = defineCollection({
     // `content` (string) para no romper el contenido Markdown actual y mantener
     // el build verde. Una tarea posterior podrá exigirlo y retirar `content`.
     blocks: z.array(ContentBlock).optional(),
+    // Campos de internacionalización (Requisitos 7.1, 11.3, 11.4).
+    lang: Locale.default('es'),
+    translationKey: z.string().optional(),
+    reviewStatus: ReviewStatus.default('published'),
   }),
 });
 

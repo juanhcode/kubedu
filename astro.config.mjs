@@ -7,6 +7,28 @@ import rehypeMermaid from 'rehype-mermaid';
 
 // https://astro.build/config
 export default defineConfig({
+  // URL base del sitio en producción (CloudFront). Astro la usa para generar
+  // URLs absolutas, imprescindibles para las etiquetas `hreflang` del SEO
+  // multi-idioma (requieren rutas completas, no relativas).
+  site: 'https://d3biq16yvr221f.cloudfront.net',
+
+  // Enrutado i18n NATIVO de Astro 5 (sin dependencias externas):
+  //   - locales: idiomas soportados → español e inglés.
+  //   - defaultLocale 'es': el español es el idioma por defecto.
+  //   - prefixDefaultLocale: false → el español se sirve SIN prefijo
+  //     (`/ruta`), preservando intactas las URLs españolas ya publicadas en
+  //     CloudFront; el inglés sí lleva prefijo (`/en/ruta`).
+  //   - redirectToDefaultLocale: false → la raíz `/` no redirige, sigue
+  //     sirviendo el contenido en español directamente.
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: {
+      prefixDefaultLocale: false,
+      redirectToDefaultLocale: false,
+    },
+  },
+
   // Modo SERVER (SSR): necesario para la autenticación real (Better Auth),
   // la protección de contenido server-side y las sesiones. Las páginas públicas
   // que no dependen de sesión se marcan con `export const prerender = true`
@@ -32,5 +54,18 @@ export default defineConfig({
     // Mermaid → SVG en build. En Astro 5 los plugins rehype se declaran
     // directamente (sin procesador unified custom como requería Astro 7).
     rehypePlugins: [[rehypeMermaid, { strategy: 'img-svg', dark: true }]],
+  },
+
+  // El escáner de dependencias de Vite (esbuild) analiza el frontmatter de los
+  // .astro como JS y tropieza con los backticks dentro de comentarios en español
+  // (p. ej. `role="tablist"`), lo que rompe `astro dev`. `astro build` usa el
+  // compilador real de Astro y no se ve afectado. Desactivamos el descubrimiento
+  // automático de dependencias (noDiscovery) y las predeclaramos para que el dev
+  // server no haga ese pre-escaneo. No afecta a producción.
+  vite: {
+    optimizeDeps: {
+      noDiscovery: true,
+      include: ["better-auth", "better-auth/adapters", "@aws-sdk/client-dynamodb", "@aws-sdk/lib-dynamodb", "preact", "preact/hooks"],
+    },
   },
 });

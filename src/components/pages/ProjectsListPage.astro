@@ -1,0 +1,298 @@
+---
+/**
+ * ProjectsListPage.astro — Cuerpo compartido del listado de proyectos.
+ *
+ * Componente de PRESENTACION PURA (no es una ruta: vive en src/components/pages/
+ * para que el router de Astro nunca lo convierta en página). Recibe el locale
+ * activo y la lista ya resuelta de proyectos publicables, y renderiza el markup
+ * con t(). La carga/resolucion de datos la hace el wrapper de ruta
+ * (projects/index.astro en es; src/pages/en/projects/index.astro en en) mediante
+ * resolveProjectList, de modo que el markup se comparte entre ambos locales sin
+ * duplicarlo (tarea 14.2, Req 8.1, 8.4).
+ */
+import TechIcon from '../TechIcon.astro';
+import { DIFFICULTY_ORDER, type Difficulty } from '../../lib/schema';
+import { t, type Locale } from '../../i18n';
+import type { ProjectListItem } from '../../lib/content-pages';
+
+interface Props {
+  locale: Locale;
+  projects: ProjectListItem[];
+}
+
+const { locale, projects } = Astro.props;
+
+// Etiqueta de dificultad por locale: mapea los niveles del enum a claves del
+// UI_Dictionary (difficulty.*).
+const difficultyLabel = (level: Difficulty): string =>
+  t(locale, `difficulty.${level.toLowerCase()}` as 'difficulty.beginner');
+
+/**
+ * Etiqueta legible del rango de dificultad. Si from y to coinciden, se muestra
+ * un unico nivel; en caso contrario, el rango from -> to (Requisitos 3.1, 3.2).
+ */
+function difficultyRangeLabel(range: { from: Difficulty; to: Difficulty }): string {
+  return range.from === range.to
+    ? difficultyLabel(range.from)
+    : `${difficultyLabel(range.from)} → ${difficultyLabel(range.to)}`;
+}
+
+/** Modificador de clase estable por nivel de dificultad para el badge. */
+function difficultySlug(level: Difficulty): string {
+  return level.toLowerCase();
+}
+
+// Niveles presentes en el rango (de from a to, inclusive) en orden ascendente,
+// para colorear cada extremo del badge segun su exigencia.
+function levelsInRange(range: { from: Difficulty; to: Difficulty }): Difficulty[] {
+  const start = DIFFICULTY_ORDER.indexOf(range.from);
+  const end = DIFFICULTY_ORDER.indexOf(range.to);
+  const [lo, hi] = start <= end ? [start, end] : [end, start];
+  return DIFFICULTY_ORDER.slice(lo, hi + 1) as Difficulty[];
+}
+---
+
+<header class="kll-projects__header">
+  <h1>{t(locale, 'projects.heading')}</h1>
+  <p class="kll-projects__intro">
+    {t(locale, 'projects.intro')}
+  </p>
+</header>
+
+{
+  projects.length === 0 ? (
+    <section class="kll-empty" aria-live="polite">
+      <h2 class="kll-empty__title">{t(locale, 'projects.empty.title')}</h2>
+      <p class="kll-empty__text">
+        {t(locale, 'projects.empty.text')}
+      </p>
+    </section>
+  ) : (
+    <ul class="kll-project-list" role="list">
+      {projects.map((project) => {
+        const {
+          slug,
+          title,
+          description,
+          moduleCount,
+          difficultyRange,
+          primaryTechnology,
+        } = project;
+        const extremes = levelsInRange(difficultyRange);
+        return (
+          <li class="kll-project-list__item">
+            <a class="kll-project-card" href={`/projects/${slug}`}>
+              {/* Icono de la tecnologia principal junto al titulo (Req 3.1, 27.4). */}
+              <div class="kll-project-card__heading">
+                <TechIcon category={primaryTechnology} size={28} />
+                <h2 class="kll-project-card__title">{title}</h2>
+              </div>
+              <p class="kll-project-card__desc">{description}</p>
+              <dl class="kll-project-card__meta">
+                <div class="kll-project-card__meta-item">
+                  <dt>{t(locale, 'projects.meta.modules')}</dt>
+                  <dd>{moduleCount}</dd>
+                </div>
+                <div class="kll-project-card__meta-item">
+                  <dt>{t(locale, 'projects.meta.difficulty')}</dt>
+                  <dd>
+                    <span class="kll-difficulty">
+                      <span aria-hidden="true" class="kll-difficulty__badges">
+                        {extremes.map((level, i) => (
+                          <>
+                            {i > 0 && (
+                              <span class="kll-difficulty__sep">→</span>
+                            )}
+                            <span
+                              class={`kll-difficulty__level kll-difficulty__level--${difficultySlug(level)}`}
+                            >
+                              {difficultyLabel(level)}
+                            </span>
+                          </>
+                        ))}
+                      </span>
+                      <span class="kll-visually-hidden">
+                        {difficultyRangeLabel(difficultyRange)}
+                      </span>
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+
+<style>
+  .kll-projects__header {
+    margin-bottom: var(--kll-space-5);
+  }
+
+  .kll-projects__intro {
+    color: var(--kll-text-muted);
+    max-width: 48rem;
+  }
+
+  /* ---- Estado vacío (Requisito 3.5) ---------------------------------- */
+  .kll-empty {
+    border: 1px dashed var(--kll-border);
+    border-radius: var(--kll-radius);
+    background: var(--kll-bg-elevated);
+    padding: var(--kll-space-5) var(--kll-space-4);
+    text-align: center;
+    color: var(--kll-text-muted);
+  }
+
+  .kll-empty__title {
+    margin-top: 0;
+    color: var(--kll-text);
+  }
+
+  .kll-empty__text {
+    margin-bottom: 0;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  /* ---- Lista de proyectos -------------------------------------------- */
+  .kll-project-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--kll-space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .kll-project-list__item {
+    display: flex;
+  }
+
+  .kll-project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-2);
+    width: 100%;
+    padding: var(--kll-space-4);
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius);
+    background: var(--kll-bg-elevated);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease-in-out,
+      transform 0.15s ease-in-out;
+  }
+
+  .kll-project-card:hover,
+  .kll-project-card:focus-visible {
+    border-color: var(--kll-accent);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  /* Fila título + icono de tecnología principal (Req 3.1, 27.4). */
+  .kll-project-card__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--kll-space-2);
+  }
+
+  .kll-project-card__title {
+    margin: 0;
+    color: var(--kll-text);
+    font-size: 1.25rem;
+  }
+
+  .kll-project-card__desc {
+    margin: 0;
+    color: var(--kll-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .kll-project-card__meta {
+    margin: 0;
+    margin-top: auto;
+    padding-top: var(--kll-space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kll-space-4);
+  }
+
+  .kll-project-card__meta-item {
+    margin: 0;
+  }
+
+  .kll-project-card__meta dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--kll-text-muted);
+  }
+
+  .kll-project-card__meta dd {
+    margin: 0;
+    margin-top: var(--kll-space-1);
+    font-variant-numeric: tabular-nums;
+    color: var(--kll-text);
+    font-weight: 600;
+  }
+
+  /* ---- Badge de rango de dificultad ---------------------------------- */
+  .kll-difficulty__badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    flex-wrap: wrap;
+  }
+
+  .kll-difficulty__sep {
+    color: var(--kll-text-muted);
+  }
+
+  .kll-difficulty__level {
+    display: inline-block;
+    padding: 0.1em 0.55em;
+    border: 1px solid var(--diff-border, currentColor);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--diff-fg, var(--kll-text));
+    background: var(--diff-bg, transparent);
+  }
+
+  .kll-difficulty__level--beginner {
+    --diff-bg: #0f2a1b;
+    --diff-fg: #6fd99a;
+    --diff-border: #1f6c43;
+  }
+
+  .kll-difficulty__level--intermediate {
+    --diff-bg: #2a2510;
+    --diff-fg: #e0c86a;
+    --diff-border: #6c5c1f;
+  }
+
+  .kll-difficulty__level--advanced {
+    --diff-bg: #2a1414;
+    --diff-fg: #f08a8a;
+    --diff-border: #6c1f1f;
+  }
+
+  /* Texto accesible del rango completo para lectores de pantalla. */
+  .kll-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

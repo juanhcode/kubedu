@@ -1,0 +1,21 @@
+---
+// Prerenderizado estatico: pagina publica sin dependencia de sesion.
+export const prerender = true;
+
+/**
+ * en/404.astro — Wrapper fino de la pagina de contenido no encontrado inglesa
+ * (/en/404).
+ *
+ * Reutiliza el cuerpo compartido NotFoundPage.astro bajo src/pages/_shared/
+ * (no enrutado) pasando locale="en", sin duplicar markup. El espejo espanol
+ * vive en src/pages/404.astro.
+ *
+ * Requisitos: 2.2, 2.5, 14.2.
+ */
+import NotFoundPage from '../_shared/NotFoundPage.astro';
+import { type Locale } from '../../i18n';
+
+const locale = 'en' as const satisfies Locale;
+---
+
+<NotFoundPage locale={locale} />

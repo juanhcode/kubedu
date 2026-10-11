@@ -1,0 +1,405 @@
+---
+/**
+ * ProjectPage.astro — Cuerpo compartido de la ficha de proyecto.
+ *
+ * Componente de PRESENTACION PURA (no es una ruta: vive en src/components/pages/
+ * para que el router de Astro nunca lo convierta en pagina). Recibe el locale
+ * activo y los datos ya resueltos del proyecto (resolveProjectPage) y pinta
+ * objetivos, prerrequisitos y las tarjetas de modulo con t(). El wrapper de ruta
+ * (projects/[project]/index.astro en es; src/pages/en/... en en) hace la
+ * resolucion y responde 404 si no existe; aqui solo se renderiza (tarea 14.2).
+ *
+ * Cuando el proyecto se sirve en es por ausencia de variante del locale activo
+ * (isFallback === true), se muestra un aviso visible de contenido en fallback
+ * (Req 10.4, 4.6).
+ */
+import TechnologyBadge from '../TechnologyBadge.astro';
+import TechIcon from '../TechIcon.astro';
+import type { Difficulty, TechnologyCategory } from '../../lib/schema';
+import { t, type Locale } from '../../i18n';
+import type { ProjectPageData } from '../../lib/content-pages';
+
+interface Props {
+  locale: Locale;
+  data: ProjectPageData;
+}
+
+const { locale, data } = Astro.props;
+const { project, moduleCards, isFallback } = data;
+
+/** Etiqueta legible por nivel de dificultad, resuelta por locale. */
+const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+  BEGINNER: t(locale, 'difficulty.beginner'),
+  INTERMEDIATE: t(locale, 'difficulty.intermediate'),
+  ADVANCED: t(locale, 'difficulty.advanced'),
+};
+
+const difficultyRangeLabel =
+  project.difficultyRange.from === project.difficultyRange.to
+    ? DIFFICULTY_LABEL[project.difficultyRange.from]
+    : `${DIFFICULTY_LABEL[project.difficultyRange.from]} → ${DIFFICULTY_LABEL[project.difficultyRange.to]}`;
+
+const hasModules = moduleCards.length > 0;
+---
+
+<article class="project">
+  {
+    isFallback && (
+      <p class="kll-fallback-notice" role="status">
+        {t(locale, 'content.fallbackNotice')}
+      </p>
+    )
+  }
+  <header class="project__header">
+    <p class="project__eyebrow">
+      <a href="/projects">{t(locale, 'project.breadcrumb')}</a>
+    </p>
+    {/* Icono de la tecnologia principal del proyecto junto al H1 (Req 27.4). */}
+    <div class="project__heading">
+      <TechIcon category={project.primaryTechnology} size={32} />
+      <h1 class="project__title">{project.title}</h1>
+    </div>
+    <p class="project__description">{project.description}</p>
+    <dl class="project__meta">
+      <div class="project__meta-item">
+        <dt>{t(locale, 'project.meta.modules')}</dt>
+        <dd>{project.moduleCount}</dd>
+      </div>
+      <div class="project__meta-item">
+        <dt>{t(locale, 'project.meta.difficulty')}</dt>
+        <dd>{difficultyRangeLabel}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="project__section" aria-labelledby="objetivos">
+    <h2 id="objetivos">{t(locale, 'project.objectives')}</h2>
+    <ul class="project__list">
+      {project.objectives.map((objective) => <li>{objective}</li>)}
+    </ul>
+  </section>
+
+  <section class="project__section" aria-labelledby="prerrequisitos">
+    <h2 id="prerrequisitos">{t(locale, 'project.prerequisites')}</h2>
+    {
+      project.prerequisites.length > 0 ? (
+        <ul class="project__list">
+          {project.prerequisites.map((prerequisite) => <li>{prerequisite}</li>)}
+        </ul>
+      ) : (
+        <p class="project__empty">{t(locale, 'project.prerequisites.empty')}</p>
+      )
+    }
+  </section>
+
+  <section class="project__section" aria-labelledby="modulos">
+    <h2 id="modulos">{t(locale, 'project.modules')}</h2>
+    {
+      hasModules ? (
+        <ul class="module-cards">
+          {moduleCards.map((module) => (
+            <li class="module-cards__item">
+              <a
+                class="module-card"
+                href={`/projects/${project.slug}/${module.slug}`}
+              >
+                <div class="module-card__top">
+                  <span class="module-card__order" aria-hidden="true">
+                    {String(module.order ?? 0).padStart(2, '0')}
+                  </span>
+                  <span
+                    class={`difficulty-badge difficulty-badge--${module.difficulty.toLowerCase()}`}
+                  >
+                    {DIFFICULTY_LABEL[module.difficulty] ?? module.difficulty}
+                  </span>
+                </div>
+
+                <h3 class="module-card__title">{module.title}</h3>
+
+                {/* Fila de iconos de las categorias tecnologicas del modulo
+                    (Req 4.3, 27.4). Complementa a las TechnologyBadge de abajo. */}
+                {module.technologyCategory.length > 0 && (
+                  <div class="module-card__icons" aria-hidden="true">
+                    {module.technologyCategory.map((category: TechnologyCategory) => (
+                      <TechIcon category={category} size={18} />
+                    ))}
+                  </div>
+                )}
+
+                {module.objective && (
+                  <p class="module-card__objective">{module.objective}</p>
+                )}
+
+                {module.technologyCategory.length > 0 && (
+                  <div class="module-card__badges">
+                    {module.technologyCategory.map((category: TechnologyCategory) => (
+                      <TechnologyBadge category={category} />
+                    ))}
+                  </div>
+                )}
+
+                <span class="module-card__cta" aria-hidden="true">
+                  {t(locale, 'project.openModule')}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="project__empty">
+          {t(locale, 'project.modules.empty')}
+        </p>
+      )
+    }
+  </section>
+
+
+  <section class="project__section" aria-labelledby="categorias">
+    <h2 id="categorias">{t(locale, 'project.categories')}</h2>
+    <p class="project__hint">
+      {t(locale, 'project.categories.hint')}
+    </p>
+    <div class="project__badges">
+      <TechnologyBadge category="Kubernetes" />
+      <TechnologyBadge category="Tetragon" />
+      <TechnologyBadge category="eBPF" />
+      <TechnologyBadge category="AWS-EKS" />
+    </div>
+  </section>
+</article>
+
+<style>
+  /* Aviso visible de contenido servido en fallback a español (Req 10.4, 4.6). */
+  .kll-fallback-notice {
+    margin: 0 0 var(--kll-space-4);
+    padding: var(--kll-space-3) var(--kll-space-4);
+    border: 1px solid #6c5c1f;
+    border-radius: var(--kll-radius);
+    background: #2a2510;
+    color: #e0c86a;
+    font-size: 0.9rem;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-5);
+  }
+
+  .project__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-2);
+  }
+
+  .project__eyebrow {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--kll-text-muted);
+  }
+
+  /* Fila H1 + icono de la tecnología principal (Req 27.4). */
+  .project__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--kll-space-2);
+  }
+
+  .project__title {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .project__description {
+    margin: 0;
+    color: var(--kll-text-muted);
+    max-width: 60ch;
+  }
+
+  .project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kll-space-4);
+    margin: var(--kll-space-2) 0 0;
+  }
+
+  .project__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .project__meta-item dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--kll-text-muted);
+  }
+
+  .project__meta-item dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .project__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-3);
+  }
+
+  .project__section h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    border-bottom: 1px solid var(--kll-border);
+    padding-bottom: var(--kll-space-2);
+  }
+
+  .project__list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-1);
+  }
+
+  .project__empty,
+  .project__hint {
+    margin: 0;
+    color: var(--kll-text-muted);
+  }
+
+  /* ---- Cuadrícula de tarjetas de módulo --------------------------------- */
+  .module-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--kll-space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .module-cards__item {
+    display: flex;
+  }
+
+  /* Toda la tarjeta es un único enlace clicable al módulo. */
+  .module-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-2);
+    width: 100%;
+    padding: var(--kll-space-4);
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius);
+    background: var(--kll-bg-elevated);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease-in-out,
+      transform 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out;
+  }
+
+  .module-card:hover,
+  .module-card:focus-visible {
+    border-color: var(--kll-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+  }
+
+  .module-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kll-space-2);
+  }
+
+  /* Número de orden del módulo, estilo "índice" monoespaciado. */
+  .module-card__order {
+    font-family: var(--kll-font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--kll-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .module-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--kll-text);
+  }
+
+  .module-card__objective {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--kll-text-muted);
+    /* Limita el objetivo a 3 líneas para mantener las tarjetas homogéneas. */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Fila de iconos de tecnología del módulo (Req 4.3, 27.4). */
+  .module-card__icons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kll-space-2);
+  }
+
+  .module-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kll-space-1);
+  }
+
+  /* Llamada a la acción al pie de la tarjeta; se refuerza al hacer hover. */
+  .module-card__cta {
+    margin-top: auto;
+    padding-top: var(--kll-space-1);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--kll-accent);
+  }
+
+  .module-card:hover .module-card__cta,
+  .module-card:focus-visible .module-card__cta {
+    text-decoration: underline;
+  }
+
+  /* Insignia de dificultad, adaptada a la paleta oscura de la plataforma. */
+  .difficulty-badge {
+    flex: none;
+    padding: 0.15em 0.6em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .difficulty-badge--beginner {
+    color: #7ee2a8;
+    border-color: #2ea06a;
+  }
+
+  .difficulty-badge--intermediate {
+    color: #f3c380;
+    border-color: #b8803a;
+  }
+
+  .difficulty-badge--advanced {
+    color: #f3a0c3;
+    border-color: #b84f7e;
+  }
+
+  .project__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kll-space-2);
+  }
+</style>
