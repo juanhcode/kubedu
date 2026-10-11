@@ -403,6 +403,14 @@ body,
 :root[data-theme="light"] .kll-theme-toggle__sun { display: none; }
 :root[data-theme="light"] .kll-theme-toggle__moon { display: block; }
 
+/* El atributo `hidden` siempre oculta, aunque la clase del elemento declare
+ * un `display` propio (p. ej. `.kll-nav__user { display: inline-flex }`). Sin
+ * esto, por igualdad de especificidad entre `.clase` y `[hidden]` ganaba la
+ * regla declarada después y el bloque de sesión se mostraba a invitados. */
+[hidden] {
+  display: none !important;
+}
+
 /* ---- Estado de sesión en el nav ------------------------------------- */
 .kll-nav__guest,
 .kll-nav__user {
