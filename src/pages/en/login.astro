@@ -1,0 +1,20 @@
+---
+// UI estatica de autenticacion; la logica vive en /api/auth/*.
+export const prerender = true;
+
+/**
+ * en/login.astro — Wrapper fino de la pantalla de login inglesa (/en/login).
+ *
+ * Reutiliza el cuerpo compartido LoginPage.astro bajo src/pages/_shared/
+ * (no enrutado) pasando locale="en", sin duplicar markup. El espejo espanol
+ * vive en src/pages/login.astro.
+ *
+ * Requisitos: 2.2, 2.5, 14.2.
+ */
+import LoginPage from '../_shared/LoginPage.astro';
+import { type Locale } from '../../i18n';
+
+const locale = 'en' as const satisfies Locale;
+---
+
+<LoginPage locale={locale} />

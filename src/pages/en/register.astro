@@ -1,0 +1,21 @@
+---
+// UI estatica de autenticacion; la logica vive en /api/auth/*.
+export const prerender = true;
+
+/**
+ * en/register.astro — Wrapper fino de la pantalla de registro inglesa
+ * (/en/register).
+ *
+ * Reutiliza el cuerpo compartido RegisterPage.astro bajo src/pages/_shared/
+ * (no enrutado) pasando locale="en", sin duplicar markup. El espejo espanol
+ * vive en src/pages/register.astro.
+ *
+ * Requisitos: 2.2, 2.5, 14.2.
+ */
+import RegisterPage from '../_shared/RegisterPage.astro';
+import { type Locale } from '../../i18n';
+
+const locale = 'en' as const satisfies Locale;
+---
+
+<RegisterPage locale={locale} />

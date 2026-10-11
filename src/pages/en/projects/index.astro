@@ -1,0 +1,31 @@
+---
+// Página protegida: SSR (el middleware exige sesión en cada petición).
+// NO se prerenderiza, si no el middleware no podría protegerla.
+export const prerender = false;
+
+/**
+ * en/projects/index.astro — Lista de proyectos (/en/projects), wrapper de ruta en.
+ *
+ * Gemelo inglés de projects/index.astro. Como prefixDefaultLocale es false, la
+ * ruta /en/projects no se autogenera y se declara aquí. Fija locale="en" y
+ * delega el markup en el componente compartido ProjectsListPage, de modo que
+ * ambos locales comparten el 100 % del markup sin duplicarlo (tarea 15.2).
+ *
+ * Requisitos: 2.2, 8.1, 8.4.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectsListPage from '../../../components/pages/ProjectsListPage.astro';
+import { resolveProjectList } from '../../../lib/content-pages';
+import { t, type Locale } from '../../../i18n';
+
+const locale = 'en' as const satisfies Locale;
+
+const projects = await resolveProjectList(locale);
+---
+
+<BaseLayout
+  title={t(locale, 'projects.title')}
+  description={t(locale, 'projects.description')}
+>
+  <ProjectsListPage locale={locale} projects={projects} />
+</BaseLayout>

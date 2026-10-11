@@ -1,0 +1,774 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "2.1 Implementar `src/i18n/index.ts` (tipos base + resolución con fallback)": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928694
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706939327
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791707310725
+      }
+    ],
+    "2.2 Implementar el diccionario español `src/i18n/es.ts`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928756
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791707402448
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791708080721
+      }
+    ],
+    "2.3 Implementar el diccionario inglés `src/i18n/en.ts`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928801
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791708087589
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744160654
+      }
+    ],
+    "3.1 Implementar validación y resolución de locale desde la ruta": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928844
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706940124
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791707311483
+      }
+    ],
+    "3.4 Implementar construcción de URLs equivalentes y por locale": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928885
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791707403456
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791708081527
+      }
+    ],
+    "3.7 Implementar saneamiento de redirect y modelo de opciones del switcher": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928924
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791708088534
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744160967
+      }
+    ],
+    "4. Checkpoint — Núcleo i18n puro compila y sus tests pasan": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928957
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749936358
+      }
+    ],
+    "5.1 Añadir los campos de locale a los esquemas zod (`src/lib/schema.ts`)": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706928998
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744165636
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744591353
+      }
+    ],
+    "5.2 Ajustar los glob loaders para cargar variantes `*.en.md` e inferir `lang` (`src/content.config.ts`)": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929036
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744598328
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746264024
+      }
+    ],
+    "5.3 Ejecutar las validaciones cruzadas de `src/lib/content.ts` por locale": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929108
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744599396
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746262613
+      }
+    ],
+    "6.1 Implementar `publishableVariants` y la resolución con fallback": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929136
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744166176
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744589173
+      }
+    ],
+    "7.1 Implementar la lógica pura de preferencia + acceso a localStorage con fallback": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929165
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744166748
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744590473
+      }
+    ],
+    "7.4 Persistir opcionalmente `languagePreference` en el perfil DynamoDB": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929200
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744600756
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746261595
+      }
+    ],
+    "8.1 Extraer y aplicar `isProtected` locale-aware y redirects localizados": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929237
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744601698
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746265068
+      }
+    ],
+    "9. Checkpoint — Modelo de contenido, resolución, preferencia y middleware validados": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929404
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749937668
+      }
+    ],
+    "10.1 Implementar `src/components/LanguageSwitcher.astro` accesible": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929448
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746273175
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746570452
+      }
+    ],
+    "10.2 Cablear el Language_Switcher dentro de `Nav.astro`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929483
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746578799
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746725566
+      }
+    ],
+    "11.1 Migrar `Nav.astro` y `BaseLayout.astro` a `t(locale, key)`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929516
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746577538
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746724194
+      }
+    ],
+    "11.2 Migrar `ModuleLayout.astro` y las plantillas de página a `t(locale, key)`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929552
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746274688
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746571368
+      }
+    ],
+    "11.3 Migrar los componentes de autenticación a `t(locale, key)`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929588
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746275595
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746572501
+      }
+    ],
+    "12. Implementar el SEO multi-idioma en `<head>` (`BaseLayout.astro`)": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929615
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746580947
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746726714
+      }
+    ],
+    "13. Checkpoint — La interfaz localizada renderiza": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929685
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749938654
+      }
+    ],
+    "14.1 Extraer los cuerpos de las páginas públicas prerenderizadas a componentes compartidos": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929716
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746734201
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747093048
+      }
+    ],
+    "14.2 Extraer los cuerpos de las páginas de contenido SSR a componentes compartidos": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929748
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746733272
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747094457
+      }
+    ],
+    "15.1 Crear los wrappers finos de las páginas públicas en `src/pages/en/`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929784
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747095837
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747199784
+      }
+    ],
+    "15.2 Crear los wrappers finos de las páginas de contenido en `src/pages/en/projects/`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929816
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747096762
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747200687
+      }
+    ],
+    "16. Checkpoint — Ambos locales enrutan sin duplicar markup": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929849
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749939513
+      }
+    ],
+    "17. Traducir los módulos 01–08 a inglés (`index.en.md`, `reviewStatus: 'draft'`)": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929879
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747218913
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791748711579
+      }
+    ],
+    "20. Ejecutar la suite completa de tests (unit + PBT)": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929910
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749908053
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749929555
+      }
+    ],
+    "21. Verificar el build de contenido en verde (no regresión)": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791706929943
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749908869
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749930632
+      }
+    ],
+    "1. Configurar el enrutado i18n nativo y `site` en `astro.config.mjs`": [
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791707338115
+      },
+      {
+        "executionId": "1c11040e-8522-46b4-ad69-52771f2ab429",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791707387860
+      }
+    ],
+    "2. Crear el UI_Dictionary tipado y el helper `t()`": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744160731
+      }
+    ],
+    "3. Implementar las utilidades puras de routing i18n (`src/i18n/routing.ts`)": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744161015
+      }
+    ],
+    "6. Implementar la capa de resolución de contenido localizado (`src/lib/content-i18n.ts`)": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791744589294
+      }
+    ],
+    "7. Implementar la preferencia de idioma (`src/lib/language-preference.ts`)": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746261687
+      }
+    ],
+    "5. Extender el modelo de contenido con `lang`, `translationKey` y `reviewStatus`": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746264081
+      }
+    ],
+    "8. Hacer el Protection_Middleware locale-aware (`src/middleware.ts`)": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746265131
+      }
+    ],
+    "11. Sustituir las cadenas de UI embebidas por lecturas del UI_Dictionary": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746724258
+      }
+    ],
+    "10. Implementar el Language_Switcher y cablearlo en la navegación": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791746725605
+      }
+    ],
+    "14. Extraer los cuerpos de página compartidos a `src/pages/_shared/`": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747094503
+      }
+    ],
+    "15. Crear los wrappers de ruta en inglés `src/pages/en/`": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747200795
+      }
+    ],
+    "18. Traducir los módulos 09–15 a inglés (`index.en.md`, `reviewStatus: 'draft'`)": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791747219437
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791748712642
+      }
+    ],
+    "6.2 Escribir prueba de propiedad de resolución de contenido localizado con fallback": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791748739361
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749648154
+      }
+    ],
+    "2.4 Escribir prueba de propiedad de completitud del UI_Dictionary": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791748740744
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749638424
+      }
+    ],
+    "3.2 Escribir prueba de propiedad de pertenencia al conjunto de locales": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791748741620
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749640704
+      }
+    ],
+    "2.5 Escribir prueba de propiedad de resolución del diccionario con fallback": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749639801
+      }
+    ],
+    "3.3 Escribir prueba de propiedad de resolución del locale desde la ruta": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749642083
+      }
+    ],
+    "3.5 Escribir prueba de propiedad de forma y round-trip de la URL por locale": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749643466
+      }
+    ],
+    "3.6 Escribir prueba de propiedad de los enlaces alternates de SEO": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749644922
+      }
+    ],
+    "3.8 Escribir prueba de propiedad de saneamiento del destino de redirección": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749645800
+      }
+    ],
+    "3.9 Escribir prueba de propiedad del modelo de opciones del Language_Switcher": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749647240
+      }
+    ],
+    "6.3 Escribir prueba de propiedad de preservación de enlaces bajo fallback": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749649622
+      }
+    ],
+    "5.4 Escribir prueba de propiedad del filtro de publicación por locale y estado de revisión": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749650599
+      }
+    ],
+    "7.2 Escribir prueba de propiedad de round-trip y tolerancia de la preferencia": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749655659
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749748726
+      }
+    ],
+    "8.2 Escribir prueba de propiedad de reconocimiento de rutas protegidas locale-aware": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749656894
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749750868
+      }
+    ],
+    "7.3 Escribir prueba de propiedad de identidad del path al aplicar la preferencia": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749749653
+      }
+    ],
+    "18.1 Escribir test de no modificación de las variantes españolas": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749757753
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749889666
+      }
+    ],
+    "19.1 Escribir los tests de integración i18n": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749759262
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749887693
+      }
+    ],
+    "10.3 Escribir test de render del switcher en el Nav": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749759907
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749888564
+      }
+    ],
+    "19. Escribir los tests de integración y smoke restantes": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749887803
+      }
+    ],
+    "11.4 Verificar la ausencia de cadenas literales embebidas (lint/grep)": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749893997
+      },
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749906574
+      }
+    ],
+    "1.1 Escribir smoke test de la configuración i18n": [
+      {
+        "executionId": "b142c10f-aa27-461b-b800-027c039e7981",
+        "chatSessionId": "sess_7da78861-af94-45ec-9f02-4aa54079a06c",
+        "timestamp": 1791749944512
+      }
+    ]
+  }
+}

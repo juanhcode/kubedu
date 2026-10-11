@@ -1,84 +1,23 @@
 ---
+// Prerenderizado estatico: pagina publica sin dependencia de sesion
+// (en modo server, por defecto seria SSR). Mantiene el coste bajo.
+export const prerender = true;
+
 /**
- * 404.astro — Página de contenido no encontrado (ruta comodín `*`).
+ * 404.astro — Wrapper fino de la pagina de contenido no encontrado (ruta
+ * comodin, locale espanol).
  *
- * Se muestra cuando el Student solicita una ruta de contenido inexistente.
- * Indica claramente que el contenido no fue encontrado y ofrece un enlace de
- * retorno a la lista de proyectos (`/projects`) para que el Student pueda
- * continuar su recorrido (Requisitos 1.7, 2.3, 4.5).
+ * El markup real vive en el componente compartido NotFoundPage.astro bajo
+ * src/pages/_shared/ (no enrutado). Esta pagina solo resuelve el locale y
+ * delega, para que la 404 inglesa reutilice el mismo cuerpo (tarea 15.1).
  *
- * HTML estático sin JS de framework (Requisitos 26.1, 26.4). Usa `BaseLayout`
- * para la estructura común y las clases `kll-*` / tokens de `global.css`.
- *
- * Requisitos: 1.7, 2.3, 4.5.
+ * Requisitos: 2.5, 14.1, 14.2.
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFoundPage from './_shared/NotFoundPage.astro';
+import { type Locale } from '../i18n';
+
+// Locale activo resuelto por la ruta; en Default_Locale cae a 'es'.
+const locale = (Astro.currentLocale ?? 'es') as Locale;
 ---
 
-<BaseLayout
-  title="Contenido no encontrado — Lumen"
-  description="La ruta solicitada no existe. Vuelve a la lista de proyectos para continuar aprendiendo."
->
-  <section class="kll-notfound" aria-labelledby="kll-notfound-title">
-    <p class="kll-notfound__code">404</p>
-    <h1 id="kll-notfound-title" class="kll-notfound__title">
-      Contenido no encontrado
-    </h1>
-    <p class="kll-notfound__text">
-      La página o el contenido que buscas no existe o no está disponible. Puede
-      que el enlace sea incorrecto o que el contenido aún no se haya publicado.
-    </p>
-    <p>
-      <a class="kll-button kll-button--primary" href="/projects">
-        Volver a la lista de proyectos
-      </a>
-    </p>
-  </section>
-</BaseLayout>
-
-<style>
-  .kll-notfound {
-    padding-block: var(--kll-space-5);
-    max-width: 48rem;
-  }
-
-  .kll-notfound__code {
-    margin: 0 0 var(--kll-space-2);
-    font-family: var(--kll-font-mono);
-    font-size: 3rem;
-    font-weight: 600;
-    color: var(--kll-accent);
-    line-height: 1;
-  }
-
-  .kll-notfound__title {
-    margin: 0 0 var(--kll-space-3);
-    font-size: clamp(1.6rem, 3vw + 1rem, 2.25rem);
-  }
-
-  .kll-notfound__text {
-    margin: 0 0 var(--kll-space-4);
-    color: var(--kll-text-muted);
-  }
-
-  .kll-button {
-    display: inline-block;
-    padding: var(--kll-space-2) var(--kll-space-4);
-    border-radius: var(--kll-radius);
-    border: 1px solid var(--kll-border);
-    font-weight: 600;
-  }
-
-  .kll-button--primary {
-    background: var(--kll-accent-strong);
-    border-color: var(--kll-accent-strong);
-    color: #fff;
-  }
-
-  .kll-button--primary:hover,
-  .kll-button--primary:focus-visible {
-    background: var(--kll-accent);
-    border-color: var(--kll-accent);
-    text-decoration: none;
-  }
-</style>
+<NotFoundPage locale={locale} />

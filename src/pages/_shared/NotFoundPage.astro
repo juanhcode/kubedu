@@ -1,0 +1,93 @@
+---
+/**
+ * NotFoundPage.astro — Cuerpo compartido de la pagina 404 (contenido no encontrado).
+ *
+ * Se muestra cuando el Student solicita una ruta de contenido inexistente.
+ * Indica claramente que el contenido no fue encontrado y ofrece un enlace de
+ * retorno a la lista de proyectos (/projects) para que el Student pueda
+ * continuar su recorrido.
+ *
+ * Vive bajo src/pages/_shared/ (prefijo _ ⇒ Astro NO lo enruta): la pagina
+ * espanola (src/pages/404.astro) y el wrapper ingles (tarea 15.1) delegan en
+ * este cuerpo pasando el locale como prop, sin duplicar markup. HTML estatico
+ * sin JS de framework; usa BaseLayout y las clases kll-* / tokens de global.css.
+ *
+ * Requisitos: 2.5, 14.2.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, DEFAULT_LOCALE, type Locale } from '../../i18n';
+
+interface Props {
+  /** Locale activo; lo inyecta la pagina/wrapper que renderiza este cuerpo. */
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+---
+
+<BaseLayout
+  title={t(locale, 'notFound.title')}
+  description={t(locale, 'notFound.description')}
+>
+  <section class="kll-notfound" aria-labelledby="kll-notfound-title">
+    <p class="kll-notfound__code">{t(locale, 'notFound.code')}</p>
+    <h1 id="kll-notfound-title" class="kll-notfound__title">
+      {t(locale, 'notFound.heading')}
+    </h1>
+    <p class="kll-notfound__text">
+      {t(locale, 'notFound.text')}
+    </p>
+    <p>
+      <a class="kll-button kll-button--primary" href="/projects">
+        {t(locale, 'notFound.backLink')}
+      </a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .kll-notfound {
+    padding-block: var(--kll-space-5);
+    max-width: 48rem;
+  }
+
+  .kll-notfound__code {
+    margin: 0 0 var(--kll-space-2);
+    font-family: var(--kll-font-mono);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--kll-accent);
+    line-height: 1;
+  }
+
+  .kll-notfound__title {
+    margin: 0 0 var(--kll-space-3);
+    font-size: clamp(1.6rem, 3vw + 1rem, 2.25rem);
+  }
+
+  .kll-notfound__text {
+    margin: 0 0 var(--kll-space-4);
+    color: var(--kll-text-muted);
+  }
+
+  .kll-button {
+    display: inline-block;
+    padding: var(--kll-space-2) var(--kll-space-4);
+    border-radius: var(--kll-radius);
+    border: 1px solid var(--kll-border);
+    font-weight: 600;
+  }
+
+  .kll-button--primary {
+    background: var(--kll-accent-strong);
+    border-color: var(--kll-accent-strong);
+    color: #fff;
+  }
+
+  .kll-button--primary:hover,
+  .kll-button--primary:focus-visible {
+    background: var(--kll-accent);
+    border-color: var(--kll-accent);
+    text-decoration: none;
+  }
+</style>

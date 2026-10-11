@@ -1,0 +1,495 @@
+---
+/**
+ * HomePage.astro — Cuerpo compartido de la Home (Lumen).
+ *
+ * Contiene el markup real de la página de inicio: hero con marca y efecto de
+ * luz, constelacion de logos del ecosistema con flotacion, y secciones que se
+ * revelan al hacer scroll. Respeta prefers-reduced-motion.
+ *
+ * Este componente vive bajo src/pages/_shared/ (prefijo _ ⇒ Astro NO lo enruta)
+ * para que tanto la pagina espanola sin prefijo (src/pages/index.astro) como el
+ * wrapper ingles (src/pages/en/index.astro, tarea 15.1) reutilicen el mismo
+ * markup pasando el locale como prop (es / en), sin duplicar codigo.
+ *
+ * Iconos del ecosistema: dashboard-icons (homarr-labs), licencia Apache-2.0,
+ * servidos localmente desde public/icons/ecosystem/.
+ *
+ * Requisitos: 2.1, 2.2, 2.3, 2.5, 14.2, 27.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, DEFAULT_LOCALE, type Locale } from '../../i18n';
+
+interface Props {
+  /** Locale activo; lo inyecta la pagina/wrapper que renderiza este cuerpo. */
+  locale?: Locale;
+}
+
+// El locale llega como prop; si faltara, cae a Default_Locale por seguridad.
+const { locale = DEFAULT_LOCALE } = Astro.props;
+
+/** Tecnologias de la constelacion del hero (con posicion y ritmo de flotacion). */
+const constellation = [
+  { name: 'Kubernetes',   icon: '/icons/ecosystem/kubernetes.svg',   size: 'lg', delay: '0s'   },
+  { name: 'Docker',       icon: '/icons/ecosystem/docker.svg',        size: 'lg', delay: '0.6s' },
+  { name: 'Helm',         icon: '/icons/ecosystem/helm.svg',          size: 'md', delay: '1.2s' },
+  { name: 'Prometheus',   icon: '/icons/ecosystem/prometheus.svg',    size: 'md', delay: '0.3s' },
+  { name: 'Grafana',      icon: '/icons/ecosystem/grafana.svg',       size: 'md', delay: '0.9s' },
+  { name: 'Loki',         icon: '/icons/ecosystem/loki.svg',          size: 'sm', delay: '1.5s' },
+  { name: 'Cilium',       icon: '/icons/ecosystem/cilium.svg',        size: 'md', delay: '0.4s' },
+  { name: 'Terraform',    icon: '/icons/ecosystem/terraform.svg',     size: 'sm', delay: '1.1s' },
+  { name: 'Argo CD',      icon: '/icons/ecosystem/argo-cd.svg',       size: 'sm', delay: '0.7s' },
+  { name: 'Istio',        icon: '/icons/ecosystem/istio.svg',         size: 'sm', delay: '1.4s' },
+  { name: 'Vault',        icon: '/icons/ecosystem/vault.svg',         size: 'sm', delay: '0.2s' },
+  { name: 'cert-manager', icon: '/icons/ecosystem/cert-manager.svg',  size: 'sm', delay: '1.0s' },
+];
+
+const techs = [
+  { name: 'Kubernetes',   icon: '/icons/ecosystem/kubernetes.svg',   desc: 'Orquestación de contenedores' },
+  { name: 'Docker',       icon: '/icons/ecosystem/docker.svg',        desc: 'Contenedores y runtime' },
+  { name: 'Helm',         icon: '/icons/ecosystem/helm.svg',          desc: 'Gestión de paquetes K8s' },
+  { name: 'Prometheus',   icon: '/icons/ecosystem/prometheus.svg',    desc: 'Métricas y alertas' },
+  { name: 'Grafana',      icon: '/icons/ecosystem/grafana.svg',       desc: 'Visualización y dashboards' },
+  { name: 'Loki',         icon: '/icons/ecosystem/loki.svg',          desc: 'Agregación de logs' },
+  { name: 'Cilium',       icon: '/icons/ecosystem/cilium.svg',        desc: 'Redes y seguridad eBPF' },
+  { name: 'Terraform',    icon: '/icons/ecosystem/terraform.svg',     desc: 'Infraestructura como código' },
+  { name: 'Argo CD',      icon: '/icons/ecosystem/argo-cd.svg',       desc: 'GitOps y despliegue continuo' },
+  { name: 'Istio',        icon: '/icons/ecosystem/istio.svg',         desc: 'Service mesh' },
+  { name: 'Vault',        icon: '/icons/ecosystem/vault.svg',         desc: 'Gestión de secretos' },
+  { name: 'cert-manager', icon: '/icons/ecosystem/cert-manager.svg',  desc: 'Certificados TLS automáticos' },
+];
+
+const pilares = [
+  { icon: '⚡', titulo: t(locale, 'home.pillars.learnByDoing.title'), texto: t(locale, 'home.pillars.learnByDoing.text') },
+  { icon: '🗂️', titulo: t(locale, 'home.pillars.projectBased.title'), texto: t(locale, 'home.pillars.projectBased.text') },
+  { icon: '🔍', titulo: t(locale, 'home.pillars.technicalAccuracy.title'), texto: t(locale, 'home.pillars.technicalAccuracy.text') },
+];
+---
+
+<BaseLayout
+  title={t(locale, 'home.title')}
+  description={t(locale, 'home.description')}
+>
+
+  <!-- ═══════════════════════════════════════════════════════ HERO ══ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <div class="hero__copy" data-reveal>
+      <p class="hero__eyebrow">{t(locale, 'home.hero.eyebrow')}</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__brand">{t(locale, 'home.hero.brand')}</span>
+        <span class="hero__tagline">{t(locale, 'home.hero.tagline')}</span>
+      </h1>
+      <p class="hero__lead">
+        {t(locale, 'home.hero.lead')}
+      </p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="/projects">{t(locale, 'home.hero.ctaProjects')}</a>
+        <a class="btn btn--ghost" href="#ecosystem">{t(locale, 'home.hero.ctaExplore')}</a>
+      </div>
+    </div>
+
+    <!-- Constelación de iconos con flotación -->
+    <div class="constellation" aria-hidden="true">
+      {constellation.map((tech, i) => (
+        <div
+          class={`orb orb--${tech.size}`}
+          style={`--float-delay:${tech.delay};--reveal-order:${i}`}
+          title={tech.name}
+        >
+          <img src={tech.icon} alt={tech.name} loading="eager" decoding="async" />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ ECOSYSTEM GRID ══ -->
+  <section id="ecosystem" class="ecosystem" aria-labelledby="ecosystem-title">
+    <header class="ecosystem__header" data-reveal>
+      <h2 id="ecosystem-title" class="ecosystem__title">{t(locale, 'home.ecosystem.title')}</h2>
+      <p class="ecosystem__subtitle">
+        {t(locale, 'home.ecosystem.subtitle')}
+      </p>
+    </header>
+
+    <ul class="tech-grid" role="list">
+      {techs.map((tech, i) => (
+        <li class="tech-card" data-reveal style={`--reveal-order:${i}`}>
+          <div class="tech-card__icon">
+            <img src={tech.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          </div>
+          <div class="tech-card__info">
+            <span class="tech-card__name">{tech.name}</span>
+            <span class="tech-card__desc">{tech.desc}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ HOW IT WORKS ══ -->
+  <section class="pillars" aria-labelledby="pillars-title">
+    <h2 id="pillars-title" class="pillars__title" data-reveal>{t(locale, 'home.pillars.title')}</h2>
+    <ul class="pillars__list">
+      {pilares.map((p, i) => (
+        <li class="pillar" data-reveal style={`--reveal-order:${i}`}>
+          <span class="pillar__icon" aria-hidden="true">{p.icon}</span>
+          <h3 class="pillar__title">{p.titulo}</h3>
+          <p class="pillar__text">{p.texto}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ CTA ══ -->
+  <section class="cta-band" data-reveal aria-labelledby="cta-title">
+    <h2 id="cta-title" class="cta-band__title">{t(locale, 'home.cta.title')}</h2>
+    <p class="cta-band__sub">
+      {t(locale, 'home.cta.subtitle')}
+    </p>
+    <a class="btn btn--primary btn--lg" href="/projects">{t(locale, 'home.cta.button')}</a>
+  </section>
+
+  <aside class="fallback" role="note" aria-label={t(locale, 'home.fallback.ariaLabel')}>
+    <p>{t(locale, 'home.fallback.text')}
+      <a href="/projects">{t(locale, 'home.fallback.link')}</a>
+    </p>
+  </aside>
+
+</BaseLayout>
+
+<style>
+/* ═══ HERO ══════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--kll-border);
+  margin-bottom: var(--kll-space-5);
+  overflow: visible;
+}
+
+/* Halo de luz detrás del hero (identidad "Lumen" = luz). */
+.hero__glow {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  width: 55rem;
+  height: 55rem;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at center, var(--kll-glow) 0%, var(--kll-glow) 30%, transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+  animation: glow-pulse 7s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.65; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.hero__copy, .constellation { position: relative; z-index: 1; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .constellation { display: none; }
+}
+
+.hero__eyebrow {
+  margin: 0 0 var(--kll-space-2);
+  font-family: var(--kll-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kll-accent);
+}
+
+.hero__title {
+  margin: 0 0 var(--kll-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kll-space-2);
+}
+
+.hero__brand {
+  font-size: clamp(3rem, 7vw + 1rem, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #e6edf3 0%, #58a6ff 55%, #a371f7 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.hero__tagline {
+  font-size: clamp(1.1rem, 1.5vw + 0.6rem, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--kll-text);
+}
+
+.hero__lead {
+  margin: 0 0 var(--kll-space-4);
+  max-width: 42rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--kll-text-muted);
+}
+
+.hero__ctas { display: flex; flex-wrap: wrap; gap: var(--kll-space-2); }
+
+/* ═══ Botones ═══════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--kll-radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+.btn--primary {
+  background: var(--kll-accent-strong);
+  border-color: var(--kll-accent-strong);
+  color: #fff;
+}
+.btn--primary:hover, .btn--primary:focus-visible {
+  background: var(--kll-accent);
+  border-color: var(--kll-accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--kll-glow);
+}
+.btn--ghost {
+  background: transparent;
+  border-color: var(--kll-border);
+  color: var(--kll-text-muted);
+}
+.btn--ghost:hover, .btn--ghost:focus-visible {
+  border-color: var(--kll-accent);
+  color: var(--kll-accent);
+  text-decoration: none;
+}
+.btn--lg { padding: 0.75rem 2rem; font-size: 1.05rem; }
+
+/* ═══ Constelación ══════════════════════════════════════════════════ */
+.constellation {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--kll-border);
+  background:
+    radial-gradient(ellipse at 60% 40%, var(--kll-glow) 0%, transparent 65%);
+}
+
+.orb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--kll-bg-elevated);
+  border: 1px solid var(--kll-border);
+  cursor: default;
+  /* Entrada: aparece con un pop, luego flota en bucle. */
+  opacity: 0;
+  animation:
+    orb-in 0.5s ease-out forwards,
+    orb-float 6s ease-in-out infinite;
+  animation-delay:
+    calc(var(--reveal-order) * 0.08s),
+    calc(0.6s + var(--float-delay, 0s));
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orb:hover {
+  transform: translateY(-5px) scale(1.08);
+  border-color: var(--kll-accent);
+  box-shadow: 0 8px 24px var(--kll-glow);
+  z-index: 2;
+}
+
+@keyframes orb-in {
+  from { opacity: 0; transform: scale(0.5) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+.orb--lg { padding: 1.1rem; }
+.orb--md { padding: 0.85rem; }
+.orb--sm { padding: 0.65rem; }
+.orb img { display: block; object-fit: contain; }
+.orb--lg img { width: 52px; height: 52px; }
+.orb--md img { width: 40px; height: 40px; }
+.orb--sm img { width: 30px; height: 30px; }
+
+/* ═══ Reveal al hacer scroll (data-reveal) ══════════════════════════ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: calc(var(--reveal-order, 0) * 0.06s);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══ Ecosystem ═════════════════════════════════════════════════════ */
+.ecosystem { margin-bottom: var(--kll-space-5); }
+.ecosystem__header { margin-bottom: var(--kll-space-4); }
+.ecosystem__title { margin: 0 0 var(--kll-space-2); font-size: 1.6rem; }
+.ecosystem__subtitle { margin: 0; color: var(--kll-text-muted); max-width: 50rem; }
+
+.tech-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+}
+
+.tech-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--kll-bg-elevated);
+  border: 1px solid var(--kll-border);
+  border-radius: var(--kll-radius);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.tech-card:hover {
+  border-color: var(--kll-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.tech-card__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+.tech-card__icon img { width: 28px; height: 28px; object-fit: contain; }
+.tech-card__info { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.tech-card__name {
+  font-weight: 600; font-size: 0.9rem; color: var(--kll-text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tech-card__desc {
+  font-size: 0.78rem; color: var(--kll-text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ═══ Pillars ═══════════════════════════════════════════════════════ */
+.pillars { margin-bottom: var(--kll-space-5); }
+.pillars__title { margin: 0 0 var(--kll-space-4); font-size: 1.6rem; }
+.pillars__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--kll-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.pillar {
+  padding: var(--kll-space-4);
+  background: var(--kll-bg-elevated);
+  border: 1px solid var(--kll-border);
+  border-radius: var(--kll-radius);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.pillar:hover { border-color: var(--kll-accent); transform: translateY(-2px); }
+.pillar__icon { display: block; font-size: 1.5rem; margin-bottom: var(--kll-space-2); }
+.pillar__title { margin: 0 0 var(--kll-space-2); font-size: 1.05rem; }
+.pillar__text { margin: 0; color: var(--kll-text-muted); font-size: 0.95rem; line-height: 1.65; }
+
+/* ═══ CTA band ══════════════════════════════════════════════════════ */
+.cta-band {
+  text-align: center;
+  padding: var(--kll-space-5) var(--kll-space-4);
+  background:
+    radial-gradient(ellipse at center, var(--kll-glow) 0%, transparent 70%),
+    var(--kll-bg-elevated);
+  border: 1px solid var(--kll-border);
+  border-radius: var(--kll-radius);
+  margin-bottom: var(--kll-space-5);
+}
+.cta-band__title { margin: 0 0 var(--kll-space-2); font-size: 1.6rem; }
+.cta-band__sub { margin: 0 0 var(--kll-space-4); color: var(--kll-text-muted); }
+
+/* ═══ Fallback ══════════════════════════════════════════════════════ */
+.fallback {
+  padding: var(--kll-space-2) var(--kll-space-3);
+  color: var(--kll-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ═══ Accesibilidad: desactivar animaciones si se prefiere ═════════ */
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow,
+  .hero__brand,
+  .orb {
+    animation: none !important;
+  }
+  .orb { opacity: 1; }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+
+<script>
+  // Reveal progresivo al entrar en viewport (IntersectionObserver).
+  // Si el usuario prefiere menos movimiento, se muestran de inmediato.
+  function setupReveal() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = document.querySelectorAll('[data-reveal]');
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
+  setupReveal();
+  // Re-ejecuta tras navegaciones del ClientRouter (si se habilita en el futuro).
+  document.addEventListener('astro:page-load', setupReveal);
+</script>

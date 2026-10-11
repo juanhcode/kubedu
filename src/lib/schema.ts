@@ -178,6 +178,21 @@ export const LabStep = z.object({
 export type LabStep = z.infer<typeof LabStep>;
 
 /**
+ * Locale soportado por la plataforma (Requisitos 7.1, 11.3, 11.4).
+ * `'es'` es el idioma original; `'en'` es la traducción.
+ */
+export const Locale = z.enum(['es', 'en']);
+export type Locale = z.infer<typeof Locale>;
+
+/**
+ * Estado de revisión de un contenido traducido (ReviewStatus).
+ * Requisitos 11.3, 11.4: el contenido en español parte siempre como
+ * `'published'`; el contenido en inglés nace como `'draft'` hasta que se revisa.
+ */
+export const ReviewStatus = z.enum(['draft', 'published']);
+export type ReviewStatus = z.infer<typeof ReviewStatus>;
+
+/**
  * Enunciado estructurado de un challenge (ChallengeBrief).
  * Requisito 28.3: objetivo, criterios de aceptación (al menos uno) y entregables.
  */

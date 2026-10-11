@@ -1,35 +1,107 @@
 ---
 /**
- * OAuthButtons.astro — Botones de acceso con proveedores externos
- * (Google y GitHub). SOLO UI: son enlaces inertes (href="#") hasta que se
- * conecte la autenticación real.
+ * OAuthButtons.astro — Botones de acceso con proveedores externos.
  *
- * @param action Texto de acción, p. ej. "Continuar con" o "Regístrate con".
+ * GitHub está CONECTADO al flujo real de Better Auth (vía un <script> de
+ * cliente que llama a authClient.signIn.social). Google queda como botón
+ * preparado (deshabilitado visualmente) hasta integrar su proveedor.
+ *
+ * Tras un login correcto se redirige a callbackURL (por defecto /projects).
+ * Además se recuerda el último proveedor usado en localStorage para sugerirlo
+ * en la próxima visita (Requisito del usuario: "recordar método de acceso").
+ *
+ * Las cadenas de interfaz se resuelven desde el UI_Dictionary vía t(locale, key)
+ * (Requisitos 3.4, 3.5, 6.3, 6.4). El texto de acción llega por el prop action
+ * ya traducido desde la página que lo invoca.
+ *
+ * @param action Texto de acción ya traducido, p. ej. "Continuar con".
  */
+import { t, type Locale } from '../../i18n';
+
 interface Props {
   action?: string;
 }
-const { action = 'Continuar con' } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+const { action = t(locale, 'auth.oauth.continueWith') } = Astro.props;
+
+const githubLabel = t(locale, 'auth.oauth.github');
+const googleLabel = t(locale, 'auth.oauth.google');
+const googleSoon = t(locale, 'auth.oauth.googleSoon');
+const lastLabel = t(locale, 'auth.oauth.last');
 ---
 
 <div class="oauth">
-  <a class="oauth__btn" href="#" role="button" aria-label={`${action} Google`}>
+  <button class="oauth__btn" type="button" data-provider="github" aria-label={`${action} ${githubLabel}`}>
+    <svg class="oauth__icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+      <path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-1.86c-3.06.67-3.71-1.47-3.71-1.47-.5-1.28-1.22-1.62-1.22-1.62-1-.68.07-.67.07-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.69-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.14-2.95-.11-.28-.5-1.4.11-2.92 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 5.56 0c2.12-1.43 3.05-1.13 3.05-1.13.61 1.52.22 2.64.11 2.92.71.77 1.14 1.75 1.14 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1z"/>
+    </svg>
+    <span>{action} {githubLabel}</span>
+    <span class="oauth__last" data-last-badge="github" hidden>{lastLabel}</span>
+  </button>
+
+  <button class="oauth__btn oauth__btn--soon" type="button" data-provider="google" disabled aria-label={`${action} ${googleLabel} (${googleSoon})`}>
     <svg class="oauth__icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/>
       <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/>
       <path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/>
       <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.05l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/>
     </svg>
-    <span>{action} Google</span>
-  </a>
-
-  <a class="oauth__btn" href="#" role="button" aria-label={`${action} GitHub`}>
-    <svg class="oauth__icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
-      <path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-1.86c-3.06.67-3.71-1.47-3.71-1.47-.5-1.28-1.22-1.62-1.22-1.62-1-.68.07-.67.07-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.69-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.14-2.95-.11-.28-.5-1.4.11-2.92 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 5.56 0c2.12-1.43 3.05-1.13 3.05-1.13.61 1.52.22 2.64.11 2.92.71.77 1.14 1.75 1.14 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1z"/>
-    </svg>
-    <span>{action} GitHub</span>
-  </a>
+    <span>{action} {googleLabel}</span>
+    <span class="oauth__soon">{googleSoon}</span>
+  </button>
 </div>
+
+<script>
+  import { authClient } from '../../lib/auth/client';
+
+  const LAST_KEY = 'lumen:last-provider';
+
+  function getRedirectTarget(): string {
+    // Respeta ?redirect=... (lo pone el middleware al bloquear una ruta).
+    const params = new URLSearchParams(window.location.search);
+    const r = params.get('redirect');
+    return r ? decodeURIComponent(r) : '/projects';
+  }
+
+  function markLastProvider() {
+    // Resalta el proveedor usado la última vez (sugerencia, no bloqueo).
+    try {
+      const last = localStorage.getItem(LAST_KEY);
+      if (!last) return;
+      const badge = document.querySelector(`[data-last-badge="${last}"]`);
+      if (badge) badge.removeAttribute('hidden');
+    } catch {
+      /* localStorage no disponible: simplemente no sugerimos nada */
+    }
+  }
+
+  function setupOAuth() {
+    markLastProvider();
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-provider]');
+    buttons.forEach((btn) => {
+      if (btn.disabled || btn.dataset.oauthBound === 'true') return;
+      btn.dataset.oauthBound = 'true';
+      btn.addEventListener('click', async () => {
+        const provider = btn.dataset.provider;
+        if (provider !== 'github') return;
+        btn.setAttribute('aria-busy', 'true');
+        try {
+          localStorage.setItem(LAST_KEY, provider);
+        } catch { /* ignorar */ }
+        // Inicia el flujo OAuth; Better Auth redirige a GitHub y de vuelta al
+        // callback. callbackURL es a dónde volvemos tras autenticar.
+        await authClient.signIn.social({
+          provider: 'github',
+          callbackURL: getRedirectTarget(),
+          errorCallbackURL: '/login?error=oauth',
+        });
+      });
+    });
+  }
+
+  setupOAuth();
+  document.addEventListener('astro:page-load', setupOAuth);
+</script>
 
 <style>
   .oauth {
@@ -39,6 +111,7 @@ const { action = 'Continuar con' } = Astro.props;
   }
 
   .oauth__btn {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -48,19 +121,53 @@ const { action = 'Continuar con' } = Astro.props;
     border-radius: var(--kll-radius);
     background: var(--kll-bg);
     color: var(--kll-text);
+    font-family: inherit;
     font-size: 0.95rem;
     font-weight: 600;
+    cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
 
-  .oauth__btn:hover,
-  .oauth__btn:focus-visible {
+  .oauth__btn:hover:not(:disabled),
+  .oauth__btn:focus-visible:not(:disabled) {
     border-color: var(--kll-accent);
     background: var(--kll-hover);
     text-decoration: none;
   }
 
-  .oauth__icon {
-    flex: none;
+  .oauth__btn[aria-busy='true'] {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .oauth__btn--soon {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .oauth__icon { flex: none; }
+
+  /* Insignia "Último" del proveedor usado la última vez. */
+  .oauth__last {
+    position: absolute;
+    right: 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--kll-accent);
+    background: var(--kll-hover);
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+  }
+
+  .oauth__soon {
+    position: absolute;
+    right: 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--kll-text-muted);
   }
 </style>

@@ -23,6 +23,10 @@
  * 26.1 y 26.4 (estética y estructura HTML estática heredadas de BaseLayout).
  */
 import BaseLayout from './BaseLayout.astro';
+import { t, type Locale } from '../i18n';
+
+// Locale activo resuelto por la ruta; en Default_Locale cae a 'es'.
+const locale = (Astro.currentLocale ?? 'es') as Locale;
 
 interface Props {
   /** Título del módulo; alimenta `<title>` vía BaseLayout y la cabecera. */
@@ -52,12 +56,16 @@ const {
 } = Astro.props;
 
 // Indicador textual de "módulo actual": "Módulo N de M" cuando hay datos de
-// orden/total, o el título del módulo en caso contrario (Requisito 26.2).
+// orden/total, o solo "Módulo N" en caso contrario (Requisito 26.2). Las
+// plantillas del UI_Dictionary usan marcadores entre llaves que se sustituyen
+// aquí (interpolación en el punto de llamada).
 const positionLabel =
   typeof moduleOrder === 'number' && typeof moduleCount === 'number'
-    ? `Módulo ${moduleOrder} de ${moduleCount}`
+    ? t(locale, 'module.counter')
+        .replace('{current}', String(moduleOrder))
+        .replace('{total}', String(moduleCount))
     : typeof moduleOrder === 'number'
-      ? `Módulo ${moduleOrder}`
+      ? t(locale, 'module.counterShort').replace('{current}', String(moduleOrder))
       : null;
 
 ---
@@ -74,7 +82,7 @@ const positionLabel =
         )}
         <h1 class="kll-module__title">{title}</h1>
         {positionLabel && (
-          <p class="kll-module__current" aria-label="Módulo actual">
+          <p class="kll-module__current" aria-label={t(locale, 'module.currentLabel')}>
             {positionLabel}
           </p>
         )}
@@ -86,10 +94,10 @@ const positionLabel =
         client:load />`). Si no se provee, se muestra un marcador estático
         accesible para no romper el marco.
       */}
-      <div class="kll-module__progress" aria-label="Progreso del proyecto">
+      <div class="kll-module__progress" aria-label={t(locale, 'module.progressLabel')}>
         <slot name="progress">
           <p class="kll-module__progress-fallback">
-            El progreso del proyecto aparecerá aquí.
+            {t(locale, 'module.progressFallback')}
           </p>
         </slot>
       </div>

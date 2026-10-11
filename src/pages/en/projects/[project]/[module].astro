@@ -1,0 +1,40 @@
+---
+// Página protegida: SSR (el middleware exige sesión en cada petición).
+// NO se prerenderiza, si no el middleware no podría protegerla.
+export const prerender = false;
+
+/**
+ * en/projects/[project]/[module].astro — Página de módulo (SSR), wrapper de ruta en.
+ *
+ * Gemelo inglés de projects/[project]/[module].astro. Fija locale="en", resuelve
+ * el módulo por Astro.params.module con resolveModulePage (variante en o fallback
+ * a es) y responde 404 aquí si no existe en ningún locale. Renderiza el cuerpo
+ * Markdown/MDX de la variante resuelta con render() y pasa el Content y los datos
+ * al componente compartido ModulePage, sin duplicar markup (tarea 15.2).
+ *
+ * Requisitos: 2.2, 8.1, 8.2, 8.4, 8.8, 10.6.
+ */
+import ModulePage from '../../../../components/pages/ModulePage.astro';
+import { resolveModulePage, render } from '../../../../lib/content-pages';
+import { type Locale } from '../../../../i18n';
+
+const locale = 'en' as const satisfies Locale;
+
+const moduleSlug = Astro.params.module;
+
+const page = moduleSlug
+  ? await resolveModulePage(moduleSlug, locale)
+  : null;
+
+// Slug de módulo inexistente o inválido en cualquier locale → 404.
+if (page === null) {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+// Cuerpo Markdown/MDX de la variante resuelta, renderizado en runtime. Se hace
+// aquí (wrapper) porque render() necesita la entrada concreta; el componente
+// compartido solo pinta el Content resultante.
+const { Content } = await render(page.entry);
+---
+
+<ModulePage locale={locale} page={page} Content={Content} />

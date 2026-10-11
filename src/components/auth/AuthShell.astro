@@ -7,13 +7,19 @@
  * Centra una tarjeta sobre un fondo con un resplandor sutil (identidad "Lumen").
  * El contenido del formulario llega por el <slot> por defecto; el pie opcional
  * (enlaces de cambio de pantalla) por el slot "footer".
+ *
+ * La marca se resuelve desde el UI_Dictionary vía t(locale, key) (Requisitos
+ * 3.4, 3.5, 6.3, 6.4); el título y subtítulo llegan ya traducidos por props.
  */
+import { t, type Locale } from '../../i18n';
+
 interface Props {
-  /** Título grande de la tarjeta (p. ej. "Inicia sesión"). */
+  /** Título grande de la tarjeta, ya traducido (p. ej. "Inicia sesión"). */
   heading: string;
-  /** Subtítulo breve bajo el título. */
+  /** Subtítulo breve bajo el título, ya traducido. */
   subheading?: string;
 }
+const locale = (Astro.currentLocale ?? 'es') as Locale;
 const { heading, subheading } = Astro.props;
 ---
 
@@ -23,7 +29,7 @@ const { heading, subheading } = Astro.props;
   <section class="auth__card" aria-labelledby="auth-heading">
     <a class="auth__brand" href="/">
       <span class="auth__brand-mark" aria-hidden="true"></span>
-      Lumen
+      {t(locale, 'nav.brand')}
     </a>
 
     <header class="auth__header">

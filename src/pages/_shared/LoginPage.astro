@@ -1,0 +1,59 @@
+---
+/**
+ * LoginPage.astro — Cuerpo compartido de la pantalla de inicio de sesion (SOLO UI).
+ *
+ * Botones de Google/GitHub, separador, y formulario email + contrasena. El
+ * formulario no envia a ningun backend todavia (autenticacion pendiente).
+ *
+ * Vive bajo src/pages/_shared/ (prefijo _ ⇒ Astro NO lo enruta): la pagina
+ * espanola (src/pages/login.astro) y el wrapper ingles (tarea 15.1) delegan en
+ * este cuerpo pasando el locale como prop, sin duplicar markup. La composicion
+ * AuthShell + OAuthButtons se mantiene intacta.
+ *
+ * Requisitos: 2.5, 14.2.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthShell from '../../components/auth/AuthShell.astro';
+import OAuthButtons from '../../components/auth/OAuthButtons.astro';
+import { t, DEFAULT_LOCALE, type Locale } from '../../i18n';
+
+interface Props {
+  /** Locale activo; lo inyecta la pagina/wrapper que renderiza este cuerpo. */
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+---
+
+<BaseLayout
+  title={t(locale, 'auth.login.title')}
+  description={t(locale, 'auth.login.description')}
+>
+  <AuthShell heading={t(locale, 'auth.login.heading')} subheading={t(locale, 'auth.login.subheading')}>
+    <OAuthButtons action={t(locale, 'auth.oauth.continueWith')} />
+
+    <div class="auth-sep"><span>{t(locale, 'auth.separator')}</span></div>
+
+    {/* SOLO UI: el formulario no envia datos todavia. */}
+    <form class="auth-form" onsubmit="return false">
+      <label class="auth-field">
+        <span class="auth-field__label">{t(locale, 'auth.field.email')}</span>
+        <input class="auth-field__input" type="email" name="email" autocomplete="email" placeholder={t(locale, 'auth.field.emailPlaceholder')} required />
+      </label>
+
+      <label class="auth-field">
+        <span class="auth-field__label">
+          {t(locale, 'auth.field.password')}
+          <a class="auth-field__aside" href="/forgot-password">{t(locale, 'auth.field.forgotPassword')}</a>
+        </span>
+        <input class="auth-field__input" type="password" name="password" autocomplete="current-password" placeholder={t(locale, 'auth.field.passwordPlaceholder')} required />
+      </label>
+
+      <button class="auth-submit" type="submit">{t(locale, 'auth.login.submit')}</button>
+    </form>
+
+    <p slot="footer">
+      {t(locale, 'auth.login.footerText')} <a href="/register">{t(locale, 'auth.login.footerLink')}</a>
+    </p>
+  </AuthShell>
+</BaseLayout>

@@ -1,0 +1,430 @@
+---
+/**
+ * ModulePage.astro — Cuerpo compartido de la pagina de modulo.
+ *
+ * Componente de PRESENTACION PURA (no es una ruta: vive en src/components/pages/
+ * para que el router de Astro nunca lo convierta en pagina). Recibe el locale
+ * activo, los datos ya resueltos del modulo (resolveModulePage) y el componente
+ * Content renderizado por el wrapper (astro:content render()), y pinta Teoria,
+ * Lab, Challenge y la navegacion entre modulos con t(). El wrapper de ruta
+ * (projects/[project]/[module].astro en es; src/pages/en/... en en) hace la
+ * resolucion, el 404 y el render(); aqui solo se renderiza (tarea 14.2).
+ *
+ * Cuando el modulo se sirve en es por ausencia de variante del locale activo
+ * (isFallback === true), se muestra un aviso visible de contenido en fallback
+ * (Req 10.4, 4.6).
+ */
+import ModuleLayout from '../../layouts/ModuleLayout.astro';
+import CommandBlock from '../CommandBlock.astro';
+import SolutionReveal from '../SolutionReveal.astro';
+import TechnologyBadge from '../TechnologyBadge.astro';
+import ProgressBar from '../ProgressBar.tsx';
+import ContentRenderer from '../ContentRenderer.astro';
+import LabStep from '../LabStep.astro';
+import ChallengeBrief from '../ChallengeBrief.astro';
+import { t, type Locale } from '../../i18n';
+import type { ModulePageData } from '../../lib/content-pages';
+import type { TechnologyCategory } from '../../lib/schema';
+
+interface Props {
+  locale: Locale;
+  page: ModulePageData;
+  /** Componente del cuerpo Markdown/MDX del modulo, renderizado por el wrapper. */
+  Content: any;
+}
+
+const { locale, page, Content } = Astro.props;
+const {
+  data,
+  projectSlug,
+  projectTitle,
+  totalModules,
+  moduleLabs,
+  moduleChallenges,
+  prevModule,
+  nextModule,
+  isFallback,
+} = page;
+
+// Contenido estructurado del modulo (Requisitos 28.1-28.3).
+const body = data.body;
+const hasStructuredTheory = (body?.theory?.length ?? 0) > 0;
+const hasStructuredLab = (body?.lab?.length ?? 0) > 0;
+const structuredChallenge = body?.challenge;
+---
+
+<ModuleLayout
+  title={data.title}
+  description={data.objective}
+  projectSlug={projectSlug}
+  moduleSlug={data.slug}
+  projectTitle={projectTitle}
+  moduleOrder={data.order}
+  moduleCount={totalModules}
+>
+  {/* Barra de progreso del proyecto (isla Preact hidratada en cliente). */}
+  <ProgressBar
+    slot="progress"
+    client:load
+    projectSlug={projectSlug}
+    totalModules={totalModules}
+  />
+
+  {/* Aviso visible de contenido servido en fallback a espanol (Req 10.4, 4.6). */}
+  {
+    isFallback && (
+      <p class="kll-fallback-notice" role="status">
+        {t(locale, 'content.fallbackNotice')}
+      </p>
+    )
+  }
+
+  {/* ── Objetivo + badges ──────────────────────────────────── */}
+  <header class="module-header">
+    <p class="module-header__objective">
+      <strong>{t(locale, 'module.objectivePrefix')}</strong> {data.objective}
+    </p>
+    {data.technologyCategory.length > 0 && (
+      <div class="module-header__badges">
+        {data.technologyCategory.map((category: TechnologyCategory) => (
+          <TechnologyBadge category={category} />
+        ))}
+      </div>
+    )}
+  </header>
+
+  {/* ── Teoría ──────────────────────────────────────────────── */}
+  <section class="module-section" aria-labelledby="section-teoria">
+    <h2 id="section-teoria" class="module-section__heading">
+      <span class="module-section__icon" aria-hidden="true">📖</span>
+      {t(locale, 'module.theory')}
+    </h2>
+    <div class="module-section__body">
+      {hasStructuredTheory ? (
+        <ContentRenderer blocks={body!.theory} />
+      ) : (
+        <Content />
+      )}
+    </div>
+  </section>
+
+  {/* ── Lab ─────────────────────────────────────────────────── */}
+  {(hasStructuredLab || moduleLabs.length > 0) && (
+    <section class="module-section" aria-labelledby="section-lab">
+      <h2 id="section-lab" class="module-section__heading">
+        <span class="module-section__icon" aria-hidden="true">🧪</span>
+        {t(locale, 'module.lab')}
+      </h2>
+      <div class="module-section__body">
+        {hasStructuredLab ? (
+          body!.lab.map((step, i) => <LabStep step={step} index={i} />)
+        ) : (
+          moduleLabs.map((lab) => (
+            <section class="module-lab__item">
+              <h3 class="module-lab__title">{lab.title}</h3>
+              <CommandBlock command={lab.commands} expectedResult={lab.expectedResult} />
+            </section>
+          ))
+        )}
+      </div>
+    </section>
+  )}
+
+  {/* ── Challenge ───────────────────────────────────────────── */}
+  {(structuredChallenge || moduleChallenges.length > 0) && (
+    <section class="module-section" aria-labelledby="section-challenge">
+      <h2 id="section-challenge" class="module-section__heading">
+        <span class="module-section__icon" aria-hidden="true">🎯</span>
+        {t(locale, 'module.challenge')}
+      </h2>
+      <div class="module-section__body">
+        {structuredChallenge ? (
+          <>
+            <ChallengeBrief brief={structuredChallenge} />
+            {moduleChallenges.map((challenge) => (
+              <SolutionReveal hasSolution={challenge.hasSolution}>
+                {challenge.solution && (
+                  <div class="module-challenge__solution">
+                    <CommandBlock
+                      command={challenge.solution.content}
+                      explanation={challenge.solution.explanation}
+                    />
+                    {challenge.solution.commonErrors.length > 0 && (
+                      <div class="module-challenge__errors">
+                        <p class="module-challenge__errors-title">{t(locale, 'module.commonErrors')}</p>
+                        <ul>
+                          {challenge.solution.commonErrors.map((err) => <li>{err}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </SolutionReveal>
+            ))}
+          </>
+        ) : (
+          moduleChallenges.map((challenge) => (
+            <section class="module-challenge__item">
+              <h3 class="module-challenge__title">{challenge.title}</h3>
+              <p class="module-challenge__statement">{challenge.statement}</p>
+              <SolutionReveal hasSolution={challenge.hasSolution}>
+                {challenge.solution && (
+                  <div class="module-challenge__solution">
+                    <CommandBlock
+                      command={challenge.solution.content}
+                      explanation={challenge.solution.explanation}
+                    />
+                    {challenge.solution.commonErrors.length > 0 && (
+                      <div class="module-challenge__errors">
+                        <p class="module-challenge__errors-title">{t(locale, 'module.commonErrors')}</p>
+                        <ul>
+                          {challenge.solution.commonErrors.map((err) => <li>{err}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </SolutionReveal>
+            </section>
+          ))
+        )}
+      </div>
+    </section>
+  )}
+
+  {/* ── Navegación entre módulos ────────────────────────────── */}
+  <nav class="module-nav" aria-label={t(locale, 'module.nav.ariaLabel')}>
+    <div class="module-nav__inner">
+      {prevModule ? (
+        <a
+          class="module-nav__btn module-nav__btn--prev"
+          href={`/projects/${projectSlug}/${prevModule.slug}`}
+        >
+          <span class="module-nav__arrow" aria-hidden="true">←</span>
+          <span class="module-nav__label">
+            <span class="module-nav__hint">{t(locale, 'module.nav.prev')}</span>
+            <span class="module-nav__title">{prevModule.title}</span>
+          </span>
+        </a>
+      ) : (
+        <a
+          class="module-nav__btn module-nav__btn--prev module-nav__btn--back"
+          href={`/projects/${projectSlug}`}
+        >
+          <span class="module-nav__arrow" aria-hidden="true">←</span>
+          <span class="module-nav__label">
+            <span class="module-nav__hint">{t(locale, 'module.nav.backToProject')}</span>
+            <span class="module-nav__title">{t(locale, 'module.nav.overview')}</span>
+          </span>
+        </a>
+      )}
+
+      {nextModule ? (
+        <a
+          class="module-nav__btn module-nav__btn--next"
+          href={`/projects/${projectSlug}/${nextModule.slug}`}
+        >
+          <span class="module-nav__label">
+            <span class="module-nav__hint">{t(locale, 'module.nav.next')}</span>
+            <span class="module-nav__title">{nextModule.title}</span>
+          </span>
+          <span class="module-nav__arrow" aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <a
+          class="module-nav__btn module-nav__btn--next module-nav__btn--finish"
+          href={`/projects/${projectSlug}`}
+        >
+          <span class="module-nav__label">
+            <span class="module-nav__hint">{t(locale, 'module.nav.completed')}</span>
+            <span class="module-nav__title">{t(locale, 'module.nav.backToProject')}</span>
+          </span>
+          <span class="module-nav__arrow" aria-hidden="true">🎉</span>
+        </a>
+      )}
+    </div>
+  </nav>
+</ModuleLayout>
+
+<style>
+  /* Aviso visible de contenido servido en fallback a español (Req 10.4, 4.6). */
+  .kll-fallback-notice {
+    margin: 0 0 var(--kll-space-3);
+    padding: var(--kll-space-3) var(--kll-space-4);
+    border: 1px solid #6c5c1f;
+    border-radius: var(--kll-radius);
+    background: #2a2510;
+    color: #e0c86a;
+    font-size: 0.9rem;
+  }
+
+  /* ── Cabecera del módulo: objetivo + badges ──────────────── */
+  .module-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-2);
+    padding: var(--kll-space-3) var(--kll-space-4);
+    background: var(--kll-bg-elevated);
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius);
+  }
+
+  .module-header__objective {
+    margin: 0;
+    color: var(--kll-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .module-header__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kll-space-1);
+  }
+
+  /* ── Secciones del módulo (Teoría / Lab / Challenge) ─────── */
+  .module-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-3);
+  }
+
+  .module-section__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.3rem;
+    padding-bottom: var(--kll-space-2);
+    border-bottom: 2px solid var(--kll-border);
+  }
+
+  .module-section__icon {
+    font-size: 1.1rem;
+  }
+
+  .module-section__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-3);
+  }
+
+  /* ── Lab / Challenge internos ────────────────────────────── */
+  .module-lab__item,
+  .module-challenge__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kll-space-2);
+  }
+
+  .module-lab__title,
+  .module-challenge__title {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .module-challenge__statement {
+    margin: 0;
+    color: var(--kll-text-muted);
+    line-height: 1.6;
+  }
+
+  .module-challenge__errors {
+    margin-top: var(--kll-space-2);
+    font-size: 0.9rem;
+    color: var(--kll-text-muted);
+  }
+
+  .module-challenge__errors-title {
+    margin: 0 0 var(--kll-space-1);
+    font-weight: 600;
+  }
+
+  /* ── Navegación entre módulos ────────────────────────────── */
+  .module-nav {
+    margin-top: var(--kll-space-5);
+    padding-top: var(--kll-space-4);
+    border-top: 1px solid var(--kll-border);
+  }
+
+  .module-nav__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--kll-space-3);
+  }
+
+  @media (max-width: 560px) {
+    .module-nav__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .module-nav__btn {
+    display: flex;
+    align-items: center;
+    gap: var(--kll-space-2);
+    padding: var(--kll-space-3) var(--kll-space-4);
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius);
+    background: var(--kll-bg-elevated);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+    min-width: 0;
+  }
+
+  .module-nav__btn:hover,
+  .module-nav__btn:focus-visible {
+    border-color: var(--kll-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+  }
+
+  .module-nav__btn--next {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .module-nav__btn--finish {
+    border-color: #238636;
+    background: #0d1a12;
+  }
+
+  .module-nav__btn--finish:hover {
+    border-color: #3fb950;
+  }
+
+  .module-nav__arrow {
+    font-size: 1.2rem;
+    flex: none;
+    color: var(--kll-accent);
+  }
+
+  .module-nav__label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .module-nav__hint {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--kll-text-muted);
+  }
+
+  .module-nav__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--kll-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

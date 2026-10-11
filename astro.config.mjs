@@ -1,53 +1,71 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import preact from '@astrojs/preact';
+import node from '@astrojs/node';
 import rehypeMermaid from 'rehype-mermaid';
 
 // https://astro.build/config
 export default defineConfig({
-  // Static Site Generator: el sitio se compila a HTML/CSS/JS estático
-  // desplegable en cualquier hosting estático, sin backend (Requisitos 1.1, 1.3).
-  output: 'static',
+  // URL base del sitio en producción (CloudFront). Astro la usa para generar
+  // URLs absolutas, imprescindibles para las etiquetas `hreflang` del SEO
+  // multi-idioma (requieren rutas completas, no relativas).
+  site: 'https://d3biq16yvr221f.cloudfront.net',
 
-  // Integraciones: MDX permite embeber componentes dentro de las lecciones
-  // (Requisitos 8.2, 7.2); Preact habilita las islas interactivas de progreso.
-  integrations: [mdx(), preact()],
-
-  vite: {
-    // El escaner de dependencias de Vite 8 (rolldown, experimental) falla al
-    // parsear el frontmatter TypeScript de los modulos virtuales .astro
-    // (template literals, backticks en comentarios, acceso a propiedades),
-    // abortando el pre-bundling en `astro dev` aunque `astro build` funciona.
-    // Desactivamos el autodescubrimiento y declaramos explicitamente las
-    // unicas dependencias que necesitan pre-bundling (las islas Preact).
-    optimizeDeps: {
-      noDiscovery: true,
-      include: ['preact', 'preact/hooks', 'preact/jsx-runtime'],
+  // Enrutado i18n NATIVO de Astro 5 (sin dependencias externas):
+  //   - locales: idiomas soportados → español e inglés.
+  //   - defaultLocale 'es': el español es el idioma por defecto.
+  //   - prefixDefaultLocale: false → el español se sirve SIN prefijo
+  //     (`/ruta`), preservando intactas las URLs españolas ya publicadas en
+  //     CloudFront; el inglés sí lleva prefijo (`/en/ruta`).
+  //   - redirectToDefaultLocale: false → la raíz `/` no redirige, sigue
+  //     sirviendo el contenido en español directamente.
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: {
+      prefixDefaultLocale: false,
+      redirectToDefaultLocale: false,
     },
   },
 
+  // Modo SERVER (SSR): necesario para la autenticación real (Better Auth),
+  // la protección de contenido server-side y las sesiones. Las páginas públicas
+  // que no dependen de sesión se marcan con `export const prerender = true`
+  // para seguir sirviéndose como HTML estático y ahorrar cómputo/coste.
+  output: 'server',
+
+  // Adaptador Node: Astro corre como handler Node, que SST empaqueta en una
+  // Lambda detrás de CloudFront (CDK por debajo). `mode: 'standalone'` arranca
+  // su propio servidor HTTP, lo que el runtime de Lambda envuelve.
+  adapter: node({ mode: 'standalone' }),
+
+  // Integraciones: MDX para embeber componentes en contenido; Preact para las
+  // islas interactivas (barra de progreso, etc.).
+  integrations: [mdx(), preact()],
+
   markdown: {
-    // Resaltado de sintaxis con Shiki en build (no runtime) para los bloques
-    // de código, según el lenguaje declarado (Requisito 9.1).
-    // `excludeLangs: ['mermaid']` deja los bloques mermaid sin resaltar para
-    // que rehype-mermaid los convierta a SVG en build.
-    syntaxHighlight: {
-      type: 'shiki',
-      excludeLangs: ['mermaid'],
-    },
+    // Resaltado Shiki en build (cero JS de resaltado en cliente).
+    syntaxHighlight: 'shiki',
     shikiConfig: {
       theme: 'github-dark',
       wrap: false,
     },
-    // Astro 7 usa Sätteri por defecto, que no ejecuta plugins remark/rehype.
-    // Seleccionamos el procesador Unified para poder usar rehype-mermaid como
-    // plugin rehype sobre Markdown y MDX. Mermaid se renderiza a SVG en build,
-    // de modo que los diagramas se sirven sin JavaScript en el cliente
-    // ('img-svg' produce un <img> con el SVG embebido).
-    processor: unified({
-      rehypePlugins: [[rehypeMermaid, { strategy: 'img-svg', dark: true }]],
-    }),
+    // Mermaid → SVG en build. En Astro 5 los plugins rehype se declaran
+    // directamente (sin procesador unified custom como requería Astro 7).
+    rehypePlugins: [[rehypeMermaid, { strategy: 'img-svg', dark: true }]],
+  },
+
+  // El escáner de dependencias de Vite (esbuild) analiza el frontmatter de los
+  // .astro como JS y tropieza con los backticks dentro de comentarios en español
+  // (p. ej. `role="tablist"`), lo que rompe `astro dev`. `astro build` usa el
+  // compilador real de Astro y no se ve afectado. Desactivamos el descubrimiento
+  // automático de dependencias (noDiscovery) y las predeclaramos para que el dev
+  // server no haga ese pre-escaneo. No afecta a producción.
+  vite: {
+    optimizeDeps: {
+      noDiscovery: true,
+      include: ["better-auth", "better-auth/adapters", "@aws-sdk/client-dynamodb", "@aws-sdk/lib-dynamodb", "preact", "preact/hooks"],
+    },
   },
 });

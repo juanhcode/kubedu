@@ -1,0 +1,216 @@
+---
+/**
+ * LanguageSwitcher.astro -- Selector de idioma accesible de Lumen.
+ *
+ * Muestra una opcion por cada locale soportado (es/en) dentro de la navegacion
+ * principal persistente (Requisito 4.1), representando el locale activo con un
+ * estado visual distinto y programaticamente determinable (Requisitos 4.2, 5.5).
+ *
+ * La logica pura de construccion de opciones vive en src/i18n/routing.ts
+ * (languageSwitcherOptions); aqui solo esta la capa de presentacion y un script
+ * cliente ligero que guarda la Language_Preference antes de navegar.
+ *
+ * Accesibilidad (Requisito 5):
+ *  - Nombre accesible del control: aria-label en el nav contenedor (5.3).
+ *  - Nombre de cada opcion en su propio idioma de destino: texto + lang (5.4).
+ *  - Estado activo determinable: aria-current='true' en la opcion activa (5.5).
+ *  - hreflang en cada opcion con el codigo del locale destino (5.6).
+ *  - Operable por teclado: enlaces nativos, Enter los activa (5.2).
+ *  - Foco visible con contraste >= 3:1 via :focus-visible (5.1), usando el token
+ *    de acento del tema.
+ *
+ * Preferencia de idioma (Requisito 12.1): al activar una opcion, el script
+ * cliente escribe la preferencia en localStorage (sincrono) ANTES de que el
+ * enlace navegue, de forma defensiva (writeLanguagePreference nunca lanza).
+ *
+ * Fichero puro '.astro': en los comentarios del frontmatter se evitan los
+ * backticks (coexiste con el workaround vite.optimizeDeps.noDiscovery de
+ * astro.config.mjs); en el body del script cliente los backticks son normales.
+ *
+ * Requisitos: 4.1, 4.2, 4.3, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 12.1.
+ */
+import { t, DEFAULT_LOCALE, type Locale } from '../i18n/index';
+import { languageSwitcherOptions } from '../i18n/routing';
+
+interface Props {
+  /** Ruta de la pagina actual (p. ej. Astro.url.pathname). */
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+// Locale activo resuelto por el I18n_Router. Astro.currentLocale esta disponible
+// tanto en SSR como en prerender; si faltara, se cae al Default_Locale ('es').
+const active = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
+
+// Modelo de opciones (una por locale, exactamente una activa) desde la logica
+// pura compartida con el middleware y el SEO.
+const options = languageSwitcherOptions(currentPath, active);
+---
+
+<nav class="kll-lang" aria-label={t(active, 'switcher.label')}>
+  <ul class="kll-lang__list" role="list">
+    {
+      options.map((opt) => (
+        <li class="kll-lang__item">
+          <a
+            class="kll-lang__option"
+            href={opt.href}
+            hreflang={opt.hreflang}
+            lang={opt.lang}
+            data-locale={opt.locale}
+            data-unavailable-message={t(active, 'switcher.unavailable')}
+            aria-current={opt.isActive ? 'true' : undefined}
+          >
+            {opt.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  {/* Region viva para anunciar el mensaje de "idioma no disponible" (5.7). */}
+  <span class="kll-visually-hidden" role="status" data-lang-status></span>
+</nav>
+
+<script>
+  // Guarda la Language_Preference ANTES de que el enlace navegue (Requisito
+  // 12.1). Como la navegacion es un <a> nativo, el guardado sincrono sobre
+  // localStorage ocurre dentro del mismo gesto de activacion, muy por debajo de
+  // los 500 ms exigidos. writeLanguagePreference nunca lanza (Requisito 12.6),
+  // asi que un fallo de almacenamiento no interrumpe la navegacion.
+  import { writeLanguagePreference } from '../lib/language-preference';
+  import { isSupportedLocale } from '../i18n/routing';
+
+  function setupLanguageSwitcher() {
+    const options = document.querySelectorAll<HTMLAnchorElement>(
+      '.kll-lang__option',
+    );
+
+    options.forEach((link) => {
+      // Evita volver a enlazar el mismo nodo tras una navegacion con view
+      // transitions (patron de re-bind usado en Nav.astro).
+      if (link.dataset.langBound === 'true') return;
+      link.dataset.langBound = 'true';
+
+      link.addEventListener('click', (event) => {
+        const target = link.dataset.locale;
+        if (!isSupportedLocale(target)) return;
+
+        // Si el enlace esta marcado como no disponible (5.7), no navegamos:
+        // mantenemos el locale actual y anunciamos el aviso accesible.
+        if (link.getAttribute('aria-disabled') === 'true') {
+          event.preventDefault();
+          announceUnavailable(link);
+          return;
+        }
+
+        // Persistencia sincrona de la preferencia; defensiva (nunca lanza).
+        try {
+          writeLanguagePreference(target);
+        } catch {
+          /* almacenamiento no disponible: la navegacion continua igualmente */
+        }
+      });
+    });
+  }
+
+  // Publica el mensaje de "idioma no disponible" en la region viva (role=status)
+  // para que un lector de pantalla lo anuncie (Requisito 5.7).
+  function announceUnavailable(link: HTMLAnchorElement) {
+    const status = link
+      .closest('.kll-lang')
+      ?.querySelector<HTMLElement>('[data-lang-status]');
+    const message = link.dataset.unavailableMessage;
+    if (status && message) {
+      status.textContent = '';
+      // Un reflow asegura que el cambio de texto se anuncie como novedad.
+      void status.offsetWidth;
+      status.textContent = message;
+    }
+  }
+
+  setupLanguageSwitcher();
+  document.addEventListener('astro:page-load', setupLanguageSwitcher);
+</script>
+
+<style>
+  /* Contenedor compacto, pensado para alojarse en la barra del Nav. */
+  .kll-lang {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .kll-lang__list {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius);
+    background: var(--kll-bg);
+  }
+
+  .kll-lang__item {
+    display: inline-flex;
+  }
+
+  .kll-lang__option {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: calc(var(--kll-radius) - 2px);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--kll-text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .kll-lang__option:hover {
+    color: var(--kll-text);
+    text-decoration: none;
+  }
+
+  /* Estado activo: distinto visualmente del resto (Requisito 4.2) y
+     determinable por software via aria-current (Requisito 5.5). */
+  .kll-lang__option[aria-current='true'] {
+    color: #fff;
+    background: var(--kll-accent-strong);
+  }
+
+  /* Foco visible con contraste >= 3:1 respecto a los colores adyacentes
+     (Requisito 5.1): outline solido con el token de acento del tema, con
+     offset para que el anillo se vea completo sobre cualquier fondo. */
+  .kll-lang__option:focus-visible {
+    outline: 2px solid var(--kll-accent);
+    outline-offset: 2px;
+    color: var(--kll-text);
+  }
+
+  .kll-lang__option[aria-current='true']:focus-visible {
+    color: #fff;
+  }
+
+  /* Opcion marcada como no disponible (Requisito 5.7): atenuada y no
+     interactiva, pero conservando el foco para poder anunciar el aviso. */
+  .kll-lang__option[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Oculto visualmente pero accesible a lectores de pantalla (region viva). */
+  .kll-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
