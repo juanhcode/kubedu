@@ -30,6 +30,7 @@ import {
   PutCommand,
   DeleteCommand,
   ScanCommand,
+  type ScanCommandOutput,
   UpdateCommand,
 } from '@aws-sdk/lib-dynamodb';
 import { createAdapterFactory } from 'better-auth/adapters';
@@ -190,16 +191,37 @@ export const dynamoDBAdapter = (config: DynamoDBAdapterConfig = {}) => {
     const filterExpr = where.length
       ? `#model = :model AND (${base.expr})`
       : `#model = :model`;
-    const res = await doc.send(
-      new ScanCommand({
-        TableName: tableName,
-        FilterExpression: filterExpr,
-        ExpressionAttributeNames: base.names,
-        ExpressionAttributeValues: { ':model': model, ...base.values },
-        Limit: limit,
-      }),
-    );
-    return (res.Items ?? []) as Record<string, unknown>[];
+
+    // IMPORTANTE: en DynamoDB el parametro `Limit` del Scan limita cuantos items
+    // se EXAMINAN antes de aplicar el FilterExpression, no cuantos COINCIDEN. Un
+    // `Limit: 1` haria que DynamoDB mirase un unico item y, si no pasa el filtro,
+    // devolviese vacio (con LastEvaluatedKey). Eso rompia `findOne` por campos
+    // distintos de `id` (p. ej. buscar la sesion por `token`): con la tabla
+    // poblada casi nunca acertaba el item y `getSession` devolvia null. Por eso
+    // aqui `limit` significa "numero maximo de COINCIDENCIAS a devolver", y
+    // paginamos con ExclusiveStartKey hasta reunirlas o agotar la tabla.
+    const matches: Record<string, unknown>[] = [];
+    let startKey: Record<string, unknown> | undefined = undefined;
+    do {
+      const res = (await doc.send(
+        new ScanCommand({
+          TableName: tableName,
+          FilterExpression: filterExpr,
+          ExpressionAttributeNames: base.names,
+          ExpressionAttributeValues: { ':model': model, ...base.values },
+          ExclusiveStartKey: startKey,
+        }),
+      )) as ScanCommandOutput;
+      for (const item of (res.Items ?? []) as Record<string, unknown>[]) {
+        matches.push(item);
+        if (typeof limit === 'number' && matches.length >= limit) {
+          return matches;
+        }
+      }
+      startKey = res.LastEvaluatedKey as Record<string, unknown> | undefined;
+    } while (startKey);
+
+    return matches;
   }
 
   return createAdapterFactory({

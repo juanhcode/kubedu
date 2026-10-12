@@ -61,8 +61,9 @@ const options = languageSwitcherOptions(currentPath, active);
             data-locale={opt.locale}
             data-unavailable-message={t(active, 'switcher.unavailable')}
             aria-current={opt.isActive ? 'true' : undefined}
+            aria-label={opt.name}
           >
-            {opt.name}
+            {opt.locale.toUpperCase()}
           </a>
         </li>
       ))

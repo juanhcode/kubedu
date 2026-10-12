@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import preact from '@astrojs/preact';
-import node from '@astrojs/node';
+import aws from 'astro-sst';
 import rehypeMermaid from 'rehype-mermaid';
 
 // https://astro.build/config
@@ -35,10 +35,11 @@ export default defineConfig({
   // para seguir sirviéndose como HTML estático y ahorrar cómputo/coste.
   output: 'server',
 
-  // Adaptador Node: Astro corre como handler Node, que SST empaqueta en una
-  // Lambda detrás de CloudFront (CDK por debajo). `mode: 'standalone'` arranca
-  // su propio servidor HTTP, lo que el runtime de Lambda envuelve.
-  adapter: node({ mode: 'standalone' }),
+  // Adaptador astro-sst: transforma el SSR de Astro al formato que SST
+  // empaqueta en una Lambda detras de CloudFront (CDK por debajo). El modo dev
+  // local sigue usando el servidor de Astro; este adaptador solo afecta al build
+  // de produccion que despliega SST.
+  adapter: aws(),
 
   // Integraciones: MDX para embeber componentes en contenido; Preact para las
   // islas interactivas (barra de progreso, etc.).

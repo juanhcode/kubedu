@@ -5,6 +5,10 @@ node_modules/
 dist/
 .astro/
 
+# SST — artefactos generados (NO subir). sst.config.ts SI se versiona.
+.sst/
+sst-env.d.ts
+
 # Logs
 *.log
 npm-debug.log*

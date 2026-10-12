@@ -65,8 +65,12 @@ describe('CONFIG smoke: astro.config.mjs e i18n nativo', () => {
     expect(normalized).toMatch(/site\s*:\s*['"]https?:\/\/[^'"]+['"]/);
   });
 
-  it('conserva el adaptador node standalone (no regresión)', () => {
-    expect(normalized).toMatch(/node\s*\(\s*\{\s*mode\s*:\s*['"]standalone['"]/);
+  it('usa el adaptador astro-sst para el deploy serverless (no regresión)', () => {
+    // El deploy en AWS (Lambda+CloudFront) usa el adaptador astro-sst; el modo
+    // dev local sigue sirviendo con el servidor de Astro. Antes se usaba el
+    // adaptador @astrojs/node standalone (fase previa al deploy serverless).
+    expect(normalized).toMatch(/import\s+aws\s+from\s+['"]astro-sst['"]/);
+    expect(normalized).toMatch(/adapter\s*:\s*aws\(\)/);
   });
 });
 

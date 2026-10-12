@@ -3,8 +3,9 @@
  * Nav.astro — Navegación principal de la plataforma.
  *
  * Header minimalista: solo la marca "Lumen" a la izquierda y, a la derecha, el
- * toggle de tema y las acciones de sesión. Se retiran los enlaces de navegación
- * (Home/Proyectos) y el selector de idioma para dejar el header limpio.
+ * toggle de tema y las acciones de sesión. Se retiran los enlaces de
+ * navegación (Home/Proyectos); se mantiene un selector de idioma compacto
+ * (ES/EN) junto al toggle de tema y las acciones de sesión.
  *
  * Estado de sesión (híbrido, sin bug de "Cerrar sesión" para invitados):
  *   1. En el SERVIDOR se lee `Astro.locals.user` (lo publica el middleware). En
@@ -15,10 +16,10 @@
  *      muestra el bloque de usuario.
  *
  * La internacionalización sigue activa (rutas /en, hreflang en el <head>); el
- * único cambio es que el control de cambio de idioma ya no vive en el header.
- * Las UI_String visibles se resuelven por el locale activo con t(locale, key).
+ * selector de idioma (ES/EN) vuelve a vivir en el header. Las UI_String visibles se resuelven por el locale activo con t(locale, key).
  */
 import { t, DEFAULT_LOCALE, type Locale } from '../i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
   /** Ruta de la página actual (p. ej. `Astro.url.pathname`). */
@@ -44,6 +45,9 @@ const isLoggedIn = !!user;
     </a>
 
     <div class="kll-nav__auth">
+      {/* Selector de idioma compacto (ES/EN). */}
+      <LanguageSwitcher currentPath={currentPath} />
+
       {/* Botón de cambio de tema claro/oscuro. */}
       <button
         type="button"
