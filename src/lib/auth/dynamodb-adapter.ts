@@ -38,7 +38,7 @@ import { createAdapterFactory } from 'better-auth/adapters';
 export interface DynamoDBAdapterConfig {
   /** Cliente DynamoDBDocument ya construido (opcional; si no, se crea uno). */
   client?: DynamoDBDocumentClient;
-  /** Nombre de la tabla única. Por defecto `lumen-auth`. */
+  /** Nombre de la tabla única. Por defecto `kubedu-auth`. */
   tableName?: string;
   /** Región AWS (si no se pasa `client`). Por defecto AWS_REGION o us-east-1. */
   region?: string;
@@ -153,7 +153,7 @@ function stripKeys<T extends Record<string, unknown>>(item: T | undefined) {
 }
 
 export const dynamoDBAdapter = (config: DynamoDBAdapterConfig = {}) => {
-  const tableName = config.tableName ?? process.env.AUTH_TABLE ?? 'lumen-auth';
+  const tableName = config.tableName ?? process.env.AUTH_TABLE ?? 'kubedu-auth';
   const region = config.region ?? process.env.AWS_REGION ?? 'us-east-1';
   // En desarrollo se puede apuntar a DynamoDB Local (contenedor) con
   // DYNAMODB_ENDPOINT=http://localhost:8000. En AWS esta variable no se define y

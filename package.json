@@ -1,8 +1,8 @@
 {
-  "name": "kubernetes-learning-lab",
+  "name": "kubedu",
   "type": "module",
   "version": "0.1.0",
-  "description": "Lumen — plataforma educativa de Docker y cloud native basada en proyectos, construida con Astro (SSG).",
+  "description": "Kubedu — plataforma educativa de Docker y cloud native basada en proyectos, construida con Astro (SSR en AWS).",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

@@ -1,5 +1,5 @@
 /**
- * Capa de resolución de contenido localizado de Lumen.
+ * Capa de resolución de contenido localizado de Kubedu.
  *
  * Este módulo concentra la lógica **pura** que decide qué variante de una pieza
  * de contenido se entrega para un locale dado: el filtro de publicación por

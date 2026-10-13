@@ -19,6 +19,7 @@ import CommandBlock from '../CommandBlock.astro';
 import SolutionReveal from '../SolutionReveal.astro';
 import TechnologyBadge from '../TechnologyBadge.astro';
 import ProgressBar from '../ProgressBar.tsx';
+import ModuleComplete from '../ModuleComplete.tsx';
 import ContentRenderer from '../ContentRenderer.astro';
 import LabStep from '../LabStep.astro';
 import ChallengeBrief from '../ChallengeBrief.astro';
@@ -191,6 +192,16 @@ const structuredChallenge = body?.challenge;
       </div>
     </section>
   )}
+
+  {/* ── Marcar módulo como completado (persiste progreso) ──────── */}
+  <ModuleComplete
+    client:load
+    projectSlug={projectSlug}
+    moduleSlug={data.slug}
+    labelIncomplete={t(locale, 'module.markComplete')}
+    labelComplete={t(locale, 'module.marked')}
+    noticeNoPersist={t(locale, 'module.progressNoPersist')}
+  />
 
   {/* ── Navegación entre módulos ────────────────────────────── */}
   <nav class="module-nav" aria-label={t(locale, 'module.nav.ariaLabel')}>

@@ -76,7 +76,7 @@ export async function updateUserLanguagePreference(
     // fuera de Supported_Locales no se escribe nada (y no se considera error).
     if (!userId || !isSupportedLocale(locale)) return false;
 
-    const tableName = process.env.AUTH_TABLE ?? 'lumen-auth';
+    const tableName = process.env.AUTH_TABLE ?? 'kubedu-auth';
     const key = { PK: `user#${userId}`, SK: `user#${userId}` };
 
     await getDoc().send(

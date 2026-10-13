@@ -16,12 +16,12 @@ import type { UIKey } from './index';
 export const en: Record<UIKey, string> = {
   // ── Navigation (Nav.astro) ────────────────────────────────────────────
   'nav.ariaLabel': 'Main navigation',
-  'nav.brand': 'Lumen',
+  'nav.brand': 'Kubedu',
   'nav.home': 'Home',
   'nav.projects': 'Projects',
   'nav.signin': 'Sign in',
   'nav.cta': 'Start free',
-  'nav.myProjects': 'My projects',
+  'nav.myProjects': 'Projects',
   'nav.signout': 'Sign out',
   'nav.themeToggle': 'Switch between light and dark theme',
   'nav.themeToggleTitle': 'Switch theme',
@@ -41,7 +41,7 @@ export const en: Record<UIKey, string> = {
 
   // ── Footer ────────────────────────────────────────────────────────────
   'footer.tagline':
-    'Lumen — learn Docker and cloud native by doing. Static content, no backend.',
+    'Kubedu — learn Docker and the cloud native ecosystem by doing.',
 
   // ── Module layout (ModuleLayout.astro) ───────────────────────────────
   'module.counter': 'Module {current} of {total}',
@@ -56,6 +56,9 @@ export const en: Record<UIKey, string> = {
   'module.lab': 'Lab',
   'module.challenge': 'Challenge',
   'module.commonErrors': 'Common mistakes',
+  'module.markComplete': 'Mark module as complete',
+  'module.marked': 'Module completed',
+  'module.progressNoPersist': 'Progress will not be saved in this browser.',
   'module.nav.ariaLabel': 'Module navigation',
   'module.nav.prev': 'Previous module',
   'module.nav.next': 'Next module',
@@ -64,19 +67,19 @@ export const en: Record<UIKey, string> = {
   'module.nav.completed': 'Project completed!',
 
   // ── Home (index.astro) ───────────────────────────────────────────────
-  'home.title': 'Lumen — learn Docker and the cloud native ecosystem by doing',
+  'home.title': 'Kubedu — learn Docker and the cloud native ecosystem by doing',
   'home.description':
-    'Lumen is a hands-on, project-based learning environment for mastering Docker and the cloud native ecosystem: containers, Kubernetes, observability, networking, and security.',
+    'Kubedu is a hands-on, project-based learning environment for mastering Docker and the cloud native ecosystem: containers, Kubernetes, observability, networking, and security.',
   'home.hero.eyebrow': 'Docker · Kubernetes · Cloud Native',
-  'home.hero.brand': 'Lumen',
-  'home.hero.tagline': 'Illuminate your path through the cloud native ecosystem',
+  'home.hero.brand': 'Kubedu',
+  'home.hero.tagline': 'Master the cloud native ecosystem, project by project',
   'home.hero.lead':
     'A practical, project-based educational platform. You understand a concept, run it in a real lab, and see the result with your own eyes. That is how you learn every tool in the ecosystem.',
   'home.hero.ctaProjects': 'View projects',
   'home.hero.ctaExplore': 'Explore technologies ↓',
   'home.ecosystem.title': 'What will you learn?',
   'home.ecosystem.subtitle':
-    'The cloud native ecosystem is broad. Each Lumen project covers one piece of it in depth with real labs.',
+    'The cloud native ecosystem is broad. Each Kubedu project covers one piece of it in depth with real labs.',
   'home.pillars.title': 'How it works',
   'home.pillars.learnByDoing.title': 'Learn by doing',
   'home.pillars.learnByDoing.text':
@@ -96,7 +99,7 @@ export const en: Record<UIKey, string> = {
   'home.fallback.link': 'Go directly to projects →',
 
   // ── 404 page ─────────────────────────────────────────────────────────
-  'notFound.title': 'Content not found — Lumen',
+  'notFound.title': 'Content not found — Kubedu',
   'notFound.description':
     'The requested path does not exist. Return to the project list to continue learning.',
   'notFound.code': '404',
@@ -106,7 +109,7 @@ export const en: Record<UIKey, string> = {
   'notFound.backLink': 'Back to project list',
 
   // ── Projects list (projects/index.astro) ──────────────────────────────
-  'projects.title': 'Projects — Lumen',
+  'projects.title': 'Projects — Kubedu',
   'projects.description':
     'Available projects: choose one to start learning by doing.',
   'projects.heading': 'Projects',
@@ -119,7 +122,7 @@ export const en: Record<UIKey, string> = {
   'projects.meta.difficulty': 'Difficulty',
 
   // ── Project page (projects/[project]/index.astro) ─────────────────────
-  'project.title': '{title} — Lumen',
+  'project.title': '{title} — Kubedu',
   'project.breadcrumb': 'Projects',
   'project.meta.modules': 'Modules',
   'project.meta.difficulty': 'Difficulty',
@@ -156,20 +159,20 @@ export const en: Record<UIKey, string> = {
   'auth.field.forgotPassword': 'Forgot it?',
 
   // Sign in (login.astro)
-  'auth.login.title': 'Sign in — Lumen',
-  'auth.login.description': 'Sign in to your Lumen account to continue learning.',
+  'auth.login.title': 'Sign in — Kubedu',
+  'auth.login.description': 'Sign in to your Kubedu account to continue learning.',
   'auth.login.heading': 'Sign in',
-  'auth.login.subheading': 'Welcome back to Lumen',
+  'auth.login.subheading': 'Welcome back to Kubedu',
   'auth.login.submit': 'Sign in',
   'auth.login.footerText': "Don't have an account?",
   'auth.login.footerLink': 'Sign up free',
 
   // Register (register.astro)
-  'auth.register.title': 'Create account — Lumen',
+  'auth.register.title': 'Create account — Kubedu',
   'auth.register.description':
-    'Create your free Lumen account and start mastering the cloud native ecosystem.',
+    'Create your free Kubedu account and start mastering the cloud native ecosystem.',
   'auth.register.heading': 'Create your account',
-  'auth.register.subheading': 'Start free on Lumen',
+  'auth.register.subheading': 'Start free on Kubedu',
   'auth.register.termsPrefix': 'I agree to the',
   'auth.register.termsLink': 'terms of service',
   'auth.register.termsMiddle': 'and the',
@@ -179,8 +182,8 @@ export const en: Record<UIKey, string> = {
   'auth.register.footerLink': 'Sign in',
 
   // Forgot password (forgot-password.astro)
-  'auth.forgot.title': 'Reset password — Lumen',
-  'auth.forgot.description': 'Reset the password for your Lumen account.',
+  'auth.forgot.title': 'Reset password — Kubedu',
+  'auth.forgot.description': 'Reset the password for your Kubedu account.',
   'auth.forgot.heading': 'Reset your password',
   'auth.forgot.subheading': 'We will send you a link to reset it',
   'auth.forgot.submit': 'Send reset link',

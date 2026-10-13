@@ -1,6 +1,6 @@
 # Glosario
 
-Términos clave que aparecen a lo largo de **Lumen**. Cada
+Términos clave que aparecen a lo largo de **Kubedu**. Cada
 término se define antes de usarse en los módulos; este glosario sirve como
 referencia rápida.
 

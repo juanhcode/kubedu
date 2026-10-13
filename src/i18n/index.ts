@@ -2,7 +2,7 @@
  * Núcleo del UI_Dictionary: tipos base del modelo i18n y helper `t()` de
  * resolución de UI_String por locale con fallback en cascada.
  *
- * Lumen soporta dos locales: español (`es`, Default_Locale, sin prefijo) e
+ * Kubedu soporta dos locales: español (`es`, Default_Locale, sin prefijo) e
  * inglés (`en`, con prefijo `/en`). Toda la resolución de cadenas de interfaz
  * pasa por `t(locale, key)`, una función pura y determinista (un acceso a
  * objeto en memoria, muy por debajo de los 50 ms del Requisito 6.3) que nunca

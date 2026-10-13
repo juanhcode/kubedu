@@ -31,12 +31,12 @@
 export const es = {
   // ── Navegación principal (Nav.astro) ──────────────────────────────────
   'nav.ariaLabel': 'Navegación principal',
-  'nav.brand': 'Lumen',
+  'nav.brand': 'Kubedu',
   'nav.home': 'Home',
   'nav.projects': 'Proyectos',
   'nav.signin': 'Iniciar sesión',
   'nav.cta': 'Empezar gratis',
-  'nav.myProjects': 'Mis proyectos',
+  'nav.myProjects': 'Proyectos',
   'nav.signout': 'Cerrar sesión',
   'nav.themeToggle': 'Cambiar entre tema claro y oscuro',
   'nav.themeToggleTitle': 'Cambiar tema',
@@ -56,7 +56,7 @@ export const es = {
 
   // ── Pie de página (BaseLayout.astro) ───────────────────────────────────
   'footer.tagline':
-    'Lumen — aprende Docker y cloud native haciendo. Contenido estático, sin backend.',
+    'Kubedu — aprende Docker y el ecosistema cloud native haciendo.',
 
   // ── Marco de módulo (ModuleLayout.astro) ───────────────────────────────
   // Plantilla parametrizada: {current} = orden del módulo, {total} = nº módulos.
@@ -73,6 +73,9 @@ export const es = {
   'module.lab': 'Lab',
   'module.challenge': 'Challenge',
   'module.commonErrors': 'Errores comunes',
+  'module.markComplete': 'Marcar módulo como completado',
+  'module.marked': 'Módulo completado',
+  'module.progressNoPersist': 'El progreso no se guardará en este navegador.',
   'module.nav.ariaLabel': 'Navegación entre módulos',
   'module.nav.prev': 'Módulo anterior',
   'module.nav.next': 'Módulo siguiente',
@@ -81,19 +84,19 @@ export const es = {
   'module.nav.completed': '¡Proyecto completado!',
 
   // ── Home (index.astro) ──────────────────────────────────────────────────
-  'home.title': 'Lumen — aprende Docker y el ecosistema cloud native haciendo',
+  'home.title': 'Kubedu — aprende Docker y el ecosistema cloud native haciendo',
   'home.description':
-    'Lumen es un entorno de aprendizaje práctico y basado en proyectos para dominar Docker y el ecosistema cloud native: contenedores, Kubernetes, observabilidad, redes y seguridad.',
+    'Kubedu es un entorno de aprendizaje práctico y basado en proyectos para dominar Docker y el ecosistema cloud native: contenedores, Kubernetes, observabilidad, redes y seguridad.',
   'home.hero.eyebrow': 'Docker · Kubernetes · Cloud Native',
-  'home.hero.brand': 'Lumen',
-  'home.hero.tagline': 'Ilumina tu camino en el ecosistema cloud native',
+  'home.hero.brand': 'Kubedu',
+  'home.hero.tagline': 'Domina el ecosistema cloud native, proyecto a proyecto',
   'home.hero.lead':
     'Una plataforma educativa práctica y basada en proyectos. Entiendes un concepto, lo ejecutas en un lab real y observas el resultado con tus propios ojos. Así, con cada herramienta del ecosistema.',
   'home.hero.ctaProjects': 'Ver proyectos',
   'home.hero.ctaExplore': 'Explorar tecnologías ↓',
   'home.ecosystem.title': '¿Qué aprenderás?',
   'home.ecosystem.subtitle':
-    'El ecosistema cloud native es amplio. Cada proyecto de Lumen cubre una pieza de él con profundidad y con labs reales.',
+    'El ecosistema cloud native es amplio. Cada proyecto de Kubedu cubre una pieza de él con profundidad y con labs reales.',
   'home.pillars.title': 'Cómo funciona',
   'home.pillars.learnByDoing.title': 'Aprender haciendo',
   'home.pillars.learnByDoing.text':
@@ -113,7 +116,7 @@ export const es = {
   'home.fallback.link': 'Ir directamente a proyectos →',
 
   // ── Página 404 (404.astro) ──────────────────────────────────────────────
-  'notFound.title': 'Contenido no encontrado — Lumen',
+  'notFound.title': 'Contenido no encontrado — Kubedu',
   'notFound.description':
     'La ruta solicitada no existe. Vuelve a la lista de proyectos para continuar aprendiendo.',
   'notFound.code': '404',
@@ -123,7 +126,7 @@ export const es = {
   'notFound.backLink': 'Volver a la lista de proyectos',
 
   // ── Listado de proyectos (projects/index.astro) ─────────────────────────
-  'projects.title': 'Proyectos — Lumen',
+  'projects.title': 'Proyectos — Kubedu',
   'projects.description':
     'Lista de proyectos disponibles: elige uno para empezar a aprender haciendo.',
   'projects.heading': 'Proyectos',
@@ -137,7 +140,7 @@ export const es = {
 
   // ── Ficha de proyecto (projects/[project]/index.astro) ──────────────────
   // Plantilla parametrizada: {title} = título del proyecto.
-  'project.title': '{title} — Lumen',
+  'project.title': '{title} — Kubedu',
   'project.breadcrumb': 'Proyectos',
   'project.meta.modules': 'Módulos',
   'project.meta.difficulty': 'Dificultad',
@@ -174,21 +177,21 @@ export const es = {
   'auth.field.forgotPassword': '¿La olvidaste?',
 
   // Login (login.astro)
-  'auth.login.title': 'Iniciar sesión — Lumen',
+  'auth.login.title': 'Iniciar sesión — Kubedu',
   'auth.login.description':
-    'Accede a tu cuenta de Lumen para continuar aprendiendo.',
+    'Accede a tu cuenta de Kubedu para continuar aprendiendo.',
   'auth.login.heading': 'Inicia sesión',
-  'auth.login.subheading': 'Bienvenido de nuevo a Lumen',
+  'auth.login.subheading': 'Bienvenido de nuevo a Kubedu',
   'auth.login.submit': 'Iniciar sesión',
   'auth.login.footerText': '¿No tienes cuenta?',
   'auth.login.footerLink': 'Regístrate gratis',
 
   // Registro (register.astro)
-  'auth.register.title': 'Crear cuenta — Lumen',
+  'auth.register.title': 'Crear cuenta — Kubedu',
   'auth.register.description':
-    'Crea tu cuenta gratuita de Lumen y empieza a aprender el ecosistema cloud native.',
+    'Crea tu cuenta gratuita de Kubedu y empieza a aprender el ecosistema cloud native.',
   'auth.register.heading': 'Crea tu cuenta',
-  'auth.register.subheading': 'Empieza gratis en Lumen',
+  'auth.register.subheading': 'Empieza gratis en Kubedu',
   'auth.register.termsPrefix': 'Acepto los',
   'auth.register.termsLink': 'términos de servicio',
   'auth.register.termsMiddle': 'y la',
@@ -198,9 +201,9 @@ export const es = {
   'auth.register.footerLink': 'Inicia sesión',
 
   // Recuperar contraseña (forgot-password.astro)
-  'auth.forgot.title': 'Recuperar contraseña — Lumen',
+  'auth.forgot.title': 'Recuperar contraseña — Kubedu',
   'auth.forgot.description':
-    'Restablece la contraseña de tu cuenta de Lumen.',
+    'Restablece la contraseña de tu cuenta de Kubedu.',
   'auth.forgot.heading': 'Recupera tu contraseña',
   'auth.forgot.subheading': 'Te enviaremos un enlace para restablecerla',
   'auth.forgot.submit': 'Enviar enlace',

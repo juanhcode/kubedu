@@ -49,7 +49,7 @@ export const auth = betterAuth({
 
   // Backend de datos: DynamoDB (tabla única). Nombre configurable por env.
   database: dynamoDBAdapter({
-    tableName: process.env.AUTH_TABLE ?? 'lumen-auth',
+    tableName: process.env.AUTH_TABLE ?? 'kubedu-auth',
   }),
 
   // Campo adicional OPCIONAL del perfil de usuario: la preferencia de idioma
