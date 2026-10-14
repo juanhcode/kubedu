@@ -21,6 +21,7 @@ import {
   type ProgressState,
   type ModuleProgress,
 } from '../lib/storage';
+import { syncProgress } from '../lib/progress-sync';
 
 export interface ModuleCompleteProps {
   /** Slug del proyecto (clave de localStorage). */
@@ -97,6 +98,8 @@ export default function ModuleComplete({
     const { noPersist: np } = persist(projectSlug, moduleSlug, completedModule());
     setCompleted(true);
     setNoPersist(np);
+    // Empuja/fusiona con la cuenta en servidor (no-op para invitados).
+    void syncProgress(projectSlug);
   }, [projectSlug, moduleSlug]);
 
   // Permite revertir manualmente (desmarcar) el módulo.
@@ -109,6 +112,7 @@ export default function ModuleComplete({
     );
     setCompleted(next);
     setNoPersist(np);
+    void syncProgress(projectSlug);
   }
 
   return (
