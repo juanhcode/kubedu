@@ -1,16 +1,18 @@
 /** @jsxImportSource preact */
 /**
- * ModuleComplete.tsx — isla Preact para marcar un módulo como completado.
+ * ModuleComplete.tsx — isla Preact que registra el avance por módulo.
  *
- * Al pulsar el botón, persiste el progreso del módulo en localStorage (vía
- * `writeProgress` de `lib/storage.ts`) marcándolo como COMPLETADO (todas sus
- * lecciones + su challenge), y emite el evento `kll:progress-changed` para que
- * la barra de progreso del proyecto se actualice al instante. Permite también
- * desmarcarlo (toggle). Nunca lanza: si localStorage no está disponible, el
- * cambio solo vive en memoria y se avisa (Requisito 23.6).
+ * Comportamiento (automático): al ABRIR un módulo, si aún no estaba completado,
+ * lo marca como COMPLETADO y persiste el progreso en localStorage (vía
+ * `writeProgress` de `lib/storage.ts`), emitiendo `kll:progress-changed` para
+ * que la barra de progreso del proyecto suba al instante. Así la barra avanza a
+ * medida que el usuario recorre los módulos, sin pulsar nada.
  *
- * Es la pieza que faltaba para que la barra de progreso avance: toda la lógica
- * de lectura/cálculo ya existía, pero no había UI que ESCRIBIERA el progreso.
+ * El botón pasa a ser un control de estado: muestra que el módulo está
+ * completado y permite DESMARCARLO (toggle) si el usuario quiere revertirlo.
+ *
+ * Nunca lanza: si localStorage no está disponible, el cambio solo vive en
+ * memoria y se avisa (Requisito 23.6).
  */
 import { useEffect, useState } from 'preact/hooks';
 import {
@@ -23,11 +25,11 @@ import {
 export interface ModuleCompleteProps {
   /** Slug del proyecto (clave de localStorage). */
   projectSlug: string;
-  /** Slug del módulo que este control marca como completado. */
+  /** Slug del módulo cuyo avance se registra. */
   moduleSlug: string;
   /** Textos localizados (los pasa el .astro con t(locale, ...)). */
-  labelIncomplete: string;
   labelComplete: string;
+  labelReopen: string;
   noticeNoPersist: string;
 }
 
@@ -51,47 +53,62 @@ function resetModule(): ModuleProgress {
   };
 }
 
+/** Persiste el estado del módulo y notifica a la barra de progreso. */
+function persist(
+  projectSlug: string,
+  moduleSlug: string,
+  mod: ModuleProgress,
+): { noPersist: boolean } {
+  const { state } = readProgress(projectSlug);
+  const base: ProgressState =
+    state ?? { projectSlug, modules: {}, updatedAt: new Date().toISOString() };
+  const nextState: ProgressState = {
+    ...base,
+    projectSlug,
+    modules: { ...base.modules, [moduleSlug]: mod },
+    updatedAt: new Date().toISOString(),
+  };
+  const { noPersist } = writeProgress(nextState);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('kll:progress-changed'));
+  }
+  return { noPersist };
+}
+
 export default function ModuleComplete({
   projectSlug,
   moduleSlug,
-  labelIncomplete,
   labelComplete,
+  labelReopen,
   noticeNoPersist,
 }: ModuleCompleteProps) {
   const [completed, setCompleted] = useState(false);
   const [noPersist, setNoPersist] = useState(false);
 
-  // Lee el estado persistido tras hidratar (no en SSR, para no divergir del HTML).
+  // Al abrir el módulo: si no estaba completado, se marca automáticamente y se
+  // persiste (la barra sube sola). Si ya lo estaba, se respeta su estado.
   useEffect(() => {
     const { state } = readProgress(projectSlug);
-    const mod = state?.modules?.[moduleSlug];
-    setCompleted(mod?.status === 'COMPLETADO');
+    const already = state?.modules?.[moduleSlug]?.status === 'COMPLETADO';
+    if (already) {
+      setCompleted(true);
+      return;
+    }
+    const { noPersist: np } = persist(projectSlug, moduleSlug, completedModule());
+    setCompleted(true);
+    setNoPersist(np);
   }, [projectSlug, moduleSlug]);
 
+  // Permite revertir manualmente (desmarcar) el módulo.
   function toggle() {
-    const { state } = readProgress(projectSlug);
-    const base: ProgressState =
-      state ?? { projectSlug, modules: {}, updatedAt: new Date().toISOString() };
-
     const next = !completed;
-    const nextState: ProgressState = {
-      ...base,
+    const { noPersist: np } = persist(
       projectSlug,
-      modules: {
-        ...base.modules,
-        [moduleSlug]: next ? completedModule() : resetModule(),
-      },
-      updatedAt: new Date().toISOString(),
-    };
-
-    const { noPersist: np } = writeProgress(nextState);
-    setNoPersist(np);
+      moduleSlug,
+      next ? completedModule() : resetModule(),
+    );
     setCompleted(next);
-
-    // Notifica a la barra de progreso (misma página) que revalide.
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('kll:progress-changed'));
-    }
+    setNoPersist(np);
   }
 
   return (
@@ -105,7 +122,7 @@ export default function ModuleComplete({
         <span class="module-complete__check" aria-hidden="true">
           {completed ? '✓' : ''}
         </span>
-        {completed ? labelComplete : labelIncomplete}
+        {completed ? labelComplete : labelReopen}
       </button>
       {noPersist && (
         <p class="module-complete__notice" role="note">

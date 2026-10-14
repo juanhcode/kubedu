@@ -75,6 +75,7 @@ export const es = {
   'module.commonErrors': 'Errores comunes',
   'module.markComplete': 'Marcar módulo como completado',
   'module.marked': 'Módulo completado',
+  'module.reopen': 'Marcar como no completado',
   'module.progressNoPersist': 'El progreso no se guardará en este navegador.',
   'module.nav.ariaLabel': 'Navegación entre módulos',
   'module.nav.prev': 'Módulo anterior',

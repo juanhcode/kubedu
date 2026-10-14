@@ -58,6 +58,7 @@ export const en: Record<UIKey, string> = {
   'module.commonErrors': 'Common mistakes',
   'module.markComplete': 'Mark module as complete',
   'module.marked': 'Module completed',
+  'module.reopen': 'Mark as not completed',
   'module.progressNoPersist': 'Progress will not be saved in this browser.',
   'module.nav.ariaLabel': 'Module navigation',
   'module.nav.prev': 'Previous module',
