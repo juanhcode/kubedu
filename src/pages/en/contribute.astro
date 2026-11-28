@@ -1,0 +1,11 @@
+---
+// Página pública prerenderizada (variante en inglés de /contribute).
+export const prerender = true;
+
+import ContributePage from '../_shared/ContributePage.astro';
+import { type Locale } from '../../i18n';
+
+const locale = 'en' as const satisfies Locale;
+---
+
+<ContributePage locale={locale} />

@@ -33,7 +33,7 @@ export const TECH_ICONS: Record<TechnologyCategory, TechIcon> = {
   Tetragon: { src: '/icons/tetragon.svg', label: 'Tetragon' },
   eBPF: { src: '/icons/ebpf.svg', label: 'eBPF' },
   'AWS-EKS': { src: '/icons/aws-eks.svg', label: 'AWS EKS' },
-  Helm: { src: '/icons/helm.svg', label: 'Helm' },
+  Helm: { src: '/icons/cncf/helm.svg', label: 'Helm' },
   Prometheus: { src: '/icons/prometheus.svg', label: 'Prometheus' },
   Grafana: { src: '/icons/grafana.svg', label: 'Grafana' },
   Loki: { src: '/icons/loki.svg', label: 'Loki' },

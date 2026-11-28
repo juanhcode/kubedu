@@ -2,7 +2,7 @@
  * Preferencia de idioma de Lumen (Language_Preference) para Guest.
  *
  * Este módulo aísla TODA la interacción con `localStorage` relativa a la
- * preferencia de idioma: una **clave única** `lumen:lang` cuyo valor es el
+ * preferencia de idioma: una **clave única** `kubedu:lang` cuyo valor es el
  * código del locale (`es`/`en`). La lógica pura de validación de locale vive en
  * `src/i18n/routing.ts` (`isSupportedLocale`) y la de resolución de locale a
  * partir de la ruta en `localeFromPath`; aquí solo se añade la capa de
@@ -29,7 +29,7 @@ import { DEFAULT_LOCALE, type Locale } from '../i18n/index';
  * Clave única de `localStorage` de la Language_Preference (Requisito 12.2). Su
  * valor es el código del locale (`es`/`en`), no un JSON.
  */
-const KEY = 'lumen:lang';
+const KEY = 'kubedu:lang';
 
 /**
  * Resultado de una escritura de preferencia.

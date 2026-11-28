@@ -1,0 +1,12 @@
+---
+// Página pública prerenderizada: el formulario abre un issue en GitHub, no
+// depende de la sesión.
+export const prerender = true;
+
+import ContributePage from './_shared/ContributePage.astro';
+import { type Locale } from '../i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+
+<ContributePage locale={locale} />

@@ -54,7 +54,7 @@ const { label, icon } = META[variant];
     border-left-width: 4px;
     border-radius: 8px;
     background: var(--callout-bg);
-    color: var(--kll-text, #e6edf3);
+    color: var(--callout-text, var(--kll-text));
   }
 
   .callout__icon {
@@ -91,31 +91,26 @@ const { label, icon } = META[variant];
   }
 
   /* ---- Variantes: color de acento + fondo + borde --------------------- */
-  /* info → azul (coherente con el acento de la plataforma). */
+  /* Usan los tokens semánticos del tema (global.css), así que funcionan en
+     oscuro y en claro sin reglas por tema. */
   .callout--info {
-    --callout-accent: #58a6ff;
-    --callout-border: #1f6feb;
-    --callout-bg: #0d1b2e;
+    --callout-accent: var(--kll-accent);
+    --callout-border: rgba(var(--kll-accent-rgb), 0.45);
+    --callout-bg: rgba(var(--kll-accent-rgb), 0.08);
   }
-
-  /* warning → ámbar. */
   .callout--warning {
-    --callout-accent: #d29922;
-    --callout-border: #9e6a03;
-    --callout-bg: #211a0d;
+    --callout-accent: var(--kll-warn);
+    --callout-border: var(--kll-warn-border);
+    --callout-bg: var(--kll-warn-bg);
   }
-
-  /* danger → rojo. */
   .callout--danger {
-    --callout-accent: #f85149;
-    --callout-border: #b62324;
-    --callout-bg: #2a1215;
+    --callout-accent: var(--kll-danger);
+    --callout-border: var(--kll-danger-border);
+    --callout-bg: var(--kll-danger-bg);
   }
-
-  /* tip → verde. */
   .callout--tip {
-    --callout-accent: #3fb950;
-    --callout-border: #238636;
-    --callout-bg: #0d1a12;
+    --callout-accent: var(--kll-success);
+    --callout-border: var(--kll-success-border);
+    --callout-bg: var(--kll-success-bg);
   }
 </style>

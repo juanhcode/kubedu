@@ -30,6 +30,7 @@ import {
   PutCommand,
   DeleteCommand,
   ScanCommand,
+  type ScanCommandOutput,
   UpdateCommand,
 } from '@aws-sdk/lib-dynamodb';
 import { createAdapterFactory } from 'better-auth/adapters';
@@ -37,7 +38,7 @@ import { createAdapterFactory } from 'better-auth/adapters';
 export interface DynamoDBAdapterConfig {
   /** Cliente DynamoDBDocument ya construido (opcional; si no, se crea uno). */
   client?: DynamoDBDocumentClient;
-  /** Nombre de la tabla única. Por defecto `lumen-auth`. */
+  /** Nombre de la tabla única. Por defecto `kubedu-auth`. */
   tableName?: string;
   /** Región AWS (si no se pasa `client`). Por defecto AWS_REGION o us-east-1. */
   region?: string;
@@ -152,7 +153,7 @@ function stripKeys<T extends Record<string, unknown>>(item: T | undefined) {
 }
 
 export const dynamoDBAdapter = (config: DynamoDBAdapterConfig = {}) => {
-  const tableName = config.tableName ?? process.env.AUTH_TABLE ?? 'lumen-auth';
+  const tableName = config.tableName ?? process.env.AUTH_TABLE ?? 'kubedu-auth';
   const region = config.region ?? process.env.AWS_REGION ?? 'us-east-1';
   // En desarrollo se puede apuntar a DynamoDB Local (contenedor) con
   // DYNAMODB_ENDPOINT=http://localhost:8000. En AWS esta variable no se define y
@@ -190,16 +191,37 @@ export const dynamoDBAdapter = (config: DynamoDBAdapterConfig = {}) => {
     const filterExpr = where.length
       ? `#model = :model AND (${base.expr})`
       : `#model = :model`;
-    const res = await doc.send(
-      new ScanCommand({
-        TableName: tableName,
-        FilterExpression: filterExpr,
-        ExpressionAttributeNames: base.names,
-        ExpressionAttributeValues: { ':model': model, ...base.values },
-        Limit: limit,
-      }),
-    );
-    return (res.Items ?? []) as Record<string, unknown>[];
+
+    // IMPORTANTE: en DynamoDB el parametro `Limit` del Scan limita cuantos items
+    // se EXAMINAN antes de aplicar el FilterExpression, no cuantos COINCIDEN. Un
+    // `Limit: 1` haria que DynamoDB mirase un unico item y, si no pasa el filtro,
+    // devolviese vacio (con LastEvaluatedKey). Eso rompia `findOne` por campos
+    // distintos de `id` (p. ej. buscar la sesion por `token`): con la tabla
+    // poblada casi nunca acertaba el item y `getSession` devolvia null. Por eso
+    // aqui `limit` significa "numero maximo de COINCIDENCIAS a devolver", y
+    // paginamos con ExclusiveStartKey hasta reunirlas o agotar la tabla.
+    const matches: Record<string, unknown>[] = [];
+    let startKey: Record<string, unknown> | undefined = undefined;
+    do {
+      const res = (await doc.send(
+        new ScanCommand({
+          TableName: tableName,
+          FilterExpression: filterExpr,
+          ExpressionAttributeNames: base.names,
+          ExpressionAttributeValues: { ':model': model, ...base.values },
+          ExclusiveStartKey: startKey,
+        }),
+      )) as ScanCommandOutput;
+      for (const item of (res.Items ?? []) as Record<string, unknown>[]) {
+        matches.push(item);
+        if (typeof limit === 'number' && matches.length >= limit) {
+          return matches;
+        }
+      }
+      startKey = res.LastEvaluatedKey as Record<string, unknown> | undefined;
+    } while (startKey);
+
+    return matches;
   }
 
   return createAdapterFactory({

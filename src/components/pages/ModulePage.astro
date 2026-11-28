@@ -19,6 +19,7 @@ import CommandBlock from '../CommandBlock.astro';
 import SolutionReveal from '../SolutionReveal.astro';
 import TechnologyBadge from '../TechnologyBadge.astro';
 import ProgressBar from '../ProgressBar.tsx';
+import ModuleComplete from '../ModuleComplete.tsx';
 import ContentRenderer from '../ContentRenderer.astro';
 import LabStep from '../LabStep.astro';
 import ChallengeBrief from '../ChallengeBrief.astro';
@@ -192,6 +193,16 @@ const structuredChallenge = body?.challenge;
     </section>
   )}
 
+  {/* ── Marcar módulo como completado (persiste progreso) ──────── */}
+  <ModuleComplete
+    client:load
+    projectSlug={projectSlug}
+    moduleSlug={data.slug}
+    labelComplete={t(locale, 'module.marked')}
+    labelReopen={t(locale, 'module.reopen')}
+    noticeNoPersist={t(locale, 'module.progressNoPersist')}
+  />
+
   {/* ── Navegación entre módulos ────────────────────────────── */}
   <nav class="module-nav" aria-label={t(locale, 'module.nav.ariaLabel')}>
     <div class="module-nav__inner">
@@ -251,10 +262,10 @@ const structuredChallenge = body?.challenge;
   .kll-fallback-notice {
     margin: 0 0 var(--kll-space-3);
     padding: var(--kll-space-3) var(--kll-space-4);
-    border: 1px solid #6c5c1f;
+    border: 1px solid var(--kll-warn-border);
     border-radius: var(--kll-radius);
-    background: #2a2510;
-    color: #e0c86a;
+    background: var(--kll-warn-bg);
+    color: var(--kll-warn);
     font-size: 0.9rem;
   }
 
@@ -390,12 +401,12 @@ const structuredChallenge = body?.challenge;
   }
 
   .module-nav__btn--finish {
-    border-color: #238636;
-    background: #0d1a12;
+    border-color: var(--kll-success-border);
+    background: var(--kll-success-bg);
   }
 
   .module-nav__btn--finish:hover {
-    border-color: #3fb950;
+    border-color: var(--kll-success);
   }
 
   .module-nav__arrow {

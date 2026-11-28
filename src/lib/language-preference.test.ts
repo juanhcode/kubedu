@@ -25,7 +25,7 @@ import { SUPPORTED_LOCALES, type Locale } from '../i18n/index';
  */
 
 /** Clave única de la Language_Preference (Requisito 12.2). */
-const KEY = 'lumen:lang';
+const KEY = 'kubedu:lang';
 
 /** Locale soportado arbitrario (`es`/`en`). */
 const arbLocale: fc.Arbitrary<Locale> = fc.constantFrom(...SUPPORTED_LOCALES);

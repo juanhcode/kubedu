@@ -55,10 +55,10 @@ const { command, explanation, expectedResult } = Astro.props;
 
   /* Estilo de terminal, visualmente distinto del texto explicativo (Req 9.2). */
   .command-block__terminal {
-    border: 1px solid #30363d;
+    border: 1px solid var(--kll-code-border);
     border-radius: 10px;
     overflow: hidden;
-    background: #0b0f14;
+    background: var(--kll-code-bg);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
@@ -67,8 +67,8 @@ const { command, explanation, expectedResult } = Astro.props;
     align-items: center;
     gap: 0.4rem;
     padding: 0.5rem 0.75rem;
-    background: #161b22;
-    border-bottom: 1px solid #30363d;
+    background: var(--kll-code-bar);
+    border-bottom: 1px solid var(--kll-code-border);
   }
 
   .command-block__dot {
@@ -94,7 +94,7 @@ const { command, explanation, expectedResult } = Astro.props;
       ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
-    color: #8b949e;
+    color: var(--kll-code-muted);
     text-transform: uppercase;
   }
 
@@ -116,8 +116,8 @@ const { command, explanation, expectedResult } = Astro.props;
   .command-block__expected {
     margin-top: 0.5rem;
     padding: 0.6rem 0.85rem;
-    background: #0d1a12;
-    border: 1px solid #238636;
+    background: rgba(74, 214, 157, 0.07);
+    border: 1px solid rgba(74, 214, 157, 0.38);
     border-radius: 8px;
   }
 
@@ -127,13 +127,13 @@ const { command, explanation, expectedResult } = Astro.props;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #3fb950;
+    color: #4ad69d;
   }
 
   .command-block__expected-text {
     margin: 0;
     font-size: 0.9rem;
     line-height: 1.5;
-    color: #c9d1d9;
+    color: var(--kll-code-text);
   }
 </style>

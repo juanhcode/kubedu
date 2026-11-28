@@ -88,15 +88,24 @@ const initials = label
     object-fit: contain;
   }
 
+  /* Placa clara para logos (muchos son negros o navy y no se verían sobre el
+     fondo oscuro). box-sizing border-box mantiene el tamaño pedido. */
+  img.tech-icon {
+    box-sizing: border-box;
+    padding: calc(var(--tech-icon-size, 20px) * 0.12);
+    border-radius: 4px;
+    background: #fff;
+  }
+
   /* Insignia genérica de reserva cuando no hay icono (Requisito 27.6). */
   .tech-icon--fallback {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 4px;
-    background: #e6e6e6;
-    color: #1a1a1a;
-    border: 1px solid #c7c7c7;
+    background: var(--kll-bg-sunken);
+    color: var(--kll-text);
+    border: 1px solid var(--kll-border-strong);
     box-sizing: border-box;
   }
 

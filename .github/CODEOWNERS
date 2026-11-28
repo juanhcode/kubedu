@@ -1,0 +1,15 @@
+# Curaduría de Lumen: quién revisa qué.
+# GitHub pide revisión automática a estos usuarios/equipos en cada PR.
+# Para rotar curadores (kubestronauts), crea un equipo en la organización,
+# por ejemplo @org/lumen-curadores, y añádelo junto al dueño del área.
+
+# Por defecto: todo el repositorio.
+*                         @juanhcode
+
+# Contenido educativo y estándares.
+/projects/                @juanhcode
+/templates/               @juanhcode
+/docs/content-standards.md @juanhcode
+
+# Ejemplo de curaduría por área (descomentar cuando exista el equipo):
+# /projects/01-tetragon-runtime-security/  @juanhcode @org/curadores-seguridad

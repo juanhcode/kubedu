@@ -61,8 +61,9 @@ const options = languageSwitcherOptions(currentPath, active);
             data-locale={opt.locale}
             data-unavailable-message={t(active, 'switcher.unavailable')}
             aria-current={opt.isActive ? 'true' : undefined}
+            aria-label={opt.name}
           >
-            {opt.name}
+            {opt.locale.toUpperCase()}
           </a>
         </li>
       ))
@@ -140,16 +141,17 @@ const options = languageSwitcherOptions(currentPath, active);
     align-items: center;
   }
 
+  /* Mismo aspecto que el control segmentado de tema (.kll-segmented). */
   .kll-lang__list {
     display: inline-flex;
     align-items: center;
-    gap: 0.15rem;
+    gap: 2px;
     list-style: none;
     margin: 0;
     padding: 2px;
     border: 1px solid var(--kll-border);
     border-radius: var(--kll-radius);
-    background: var(--kll-bg);
+    background: var(--kll-bg-sunken);
   }
 
   .kll-lang__item {
@@ -159,9 +161,9 @@ const options = languageSwitcherOptions(currentPath, active);
   .kll-lang__option {
     display: inline-flex;
     align-items: center;
-    padding: 0.2rem 0.5rem;
+    padding: 0.35rem 0.7rem;
     border-radius: calc(var(--kll-radius) - 2px);
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1;
     color: var(--kll-text-muted);
@@ -177,7 +179,7 @@ const options = languageSwitcherOptions(currentPath, active);
   /* Estado activo: distinto visualmente del resto (Requisito 4.2) y
      determinable por software via aria-current (Requisito 5.5). */
   .kll-lang__option[aria-current='true'] {
-    color: #fff;
+    color: var(--kll-on-accent);
     background: var(--kll-accent-strong);
   }
 
@@ -191,7 +193,7 @@ const options = languageSwitcherOptions(currentPath, active);
   }
 
   .kll-lang__option[aria-current='true']:focus-visible {
-    color: #fff;
+    color: var(--kll-on-accent);
   }
 
   /* Opcion marcada como no disponible (Requisito 5.7): atenuada y no

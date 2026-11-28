@@ -22,6 +22,13 @@ import {
   type Locale,
 } from '../i18n';
 import { buildAlternates, absoluteUrlForLocale } from '../i18n/routing';
+// Fuentes autoalojadas (sin peticiones a terceros en runtime).
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 
 interface Props {
@@ -83,6 +90,9 @@ const xDefaultHref = absoluteUrlForLocale(site, path, DEFAULT_LOCALE);
     */}
     <script is:inline>
       (function () {
+        // Marca que hay JS: las animaciones de "reveal" solo ocultan
+        // contenido cuando esta clase existe (sin JS todo queda visible).
+        document.documentElement.classList.add('js');
         try {
           var stored = localStorage.getItem('kll-theme');
           var prefersLight =
@@ -103,7 +113,13 @@ const xDefaultHref = absoluteUrlForLocale(site, path, DEFAULT_LOCALE);
       <slot />
     </main>
     <footer class="kll-footer">
-      <p>{t(locale, 'footer.tagline')}</p>
+      <div class="kll-footer__inner">
+        <a class="kll-footer__brand" href="/">
+          <span class="kll-logo" aria-hidden="true"></span>
+          {t(locale, 'nav.brand')}
+        </a>
+        <p>{t(locale, 'footer.tagline')}</p>
+      </div>
     </footer>
   </body>
 </html>

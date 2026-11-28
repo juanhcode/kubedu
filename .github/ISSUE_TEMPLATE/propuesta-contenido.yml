@@ -1,0 +1,69 @@
+name: Propuesta de contenido
+description: Propón un módulo o proyecto nuevo para Lumen antes de escribirlo.
+title: "[Propuesta] "
+labels: ["contenido", "propuesta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por querer aportar. Un curador revisará la propuesta y te dirá si
+        encaja y dónde. Lee antes los [estándares de contenido](../blob/main/docs/content-standards.md).
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de aporte
+      options:
+        - Módulo nuevo en un proyecto existente
+        - Proyecto nuevo
+        - Mejora de un módulo existente
+    validations:
+      required: true
+  - type: input
+    id: tema
+    attributes:
+      label: Tema
+      placeholder: "Ej.: Network Policies con Cilium"
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo de aprendizaje
+      description: Qué podrá hacer el estudiante al terminar. Escríbelo como acción observable.
+      placeholder: "Escribir una CiliumNetworkPolicy que bloquee el tráfico entre dos namespaces y comprobarlo con curl."
+    validations:
+      required: true
+  - type: dropdown
+    id: dificultad
+    attributes:
+      label: Dificultad
+      options:
+        - BEGINNER
+        - INTERMEDIATE
+        - ADVANCED
+    validations:
+      required: true
+  - type: textarea
+    id: lab
+    attributes:
+      label: Qué ejecuta el estudiante
+      description: Resumen del lab, herramientas y versiones. Debe poder correr en Minikube o kind.
+    validations:
+      required: true
+  - type: textarea
+    id: challenge
+    attributes:
+      label: Idea de challenge
+      description: Un reto que combine lo aprendido en un caso nuevo.
+  - type: textarea
+    id: autor
+    attributes:
+      label: Sobre ti
+      description: Experiencia con el tema, certificaciones (CKA, CKS, Kubestronaut…), opcional.
+  - type: checkboxes
+    id: acuerdos
+    attributes:
+      label: Acuerdos
+      options:
+        - label: Leí los estándares de contenido y mi aporte será original y probado.
+          required: true

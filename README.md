@@ -3,9 +3,9 @@
 **Lumen** es una plataforma educativa **basada en proyectos** para aprender
 **Docker y el ecosistema cloud native** (Kubernetes, observabilidad, redes y
 seguridad) **haciendo**, no solo leyendo. Está construida con
-[Astro](https://astro.build) como Static Site Generator (SSG): el sitio se
-compila a HTML/CSS/JS estático, sin backend ni autenticación, y el progreso del
-estudiante se guarda localmente en el navegador (`localStorage`).
+[Astro](https://astro.build) en modo servidor (SSR), desplegado en AWS
+(Lambda + CloudFront vía SST) con autenticación por GitHub (Better Auth +
+DynamoDB), contenido protegido e interfaz en español e inglés.
 
 El MVP entrega la plataforma web más el primer proyecto completo:
 **Tetragon Runtime Security Lab** (15 módulos), ejecutable en **Minikube** y con
