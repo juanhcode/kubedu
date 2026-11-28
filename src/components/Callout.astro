@@ -54,7 +54,7 @@ const { label, icon } = META[variant];
     border-left-width: 4px;
     border-radius: 8px;
     background: var(--callout-bg);
-    color: var(--callout-text, var(--kll-text, #e6edf3));
+    color: var(--callout-text, var(--kll-text));
   }
 
   .callout__icon {
@@ -91,59 +91,26 @@ const { label, icon } = META[variant];
   }
 
   /* ---- Variantes: color de acento + fondo + borde --------------------- */
-  /* info → azul (coherente con el acento de la plataforma). */
+  /* Usan los tokens semánticos del tema (global.css), así que funcionan en
+     oscuro y en claro sin reglas por tema. */
   .callout--info {
-    --callout-accent: #58a6ff;
-    --callout-border: #1f6feb;
-    --callout-bg: #0d1b2e;
+    --callout-accent: var(--kll-accent);
+    --callout-border: rgba(var(--kll-accent-rgb), 0.45);
+    --callout-bg: rgba(var(--kll-accent-rgb), 0.08);
   }
-
-  /* warning → ámbar. */
   .callout--warning {
-    --callout-accent: #d29922;
-    --callout-border: #9e6a03;
-    --callout-bg: #211a0d;
+    --callout-accent: var(--kll-warn);
+    --callout-border: var(--kll-warn-border);
+    --callout-bg: var(--kll-warn-bg);
   }
-
-  /* danger → rojo. */
   .callout--danger {
-    --callout-accent: #f85149;
-    --callout-border: #b62324;
-    --callout-bg: #2a1215;
+    --callout-accent: var(--kll-danger);
+    --callout-border: var(--kll-danger-border);
+    --callout-bg: var(--kll-danger-bg);
   }
-
-  /* tip → verde. */
   .callout--tip {
-    --callout-accent: #3fb950;
-    --callout-border: #238636;
-    --callout-bg: #0d1a12;
-  }
-
-  /* ---- Tema CLARO: fondos claros teñidos y texto oscuro legible --------- */
-  /* En modo oscuro los fondos de arriba (tonos oscuros) funcionan; en claro
-     hay que aclararlos o el texto queda ilegible. El acento se oscurece un
-     punto para contrastar sobre fondo claro, y el texto usa un gris oscuro. */
-  :global(:root[data-theme="light"]) .callout {
-    --callout-text: #1f2328;
-  }
-  :global(:root[data-theme="light"]) .callout--info {
-    --callout-accent: #0a4fb0;
-    --callout-border: #4a90e2;
-    --callout-bg: #eaf2fd;
-  }
-  :global(:root[data-theme="light"]) .callout--warning {
-    --callout-accent: #8a6100;
-    --callout-border: #d8b24a;
-    --callout-bg: #fbf3df;
-  }
-  :global(:root[data-theme="light"]) .callout--danger {
-    --callout-accent: #b62324;
-    --callout-border: #e8898a;
-    --callout-bg: #fdecec;
-  }
-  :global(:root[data-theme="light"]) .callout--tip {
-    --callout-accent: #1a7f37;
-    --callout-border: #5fc878;
-    --callout-bg: #e8f6ec;
+    --callout-accent: var(--kll-success);
+    --callout-border: var(--kll-success-border);
+    --callout-bg: var(--kll-success-bg);
   }
 </style>

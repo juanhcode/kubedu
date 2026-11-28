@@ -16,7 +16,7 @@ import type { UIKey } from './index';
 export const en: Record<UIKey, string> = {
   // ── Navigation (Nav.astro) ────────────────────────────────────────────
   'nav.ariaLabel': 'Main navigation',
-  'nav.brand': 'Kubedu',
+  'nav.brand': 'Lumen',
   'nav.home': 'Home',
   'nav.projects': 'Projects',
   'nav.signin': 'Sign in',
@@ -25,6 +25,12 @@ export const en: Record<UIKey, string> = {
   'nav.signout': 'Sign out',
   'nav.themeToggle': 'Switch between light and dark theme',
   'nav.themeToggleTitle': 'Switch theme',
+  'nav.account': 'Your account',
+  'nav.preferences': 'Preferences',
+  'nav.language': 'Language',
+  'nav.theme': 'Theme',
+  'nav.theme.dark': 'Dark',
+  'nav.theme.light': 'Light',
 
   // ── Language switcher ─────────────────────────────────────────────────
   'switcher.label': 'Select language',
@@ -41,7 +47,7 @@ export const en: Record<UIKey, string> = {
 
   // ── Footer ────────────────────────────────────────────────────────────
   'footer.tagline':
-    'Kubedu — learn Docker and the cloud native ecosystem by doing.',
+    'Learn Docker and the cloud native ecosystem by doing.',
 
   // ── Module layout (ModuleLayout.astro) ───────────────────────────────
   'module.counter': 'Module {current} of {total}',
@@ -68,39 +74,42 @@ export const en: Record<UIKey, string> = {
   'module.nav.completed': 'Project completed!',
 
   // ── Home (index.astro) ───────────────────────────────────────────────
-  'home.title': 'Kubedu — learn Docker and the cloud native ecosystem by doing',
+  'home.title': 'Lumen — learn Docker and the cloud native ecosystem by doing',
   'home.description':
-    'Kubedu is a hands-on, project-based learning environment for mastering Docker and the cloud native ecosystem: containers, Kubernetes, observability, networking, and security.',
-  'home.hero.eyebrow': 'Docker · Kubernetes · Cloud Native',
-  'home.hero.brand': 'Kubedu',
+    'Lumen is a hands-on, project-based learning environment for mastering Docker and the cloud native ecosystem: containers, Kubernetes, observability, networking, and security.',
   'home.hero.tagline': 'Master the cloud native ecosystem, project by project',
   'home.hero.lead':
     'A practical, project-based educational platform. You understand a concept, run it in a real lab, and see the result with your own eyes. That is how you learn every tool in the ecosystem.',
   'home.hero.ctaProjects': 'View projects',
-  'home.hero.ctaExplore': 'Explore technologies ↓',
+  'home.hero.ctaExplore': 'See the ecosystem',
+  'home.cluster.ariaLabel': 'Diagram of a Kubernetes cluster: the control plane schedules pods running cloud native tools across three nodes.',
+  'home.cluster.caption': 'A cluster like the ones in the labs: the scheduler places each tool on a node.',
+  'home.landscape.orchestration': 'Orchestration & runtime',
+  'home.landscape.network': 'Networking & service mesh',
+  'home.landscape.observability': 'Observability',
+  'home.landscape.security': 'Security',
+  'home.landscape.delivery': 'Delivery & GitOps',
+  'home.landscape.platform': 'Platform & infrastructure',
+  'home.landscape.legend': 'Used in the first project',
+  'home.landscape.note': 'Official project logos (CNCF Artwork and brand kits). They are trademarks of their respective owners.',
+  'home.flow.title': 'How each module works',
+  'home.flow.subtitle': 'Every module repeats the same three steps, in this order.',
+  'home.flow.theory.title': 'Theory',
+  'home.flow.theory.text': 'Just enough to understand the concept, with diagrams and links to the official docs.',
+  'home.flow.lab.title': 'Lab',
+  'home.flow.lab.text': 'Real commands against your cluster. Each step tells you the output you should see.',
+  'home.flow.challenge.title': 'Challenge',
+  'home.flow.challenge.text': 'An unguided problem to check what you learned. The solution is there if you need it.',
+  'home.featured.label': 'First project',
+  'home.featured.title': 'Tetragon Runtime Security',
+  'home.featured.text': 'Observe and block what processes do inside your cluster with eBPF. 15 modules from beginner to advanced, on Minikube with a path to Amazon EKS.',
+  'home.featured.button': 'Start the project',
   'home.ecosystem.title': 'What will you learn?',
   'home.ecosystem.subtitle':
-    'The cloud native ecosystem is broad. Each Kubedu project covers one piece of it in depth with real labs.',
-  'home.pillars.title': 'How it works',
-  'home.pillars.learnByDoing.title': 'Learn by doing',
-  'home.pillars.learnByDoing.text':
-    'Every module combines concise theory with executable labs against real clusters. Read just enough, then try it immediately.',
-  'home.pillars.projectBased.title': 'Project-based',
-  'home.pillars.projectBased.text':
-    'Complete, progressive projects from BEGINNER to ADVANCED. Each one is a real piece of the ecosystem, not isolated exercises.',
-  'home.pillars.technicalAccuracy.title': 'Technical accuracy',
-  'home.pillars.technicalAccuracy.text':
-    'Content is verifiable against official documentation. No vague claims or magic steps that you cannot reason about.',
-  'home.cta.title': 'Ready to get started?',
-  'home.cta.subtitle':
-    'The first project — Tetragon Runtime Security — is already available.',
-  'home.cta.button': 'Explore projects',
-  'home.fallback.ariaLabel': 'Cannot see the content?',
-  'home.fallback.text': 'Content did not load?',
-  'home.fallback.link': 'Go directly to projects →',
+    'The cloud native ecosystem is broad. Each Lumen project covers one piece of it in depth with real labs.',
 
   // ── 404 page ─────────────────────────────────────────────────────────
-  'notFound.title': 'Content not found — Kubedu',
+  'notFound.title': 'Content not found — Lumen',
   'notFound.description':
     'The requested path does not exist. Return to the project list to continue learning.',
   'notFound.code': '404',
@@ -110,7 +119,7 @@ export const en: Record<UIKey, string> = {
   'notFound.backLink': 'Back to project list',
 
   // ── Projects list (projects/index.astro) ──────────────────────────────
-  'projects.title': 'Projects — Kubedu',
+  'projects.title': 'Projects — Lumen',
   'projects.description':
     'Available projects: choose one to start learning by doing.',
   'projects.heading': 'Projects',
@@ -123,7 +132,7 @@ export const en: Record<UIKey, string> = {
   'projects.meta.difficulty': 'Difficulty',
 
   // ── Project page (projects/[project]/index.astro) ─────────────────────
-  'project.title': '{title} — Kubedu',
+  'project.title': '{title} — Lumen',
   'project.breadcrumb': 'Projects',
   'project.meta.modules': 'Modules',
   'project.meta.difficulty': 'Difficulty',
@@ -160,20 +169,20 @@ export const en: Record<UIKey, string> = {
   'auth.field.forgotPassword': 'Forgot it?',
 
   // Sign in (login.astro)
-  'auth.login.title': 'Sign in — Kubedu',
-  'auth.login.description': 'Sign in to your Kubedu account to continue learning.',
+  'auth.login.title': 'Sign in — Lumen',
+  'auth.login.description': 'Sign in to your Lumen account to continue learning.',
   'auth.login.heading': 'Sign in',
-  'auth.login.subheading': 'Welcome back to Kubedu',
+  'auth.login.subheading': 'Welcome back to Lumen',
   'auth.login.submit': 'Sign in',
   'auth.login.footerText': "Don't have an account?",
   'auth.login.footerLink': 'Sign up free',
 
   // Register (register.astro)
-  'auth.register.title': 'Create account — Kubedu',
+  'auth.register.title': 'Create account — Lumen',
   'auth.register.description':
-    'Create your free Kubedu account and start mastering the cloud native ecosystem.',
+    'Create your free Lumen account and start mastering the cloud native ecosystem.',
   'auth.register.heading': 'Create your account',
-  'auth.register.subheading': 'Start free on Kubedu',
+  'auth.register.subheading': 'Start free on Lumen',
   'auth.register.termsPrefix': 'I agree to the',
   'auth.register.termsLink': 'terms of service',
   'auth.register.termsMiddle': 'and the',
@@ -183,10 +192,43 @@ export const en: Record<UIKey, string> = {
   'auth.register.footerLink': 'Sign in',
 
   // Forgot password (forgot-password.astro)
-  'auth.forgot.title': 'Reset password — Kubedu',
-  'auth.forgot.description': 'Reset the password for your Kubedu account.',
+  'auth.forgot.title': 'Reset password — Lumen',
+  'auth.forgot.description': 'Reset the password for your Lumen account.',
   'auth.forgot.heading': 'Reset your password',
   'auth.forgot.subheading': 'We will send you a link to reset it',
   'auth.forgot.submit': 'Send reset link',
   'auth.forgot.footerLink': '← Back to sign in',
+  'nav.contribute': 'Contribute',
+  'contribute.title': 'Contribute — Lumen',
+  'contribute.description': 'Propose a module or project for Lumen. Every contribution is curated before it is published.',
+  'contribute.heading': 'Teach what you know about cloud native',
+  'contribute.intro': 'Tell us what you want to teach. A curator reviews the proposal, an AI assistant drafts it following the Lumen standards, and you and the curators get it ready to publish.',
+  'contribute.steps.title': 'How it works',
+  'contribute.steps.1.title': 'You propose',
+  'contribute.steps.1.text': 'Fill in this form and submit it as an issue with your GitHub account.',
+  'contribute.steps.2.title': 'A curator accepts it',
+  'contribute.steps.2.text': 'The Lumen team or a kubestronaut checks that it fits the path and approves drafting.',
+  'contribute.steps.3.title': 'AI writes the draft',
+  'contribute.steps.3.text': 'It writes theory, lab, challenge and solution following the standards, and validates the format with the tests.',
+  'contribute.steps.4.title': 'It is tested and published',
+  'contribute.steps.4.text': 'Curators run the lab, ask for changes if needed and merge. Your authorship is recorded.',
+  'contribute.standards': 'Read the content standards',
+  'contribute.guide': 'I would rather write it myself (contributing guide)',
+  'contribute.form.title': 'Your proposal',
+  'contribute.form.type': 'Contribution type',
+  'contribute.form.type.module': 'New module in an existing project',
+  'contribute.form.type.project': 'New project',
+  'contribute.form.type.improve': 'Improvement to an existing module',
+  'contribute.form.topic': 'Topic',
+  'contribute.form.topicPlaceholder': 'Network Policies with Cilium',
+  'contribute.form.objective': 'What learners will be able to do at the end',
+  'contribute.form.objectivePlaceholder': 'Write a CiliumNetworkPolicy that blocks traffic between two namespaces and verify it with curl.',
+  'contribute.form.difficulty': 'Difficulty',
+  'contribute.form.lab': 'What the lab runs',
+  'contribute.form.labPlaceholder': 'Tools, versions and main steps. It must run on Minikube or kind.',
+  'contribute.form.challenge': 'Challenge idea (optional)',
+  'contribute.form.about': 'About you (optional)',
+  'contribute.form.aboutPlaceholder': 'Experience with the topic, certifications (CKA, CKS, Kubestronaut…).',
+  'contribute.form.submit': 'Continue on GitHub',
+  'contribute.form.note': 'GitHub opens with your proposal already written. Review it, accept the standards and create the issue. You need a GitHub account.',
 };

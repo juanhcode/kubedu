@@ -56,10 +56,10 @@ const blockId = `codeblock-${Math.random().toString(36).slice(2, 10)}`;
 
   .code-block__surface {
     position: relative;
-    border: 1px solid #30363d;
+    border: 1px solid var(--kll-code-border);
     border-radius: 8px;
     overflow: hidden;
-    background: #0d1117;
+    background: var(--kll-code-bg);
   }
 
   .code-block__copy {
@@ -71,26 +71,26 @@ const blockId = `codeblock-${Math.random().toString(36).slice(2, 10)}`;
     font-size: 0.8rem;
     line-height: 1;
     padding: 0.35rem 0.6rem;
-    color: #c9d1d9;
-    background: #21262d;
-    border: 1px solid #30363d;
+    color: var(--kll-code-text);
+    background: var(--kll-code-bar);
+    border: 1px solid var(--kll-code-border);
     border-radius: 6px;
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease;
   }
 
   .code-block__copy:hover {
-    background: #30363d;
+    background: var(--kll-code-border);
   }
 
   .code-block__copy:focus-visible {
-    outline: 2px solid #58a6ff;
+    outline: 2px solid var(--kll-code-prompt);
     outline-offset: 2px;
   }
 
   .code-block__copy[data-copied='true'] {
-    color: #3fb950;
-    border-color: #238636;
+    color: #4ad69d;
+    border-color: rgba(74, 214, 157, 0.38);
   }
 
   .code-block__code :global(pre.astro-code) {
@@ -104,8 +104,8 @@ const blockId = `codeblock-${Math.random().toString(36).slice(2, 10)}`;
     padding: 0.5rem 0.75rem;
     font-size: 0.9rem;
     line-height: 1.5;
-    color: #8b949e;
-    border-left: 3px solid #30363d;
+    color: var(--kll-code-muted);
+    border-left: 3px solid var(--kll-code-border);
   }
 </style>
 

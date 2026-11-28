@@ -1,5 +1,5 @@
 /**
- * Utilidades puras de enrutado i18n de Kubedu.
+ * Utilidades puras de enrutado i18n de Lumen.
  *
  * Este módulo concentra la lógica determinista de resolución y construcción de
  * rutas por locale (I18n_Router). No toca el DOM, `localStorage`, ni la red:

@@ -1,22 +1,28 @@
 ---
 /**
- * Nav.astro — Navegación principal de la plataforma.
+ * Nav.astro — Navegación principal de Lumen.
  *
- * Header minimalista: solo la marca "Kubedu" a la izquierda y, a la derecha, el
- * toggle de tema y las acciones de sesión. Se retiran los enlaces de
- * navegación (Home/Proyectos); se mantiene un selector de idioma compacto
- * (ES/EN) junto al toggle de tema y las acciones de sesión.
+ * Estructura:
+ *   [logo Lumen]  [Proyectos]  ......................  [menú de cuenta ▾]
  *
- * Estado de sesión (híbrido, sin bug de "Cerrar sesión" para invitados):
- *   1. En el SERVIDOR se lee `Astro.locals.user` (lo publica el middleware). En
- *      páginas SSR es el estado real; en estáticas es null, así que el estado
- *      por defecto es SIEMPRE "invitado".
- *   2. En el CLIENTE, solo en páginas estáticas y solo si aún no sabemos que hay
- *      sesión, se consulta `/api/auth/get-session` y, si confirma usuario, se
- *      muestra el bloque de usuario.
+ *   - "Proyectos" vive junto a la marca: es navegación, no una acción de
+ *     cuenta. Solo se muestra con sesión (la ruta está protegida).
+ *   - A la derecha queda UN solo control: el avatar (con sesión) o un botón de
+ *     preferencias (invitado). Abre un panel con idioma, tema y, con sesión,
+ *     los datos del usuario y "Cerrar sesión". Así ES/EN, el tema y la sesión
+ *     dejan de competir en una fila de botones sueltos.
+ *   - Invitado: además ve "Iniciar sesión" y "Empezar gratis".
  *
- * La internacionalización sigue activa (rutas /en, hreflang en el <head>); el
- * selector de idioma (ES/EN) vuelve a vivir en el header. Las UI_String visibles se resuelven por el locale activo con t(locale, key).
+ * Estado de sesión (híbrido):
+ *   1. En el SERVIDOR se lee Astro.locals.user (lo publica el middleware). En
+ *      páginas SSR es el estado real; en estáticas es null → "invitado".
+ *   2. En el CLIENTE, solo si aún no sabemos que hay sesión, se consulta
+ *      /api/auth/get-session y, si hay usuario, se muestran los bloques de
+ *      usuario y se rellenan nombre, correo y avatar.
+ *
+ * Accesibilidad: el panel es un "disclosure" (botón con aria-expanded +
+ * aria-controls). Se cierra con Escape (devolviendo el foco al botón), al
+ * hacer clic fuera o al sacar el foco del menú.
  */
 import { t, DEFAULT_LOCALE, type Locale } from '../i18n';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -28,114 +34,233 @@ interface Props {
 
 const { currentPath = '' } = Astro.props;
 
-// Locale activo resuelto por el I18n_Router (disponible en SSR y prerender).
 const locale = (Astro.currentLocale ?? DEFAULT_LOCALE) as Locale;
+const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
+const projectsHref = `${prefix}/projects`;
+const contributeHref = `${prefix}/contribute`;
+const onContribute = currentPath === contributeHref;
+const onProjects =
+  currentPath === projectsHref || currentPath.startsWith(`${projectsHref}/`);
 
-// Usuario resuelto en el servidor. En páginas estáticas será null (el script
-// cliente lo corrige); en SSR es el estado real.
 const user = Astro.locals.user ?? null;
 const isLoggedIn = !!user;
+const userName = user?.name ?? '';
+const userEmail = user?.email ?? '';
+const userImage = user?.image ?? '';
+
+/** Iniciales para el avatar cuando no hay foto. */
+function initialsOf(name: string, email: string): string {
+  const source = name.trim() || email.split('@')[0] || '';
+  const parts = source.split(/\s+/).filter(Boolean);
+  const letters = parts.length > 1 ? parts[0][0] + parts[1][0] : source.slice(0, 2);
+  return letters.toUpperCase();
+}
+const initials = initialsOf(userName, userEmail);
 ---
 
 <nav class="kll-nav" aria-label={t(locale, 'nav.ariaLabel')}>
   <div class="kll-nav__inner">
-    <a class="kll-nav__brand" href="/">
-      <span class="kll-nav__brand-mark" aria-hidden="true"></span>
+    <a class="kll-nav__brand" href={prefix || '/'}>
+      <span class="kll-logo" aria-hidden="true"></span>
       {t(locale, 'nav.brand')}
     </a>
 
-    <div class="kll-nav__auth">
-      {/* Selector de idioma compacto (ES/EN). */}
-      <LanguageSwitcher currentPath={currentPath} />
+    <a
+      class="kll-nav__link"
+      href={projectsHref}
+      aria-current={onProjects ? 'page' : undefined}
+      data-auth-user
+      hidden={!isLoggedIn}
+    >
+      {t(locale, 'nav.projects')}
+    </a>
 
-      {/* Botón de cambio de tema claro/oscuro. */}
-      <button
-        type="button"
-        class="kll-theme-toggle"
-        data-theme-toggle
-        aria-label={t(locale, 'nav.themeToggle')}
-        title={t(locale, 'nav.themeToggleTitle')}
-      >
-        <svg class="kll-theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" fill="currentColor" />
-          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <line x1="12" y1="2.5" x2="12" y2="5" />
-            <line x1="12" y1="19" x2="12" y2="21.5" />
-            <line x1="2.5" y1="12" x2="5" y2="12" />
-            <line x1="19" y1="12" x2="21.5" y2="12" />
-            <line x1="5.1" y1="5.1" x2="6.8" y2="6.8" />
-            <line x1="17.2" y1="17.2" x2="18.9" y2="18.9" />
-            <line x1="5.1" y1="18.9" x2="6.8" y2="17.2" />
-            <line x1="17.2" y1="6.8" x2="18.9" y2="5.1" />
-          </g>
-        </svg>
-        <svg class="kll-theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a0.6 0.6 0 0 0-.82-.78A9 9 0 1 0 20.8 15.3a0.6 0.6 0 0 0-.8-.8z" />
-        </svg>
-      </button>
+    <a
+      class="kll-nav__link"
+      href={contributeHref}
+      aria-current={onContribute ? 'page' : undefined}
+    >
+      {t(locale, 'nav.contribute')}
+    </a>
 
-      {/* Estado SIN sesión. Visible por defecto salvo que el servidor ya sepa
-          que hay sesión (SSR). Es el estado seguro: un invitado ve esto. */}
+    <div class="kll-nav__end">
       <span class="kll-nav__guest" data-auth-guest hidden={isLoggedIn}>
-        <a class="kll-nav__signin" href="/login">{t(locale, 'nav.signin')}</a>
-        <a class="kll-nav__cta" href="/register">{t(locale, 'nav.cta')}</a>
+        <a class="kll-nav__signin" href={`${prefix}/login`}>{t(locale, 'nav.signin')}</a>
+        <a class="kll-nav__cta" href={`${prefix}/register`}>{t(locale, 'nav.cta')}</a>
       </span>
 
-      {/* Estado CON sesión. Oculto salvo que el servidor ya confirme sesión; en
-          páginas estáticas lo revela el script solo tras verificar la sesión. */}
-      <span class="kll-nav__user" data-auth-user hidden={!isLoggedIn}>
-        <a class="kll-nav__link" href="/projects">{t(locale, 'nav.myProjects')}</a>
-        <button type="button" class="kll-nav__signout" data-signout>{t(locale, 'nav.signout')}</button>
-      </span>
+      <div class="kll-menu" data-menu>
+        <button
+          type="button"
+          class="kll-menu__trigger"
+          aria-expanded="false"
+          aria-controls="kll-account-menu"
+          data-menu-trigger
+        >
+          {/* Invitado: icono de preferencias. */}
+          <span class="kll-menu__icon" data-auth-guest hidden={isLoggedIn}>
+            <span class="kll-visually-hidden">{t(locale, 'nav.preferences')}</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+            </svg>
+          </span>
+
+          {/* Con sesión: avatar (foto de GitHub o iniciales). */}
+          <span class="kll-menu__user" data-auth-user hidden={!isLoggedIn}>
+            <span class="kll-visually-hidden">{t(locale, 'nav.account')}</span>
+            <span class="kll-avatar" aria-hidden="true">
+              <img class="kll-avatar__img" src={userImage || undefined} alt="" data-user-image hidden={!userImage} />
+              <span class="kll-avatar__initials" data-user-initials hidden={!!userImage}>{initials}</span>
+            </span>
+          </span>
+
+          <svg class="kll-menu__chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="kll-menu__panel" id="kll-account-menu" data-menu-panel hidden>
+          <div class="kll-menu__header" data-auth-user hidden={!isLoggedIn}>
+            <p class="kll-menu__name" data-user-name>{userName}</p>
+            <p class="kll-menu__email" data-user-email>{userEmail}</p>
+          </div>
+
+          <div class="kll-menu__row">
+            <span class="kll-menu__label">{t(locale, 'nav.language')}</span>
+            <LanguageSwitcher currentPath={currentPath} />
+          </div>
+
+          <div class="kll-menu__row">
+            <span class="kll-menu__label" id="kll-theme-label">{t(locale, 'nav.theme')}</span>
+            <div class="kll-segmented" role="group" aria-labelledby="kll-theme-label">
+              <button type="button" class="kll-segmented__opt" data-theme-set="dark" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a.6.6 0 0 0-.82-.78A9 9 0 1 0 20.8 15.3a.6.6 0 0 0-.8-.8z" /></svg>
+                {t(locale, 'nav.theme.dark')}
+              </button>
+              <button type="button" class="kll-segmented__opt" data-theme-set="light" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" /><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7" /></g></svg>
+                {t(locale, 'nav.theme.light')}
+              </button>
+            </div>
+          </div>
+
+          <div class="kll-menu__footer" data-auth-user hidden={!isLoggedIn}>
+            <button type="button" class="kll-menu__signout" data-signout>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" /></svg>
+              {t(locale, 'nav.signout')}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
 
 <script>
-  // ── Tema claro/oscuro ─────────────────────────────────────────────────────
-  function setupThemeToggle() {
-    const buttons = document.querySelectorAll('[data-theme-toggle]');
-    buttons.forEach((btn) => {
-      const el = btn as HTMLElement;
-      if (el.dataset.themeBound === 'true') return;
-      el.dataset.themeBound = 'true';
-      btn.addEventListener('click', () => {
-        const root = document.documentElement;
-        const curr = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        const next = curr === 'light' ? 'dark' : 'light';
-        root.setAttribute('data-theme', next);
-        try {
-          localStorage.setItem('kll-theme', next);
-        } catch (e) {
-          /* almacenamiento no disponible */
-        }
-      });
+  // ── Tema ───────────────────────────────────────────────────────────────
+  function currentTheme(): 'light' | 'dark' {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function syncThemeButtons() {
+    const theme = currentTheme();
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeSet === theme));
     });
   }
 
-  // ── Sesión (solo mejora progresiva en páginas estáticas) ───────────────────
-  async function setupSession() {
-    const guest = document.querySelector('[data-auth-guest]') as HTMLElement | null;
-    const user = document.querySelector('[data-auth-user]') as HTMLElement | null;
-    if (!guest || !user) return;
+  function setupTheme() {
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.themeSet === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('kll-theme', next);
+        } catch {
+          /* almacenamiento no disponible */
+        }
+        syncThemeButtons();
+      });
+    });
+    syncThemeButtons();
+  }
 
-    // Si el servidor YA muestra el bloque de usuario (SSR con sesión), no hace
-    // falta consultar nada: el estado ya es correcto.
-    const serverKnowsLoggedIn = !user.hasAttribute('hidden');
-    if (!serverKnowsLoggedIn) {
+  // ── Menú desplegable ─────────────────────────────────────────────────────
+  function setupMenu() {
+    const root = document.querySelector<HTMLElement>('[data-menu]');
+    const trigger = root?.querySelector<HTMLButtonElement>('[data-menu-trigger]');
+    const panel = root?.querySelector<HTMLElement>('[data-menu-panel]');
+    if (!root || !trigger || !panel || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const open = () => {
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      syncThemeButtons();
+    };
+    const close = (returnFocus = false) => {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (returnFocus) trigger.focus();
+    };
+
+    trigger.addEventListener('click', () => (panel.hidden ? open() : close()));
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) close();
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close(true);
+    });
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !root.contains(next)) close();
+    });
+  }
+
+  // ── Sesión (mejora progresiva en páginas estáticas) ──────────────────────
+  function showUser(user: { name?: string; email?: string; image?: string | null }) {
+    document.querySelectorAll<HTMLElement>('[data-auth-guest]').forEach((el) => (el.hidden = true));
+    document.querySelectorAll<HTMLElement>('[data-auth-user]').forEach((el) => (el.hidden = false));
+
+    const name = user.name ?? '';
+    const email = user.email ?? '';
+    const nameEl = document.querySelector('[data-user-name]');
+    const emailEl = document.querySelector('[data-user-email]');
+    if (nameEl && !nameEl.textContent) nameEl.textContent = name;
+    if (emailEl && !emailEl.textContent) emailEl.textContent = email;
+
+    const img = document.querySelector<HTMLImageElement>('[data-user-image]');
+    const initialsEl = document.querySelector<HTMLElement>('[data-user-initials]');
+    if (img && user.image) {
+      img.src = user.image;
+      img.hidden = false;
+      if (initialsEl) initialsEl.hidden = true;
+    } else if (initialsEl) {
+      const source = name.trim() || email.split('@')[0] || '';
+      const parts = source.split(/\s+/).filter(Boolean);
+      initialsEl.textContent = (parts.length > 1 ? parts[0][0] + parts[1][0] : source.slice(0, 2)).toUpperCase();
+    }
+  }
+
+  async function setupSession() {
+    const userBlock = document.querySelector<HTMLElement>('[data-auth-user]');
+    if (!userBlock) return;
+
+    // Si el servidor ya pintó el estado con sesión (SSR), no hace falta consultar.
+    if (userBlock.hidden) {
       try {
         const res = await fetch('/api/auth/get-session', {
           headers: { 'content-type': 'application/json' },
           credentials: 'include',
         });
         const session = res.ok ? await res.json() : null;
-        const loggedIn = !!(session && session.user);
-        if (loggedIn) {
-          guest.setAttribute('hidden', '');
-          user.removeAttribute('hidden');
-        }
+        if (session && session.user) showUser(session.user);
       } catch {
-        /* el estado invitado por defecto se mantiene */
+        /* se mantiene el estado invitado */
       }
     }
 
@@ -143,9 +268,9 @@ const isLoggedIn = !!user;
   }
 
   function bindSignout() {
-    const signout = document.querySelector('[data-signout]');
-    if (signout && signout.getAttribute('data-bound') !== 'true') {
-      signout.setAttribute('data-bound', 'true');
+    const signout = document.querySelector<HTMLElement>('[data-signout]');
+    if (signout && signout.dataset.bound !== 'true') {
+      signout.dataset.bound = 'true';
       signout.addEventListener('click', async () => {
         const { authClient } = await import('../lib/auth/client');
         await authClient.signOut();
@@ -154,8 +279,12 @@ const isLoggedIn = !!user;
     }
   }
 
-  setupThemeToggle();
-  setupSession();
-  document.addEventListener('astro:page-load', setupThemeToggle);
-  document.addEventListener('astro:page-load', setupSession);
+  function init() {
+    setupTheme();
+    setupMenu();
+    setupSession();
+  }
+
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>

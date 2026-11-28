@@ -31,7 +31,7 @@
 export const es = {
   // ── Navegación principal (Nav.astro) ──────────────────────────────────
   'nav.ariaLabel': 'Navegación principal',
-  'nav.brand': 'Kubedu',
+  'nav.brand': 'Lumen',
   'nav.home': 'Home',
   'nav.projects': 'Proyectos',
   'nav.signin': 'Iniciar sesión',
@@ -40,6 +40,12 @@ export const es = {
   'nav.signout': 'Cerrar sesión',
   'nav.themeToggle': 'Cambiar entre tema claro y oscuro',
   'nav.themeToggleTitle': 'Cambiar tema',
+  'nav.account': 'Tu cuenta',
+  'nav.preferences': 'Preferencias',
+  'nav.language': 'Idioma',
+  'nav.theme': 'Tema',
+  'nav.theme.dark': 'Oscuro',
+  'nav.theme.light': 'Claro',
 
   // ── Selector de idioma (LanguageSwitcher) ──────────────────────────────
   'switcher.label': 'Seleccionar idioma',
@@ -56,7 +62,7 @@ export const es = {
 
   // ── Pie de página (BaseLayout.astro) ───────────────────────────────────
   'footer.tagline':
-    'Kubedu — aprende Docker y el ecosistema cloud native haciendo.',
+    'Aprende Docker y el ecosistema cloud native haciendo.',
 
   // ── Marco de módulo (ModuleLayout.astro) ───────────────────────────────
   // Plantilla parametrizada: {current} = orden del módulo, {total} = nº módulos.
@@ -85,39 +91,42 @@ export const es = {
   'module.nav.completed': '¡Proyecto completado!',
 
   // ── Home (index.astro) ──────────────────────────────────────────────────
-  'home.title': 'Kubedu — aprende Docker y el ecosistema cloud native haciendo',
+  'home.title': 'Lumen — aprende Docker y el ecosistema cloud native haciendo',
   'home.description':
-    'Kubedu es un entorno de aprendizaje práctico y basado en proyectos para dominar Docker y el ecosistema cloud native: contenedores, Kubernetes, observabilidad, redes y seguridad.',
-  'home.hero.eyebrow': 'Docker · Kubernetes · Cloud Native',
-  'home.hero.brand': 'Kubedu',
+    'Lumen es un entorno de aprendizaje práctico y basado en proyectos para dominar Docker y el ecosistema cloud native: contenedores, Kubernetes, observabilidad, redes y seguridad.',
   'home.hero.tagline': 'Domina el ecosistema cloud native, proyecto a proyecto',
   'home.hero.lead':
     'Una plataforma educativa práctica y basada en proyectos. Entiendes un concepto, lo ejecutas en un lab real y observas el resultado con tus propios ojos. Así, con cada herramienta del ecosistema.',
   'home.hero.ctaProjects': 'Ver proyectos',
-  'home.hero.ctaExplore': 'Explorar tecnologías ↓',
+  'home.hero.ctaExplore': 'Ver el ecosistema',
+  'home.cluster.ariaLabel': 'Diagrama de un clúster de Kubernetes: el plano de control programa en tres nodos pods con herramientas del ecosistema cloud native.',
+  'home.cluster.caption': 'Un clúster como los de los labs: el scheduler reparte cada herramienta en un nodo.',
+  'home.landscape.orchestration': 'Orquestación y runtime',
+  'home.landscape.network': 'Red y service mesh',
+  'home.landscape.observability': 'Observabilidad',
+  'home.landscape.security': 'Seguridad',
+  'home.landscape.delivery': 'Entrega y GitOps',
+  'home.landscape.platform': 'Plataforma e infraestructura',
+  'home.landscape.legend': 'Se usa en el primer proyecto',
+  'home.landscape.note': 'Logos oficiales de cada proyecto (CNCF Artwork y kits de marca). Son marcas de sus respectivos dueños.',
+  'home.flow.title': 'Cómo se estudia cada módulo',
+  'home.flow.subtitle': 'Los tres pasos se repiten en todos los módulos, en este orden.',
+  'home.flow.theory.title': 'Teoría',
+  'home.flow.theory.text': 'Lo justo para entender el concepto, con diagramas y enlaces a la documentación oficial.',
+  'home.flow.lab.title': 'Lab',
+  'home.flow.lab.text': 'Comandos reales contra tu clúster. Cada paso indica el resultado que deberías ver.',
+  'home.flow.challenge.title': 'Challenge',
+  'home.flow.challenge.text': 'Un problema sin guía para comprobar lo aprendido. La solución está disponible si la necesitas.',
+  'home.featured.label': 'Primer proyecto',
+  'home.featured.title': 'Tetragon Runtime Security',
+  'home.featured.text': 'Observa y bloquea con eBPF lo que hacen los procesos dentro de tu clúster. 15 módulos de principiante a avanzado, en Minikube y con ruta hacia Amazon EKS.',
+  'home.featured.button': 'Empezar el proyecto',
   'home.ecosystem.title': '¿Qué aprenderás?',
   'home.ecosystem.subtitle':
-    'El ecosistema cloud native es amplio. Cada proyecto de Kubedu cubre una pieza de él con profundidad y con labs reales.',
-  'home.pillars.title': 'Cómo funciona',
-  'home.pillars.learnByDoing.title': 'Aprender haciendo',
-  'home.pillars.learnByDoing.text':
-    'Cada módulo combina teoría breve con labs ejecutables contra clústeres reales. Lees lo justo y lo pruebas de inmediato.',
-  'home.pillars.projectBased.title': 'Basado en proyectos',
-  'home.pillars.projectBased.text':
-    'Proyectos completos y progresivos de BEGINNER a ADVANCED. Cada uno es una pieza real del ecosistema, no ejercicios aislados.',
-  'home.pillars.technicalAccuracy.title': 'Corrección técnica',
-  'home.pillars.technicalAccuracy.text':
-    'El contenido es verificable contra la documentación oficial. Sin afirmaciones vagas ni pasos "mágicos" que no se entienden.',
-  'home.cta.title': '¿Listo para empezar?',
-  'home.cta.subtitle':
-    'El primer proyecto — Tetragon Runtime Security — ya está disponible.',
-  'home.cta.button': 'Explorar proyectos',
-  'home.fallback.ariaLabel': '¿No ves el contenido?',
-  'home.fallback.text': '¿No se ha cargado el contenido?',
-  'home.fallback.link': 'Ir directamente a proyectos →',
+    'El ecosistema cloud native es amplio. Cada proyecto de Lumen cubre una pieza de él con profundidad y con labs reales.',
 
   // ── Página 404 (404.astro) ──────────────────────────────────────────────
-  'notFound.title': 'Contenido no encontrado — Kubedu',
+  'notFound.title': 'Contenido no encontrado — Lumen',
   'notFound.description':
     'La ruta solicitada no existe. Vuelve a la lista de proyectos para continuar aprendiendo.',
   'notFound.code': '404',
@@ -127,7 +136,7 @@ export const es = {
   'notFound.backLink': 'Volver a la lista de proyectos',
 
   // ── Listado de proyectos (projects/index.astro) ─────────────────────────
-  'projects.title': 'Proyectos — Kubedu',
+  'projects.title': 'Proyectos — Lumen',
   'projects.description':
     'Lista de proyectos disponibles: elige uno para empezar a aprender haciendo.',
   'projects.heading': 'Proyectos',
@@ -141,7 +150,7 @@ export const es = {
 
   // ── Ficha de proyecto (projects/[project]/index.astro) ──────────────────
   // Plantilla parametrizada: {title} = título del proyecto.
-  'project.title': '{title} — Kubedu',
+  'project.title': '{title} — Lumen',
   'project.breadcrumb': 'Proyectos',
   'project.meta.modules': 'Módulos',
   'project.meta.difficulty': 'Dificultad',
@@ -178,21 +187,21 @@ export const es = {
   'auth.field.forgotPassword': '¿La olvidaste?',
 
   // Login (login.astro)
-  'auth.login.title': 'Iniciar sesión — Kubedu',
+  'auth.login.title': 'Iniciar sesión — Lumen',
   'auth.login.description':
-    'Accede a tu cuenta de Kubedu para continuar aprendiendo.',
+    'Accede a tu cuenta de Lumen para continuar aprendiendo.',
   'auth.login.heading': 'Inicia sesión',
-  'auth.login.subheading': 'Bienvenido de nuevo a Kubedu',
+  'auth.login.subheading': 'Bienvenido de nuevo a Lumen',
   'auth.login.submit': 'Iniciar sesión',
   'auth.login.footerText': '¿No tienes cuenta?',
   'auth.login.footerLink': 'Regístrate gratis',
 
   // Registro (register.astro)
-  'auth.register.title': 'Crear cuenta — Kubedu',
+  'auth.register.title': 'Crear cuenta — Lumen',
   'auth.register.description':
-    'Crea tu cuenta gratuita de Kubedu y empieza a aprender el ecosistema cloud native.',
+    'Crea tu cuenta gratuita de Lumen y empieza a aprender el ecosistema cloud native.',
   'auth.register.heading': 'Crea tu cuenta',
-  'auth.register.subheading': 'Empieza gratis en Kubedu',
+  'auth.register.subheading': 'Empieza gratis en Lumen',
   'auth.register.termsPrefix': 'Acepto los',
   'auth.register.termsLink': 'términos de servicio',
   'auth.register.termsMiddle': 'y la',
@@ -202,11 +211,45 @@ export const es = {
   'auth.register.footerLink': 'Inicia sesión',
 
   // Recuperar contraseña (forgot-password.astro)
-  'auth.forgot.title': 'Recuperar contraseña — Kubedu',
+  'auth.forgot.title': 'Recuperar contraseña — Lumen',
   'auth.forgot.description':
-    'Restablece la contraseña de tu cuenta de Kubedu.',
+    'Restablece la contraseña de tu cuenta de Lumen.',
   'auth.forgot.heading': 'Recupera tu contraseña',
   'auth.forgot.subheading': 'Te enviaremos un enlace para restablecerla',
   'auth.forgot.submit': 'Enviar enlace',
   'auth.forgot.footerLink': '← Volver a iniciar sesión',
+  // ── Contribuir (/contribute) ────────────────────────────────────────────
+  'nav.contribute': 'Contribuir',
+  'contribute.title': 'Contribuir — Lumen',
+  'contribute.description': 'Propón un módulo o proyecto para Lumen. Cada aporte pasa por curaduría antes de publicarse.',
+  'contribute.heading': 'Enseña lo que sabes de cloud native',
+  'contribute.intro': 'Cuéntanos qué quieres enseñar. Un curador revisa la propuesta, un asistente de IA redacta el borrador siguiendo los estándares de Lumen y tú y los curadores lo dejan listo para publicar.',
+  'contribute.steps.title': 'Cómo funciona',
+  'contribute.steps.1.title': 'Propones',
+  'contribute.steps.1.text': 'Rellenas este formulario y lo envías como issue con tu cuenta de GitHub.',
+  'contribute.steps.2.title': 'Un curador la acepta',
+  'contribute.steps.2.text': 'El equipo de Lumen o un kubestronaut revisa que encaje en la ruta y aprueba la generación del borrador.',
+  'contribute.steps.3.title': 'La IA redacta el borrador',
+  'contribute.steps.3.text': 'Escribe teoría, lab, challenge y solución según los estándares, y valida el formato con los tests.',
+  'contribute.steps.4.title': 'Se prueba y se publica',
+  'contribute.steps.4.text': 'Curadores ejecutan el lab, piden ajustes si hace falta y fusionan. Tu autoría queda registrada.',
+  'contribute.standards': 'Leer los estándares de contenido',
+  'contribute.guide': 'Prefiero escribirlo yo (guía de contribución)',
+  'contribute.form.title': 'Tu propuesta',
+  'contribute.form.type': 'Tipo de aporte',
+  'contribute.form.type.module': 'Módulo nuevo en un proyecto existente',
+  'contribute.form.type.project': 'Proyecto nuevo',
+  'contribute.form.type.improve': 'Mejora de un módulo existente',
+  'contribute.form.topic': 'Tema',
+  'contribute.form.topicPlaceholder': 'Network Policies con Cilium',
+  'contribute.form.objective': 'Qué podrá hacer el estudiante al terminar',
+  'contribute.form.objectivePlaceholder': 'Escribir una CiliumNetworkPolicy que bloquee el tráfico entre dos namespaces y comprobarlo con curl.',
+  'contribute.form.difficulty': 'Dificultad',
+  'contribute.form.lab': 'Qué ejecuta en el lab',
+  'contribute.form.labPlaceholder': 'Herramientas, versiones y pasos principales. Debe correr en Minikube o kind.',
+  'contribute.form.challenge': 'Idea de challenge (opcional)',
+  'contribute.form.about': 'Sobre ti (opcional)',
+  'contribute.form.aboutPlaceholder': 'Experiencia con el tema, certificaciones (CKA, CKS, Kubestronaut…).',
+  'contribute.form.submit': 'Continuar en GitHub',
+  'contribute.form.note': 'Se abre GitHub con tu propuesta ya escrita. Revísala, acepta los estándares y crea el issue. Necesitas una cuenta de GitHub.',
 } as const;

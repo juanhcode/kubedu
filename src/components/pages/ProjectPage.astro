@@ -173,10 +173,10 @@ const hasModules = moduleCards.length > 0;
   .kll-fallback-notice {
     margin: 0 0 var(--kll-space-4);
     padding: var(--kll-space-3) var(--kll-space-4);
-    border: 1px solid #6c5c1f;
+    border: 1px solid var(--kll-warn-border);
     border-radius: var(--kll-radius);
-    background: #2a2510;
-    color: #e0c86a;
+    background: var(--kll-warn-bg);
+    color: var(--kll-warn);
     font-size: 0.9rem;
   }
 
@@ -383,18 +383,21 @@ const hasModules = moduleCards.length > 0;
   }
 
   .difficulty-badge--beginner {
-    color: #7ee2a8;
-    border-color: #2ea06a;
+    color: var(--kll-success);
+    border-color: var(--kll-success-border);
+    background: var(--kll-success-bg);
   }
 
   .difficulty-badge--intermediate {
-    color: #f3c380;
-    border-color: #b8803a;
+    color: var(--kll-warn);
+    border-color: var(--kll-warn-border);
+    background: var(--kll-warn-bg);
   }
 
   .difficulty-badge--advanced {
-    color: #f3a0c3;
-    border-color: #b84f7e;
+    color: var(--kll-danger);
+    border-color: var(--kll-danger-border);
+    background: var(--kll-danger-bg);
   }
 
   .project__badges {

@@ -44,15 +44,15 @@ const slug = category.toLowerCase();
     align-items: center;
     gap: 0.4em;
     padding: 0.15em 0.6em;
-    border: 1px solid var(--tech-badge-border, currentColor);
-    border-radius: 999px;
+    border: 1px solid var(--kll-border-strong);
+    border-radius: var(--kll-radius-sm);
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.01em;
     white-space: nowrap;
-    color: var(--tech-badge-fg, #1a1a1a);
-    background: var(--tech-badge-bg, #f0f0f0);
+    color: var(--kll-text);
+    background: var(--kll-bg-sunken);
     vertical-align: middle;
   }
 
@@ -68,68 +68,41 @@ const slug = category.toLowerCase();
     font-variant-numeric: tabular-nums;
   }
 
-  /* Estilo distintivo por categoría. Los colores mantienen contraste suficiente
-     del texto sobre el fondo claro de cada etiqueta. */
+  /* Cada categoría conserva solo su color de marca en el punto; la cápsula
+     usa los tokens del tema para leerse bien en oscuro y en claro. */
   .tech-badge--kubernetes {
-    --tech-badge-bg: #e8f0fe;
-    --tech-badge-fg: #1a4fbf;
-    --tech-badge-border: #a8c3f5;
     --tech-badge-accent: #326ce5;
   }
 
   .tech-badge--tetragon {
-    --tech-badge-bg: #fdeef4;
-    --tech-badge-fg: #a11650;
-    --tech-badge-border: #f3b9d2;
     --tech-badge-accent: #d6246e;
   }
 
   .tech-badge--ebpf {
-    --tech-badge-bg: #eafaf0;
-    --tech-badge-fg: #146c43;
-    --tech-badge-border: #a8e0bf;
     --tech-badge-accent: #1f9d57;
   }
 
   .tech-badge--aws-eks {
-    --tech-badge-bg: #fff4e5;
-    --tech-badge-fg: #8a4b00;
-    --tech-badge-border: #f3cf9e;
     --tech-badge-accent: #ff9900;
   }
 
   .tech-badge--docker {
-    --tech-badge-bg: #e8f4fd;
-    --tech-badge-fg: #0b4a8a;
-    --tech-badge-border: #a9d2f3;
     --tech-badge-accent: #1d91e0;
   }
 
   .tech-badge--helm {
-    --tech-badge-bg: #e9f2fb;
-    --tech-badge-fg: #0f3f73;
-    --tech-badge-border: #aac8ea;
     --tech-badge-accent: #277a9f;
   }
 
   .tech-badge--prometheus {
-    --tech-badge-bg: #fdeee6;
-    --tech-badge-fg: #9a3b06;
-    --tech-badge-border: #f3c3a8;
     --tech-badge-accent: #e6522c;
   }
 
   .tech-badge--grafana {
-    --tech-badge-bg: #fdf3e7;
-    --tech-badge-fg: #8a4a00;
-    --tech-badge-border: #f3d2a3;
     --tech-badge-accent: #f46800;
   }
 
   .tech-badge--loki {
-    --tech-badge-bg: #fdf6e3;
-    --tech-badge-fg: #7a5c00;
-    --tech-badge-border: #ecd9a0;
     --tech-badge-accent: #f5c518;
   }
 </style>

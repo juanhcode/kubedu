@@ -160,19 +160,20 @@ export default function ModuleComplete({
         }
         .module-complete__btn:hover,
         .module-complete__btn:focus-visible {
-          background: var(--kll-accent);
-          color: #fff;
+          background: var(--kll-accent-strong);
+          border-color: var(--kll-accent-strong);
+          color: var(--kll-on-accent);
         }
         .module-complete__btn--done {
-          background: #238636;
-          border-color: #238636;
-          color: #fff;
+          background: var(--kll-success-bg);
+          border-color: var(--kll-success-border);
+          color: var(--kll-success);
         }
         .module-complete__btn--done:hover,
         .module-complete__btn--done:focus-visible {
-          background: #2ea043;
-          border-color: #2ea043;
-          color: #fff;
+          background: var(--kll-success-bg);
+          border-color: var(--kll-success);
+          color: var(--kll-success);
         }
         .module-complete__check {
           font-weight: 700;

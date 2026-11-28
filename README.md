@@ -1,6 +1,6 @@
-# Kubedu
+# Lumen
 
-**Kubedu** es una plataforma educativa **basada en proyectos** para aprender
+**Lumen** es una plataforma educativa **basada en proyectos** para aprender
 **Docker y el ecosistema cloud native** (Kubernetes, observabilidad, redes y
 seguridad) **haciendo**, no solo leyendo. Está construida con
 [Astro](https://astro.build) en modo servidor (SSR), desplegado en AWS

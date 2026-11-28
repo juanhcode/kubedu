@@ -1,5 +1,5 @@
 /*
- * Estilos globales de la plataforma Kubernetes Learning Lab.
+ * Estilos globales de Lumen (dirección "cluster schematic").
  *
  * Estética: documentación técnica / lab / playground, no LMS corporativo
  * (tarea 7.1). Paleta sobria de terminal/docs, tipografía legible, foco en el
@@ -7,63 +7,125 @@
  */
 
 /* ---- Design tokens: tipografía, espaciado y layout (comunes) --------- */
+/* Identidad "Lumen / cluster schematic": un plano técnico de clúster.
+   Navy de plano + azul Kubernetes como único acento; verde solo para estado
+   (Running, completado), ámbar solo para Pending/avisos. IBM Plex como voz
+   de ingeniería: Sans para lectura, Mono solo para cosas que SON código o
+   nombres de recursos (kubectl, pods, nodos). */
 :root {
   /* Tipografía */
-  --kll-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --kll-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+  --kll-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --kll-font-display: var(--kll-font-sans);
+  --kll-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Escala tipográfica (razón ~1.25) */
+  --kll-text-xs: 0.75rem;
+  --kll-text-sm: 0.875rem;
+  --kll-text-md: 1rem;
+  --kll-text-lg: 1.25rem;
+  --kll-text-xl: 1.563rem;
+  --kll-text-2xl: 1.953rem;
+  --kll-text-3xl: 2.441rem;
+  --kll-text-4xl: 3.052rem;
 
   /* Espaciado y layout */
-  --kll-content-max: 72rem;
+  --kll-content-max: 74rem;
   --kll-space-1: 0.25rem;
   --kll-space-2: 0.5rem;
   --kll-space-3: 1rem;
   --kll-space-4: 1.5rem;
   --kll-space-5: 2rem;
+  --kll-space-6: 3rem;
+  --kll-space-7: 5rem;
+  /* Radios con jerarquía: controles < tarjetas < paneles de "clúster". */
+  --kll-radius-sm: 4px;
   --kll-radius: 6px;
+  --kll-radius-lg: 10px;
+
+  --kll-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Bloques de código / terminal: SIEMPRE oscuros, en ambos temas. */
+  --kll-code-bg: #050d1d;
+  --kll-code-bar: #0b1832;
+  --kll-code-border: #1d3160;
+  --kll-code-text: #d9e3f7;
+  --kll-code-muted: #8396bb;
+  --kll-code-prompt: #7ea6ff;
+
+  /* Barra de progreso (ProgressBar.tsx lee estas variables). */
+  --progress-track-bg: var(--kll-bg-sunken);
+  --progress-fill-bg: var(--kll-accent-strong);
+  --progress-label-fg: var(--kll-text-muted);
+  --progress-notice-fg: var(--kll-warn);
 }
 
-/* ---- Tema OSCURO (por defecto) --------------------------------------- */
-/* Se aplica a `:root` sin atributo y a `[data-theme="dark"]`, de modo que si
-   JavaScript está deshabilitado el sitio mantiene el tema oscuro de siempre. */
+/* ---- Tema OSCURO (por defecto): plano nocturno ----------------------- */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --kll-bg: #0d1117;
-  --kll-bg-elevated: #161b22;
-  --kll-border: #30363d;
-  --kll-text: #e6edf3;
-  --kll-text-muted: #9da7b3;
-  --kll-accent: #58a6ff;
-  --kll-accent-strong: #1f6feb;
+  --kll-bg: #081429;
+  --kll-bg-elevated: #0d1c38;
+  --kll-bg-sunken: #06101f;
+  --kll-border: #1b2f59;
+  --kll-border-strong: #2b467f;
+  --kll-text: #e8eefb;
+  --kll-text-muted: #93a4c6;
+  --kll-accent: #7ea6ff;         /* azul K8s aclarado: enlaces y foco sobre navy */
+  --kll-accent-strong: #326ce5;  /* azul Kubernetes: botones primarios */
+  --kll-on-accent: #ffffff;
+  --kll-accent-rgb: 50, 108, 229;
+  --kll-grid: rgba(126, 166, 255, 0.07);
 
-  /* Sombra sutil usada en tarjetas y botones (más marcada en oscuro). */
-  --kll-shadow: rgba(0, 0, 0, 0.35);
-  /* Fondo de hover de controles sobre superficies elevadas. */
-  --kll-hover: #1c2330;
-  /* Glow de acento (constelación, halos). */
-  --kll-glow: rgba(88, 166, 255, 0.16);
+  --kll-success: #4ad69d;
+  --kll-success-bg: rgba(74, 214, 157, 0.08);
+  --kll-success-border: rgba(74, 214, 157, 0.38);
+  --kll-warn: #f2c35b;
+  --kll-warn-bg: rgba(242, 195, 91, 0.08);
+  --kll-warn-border: rgba(242, 195, 91, 0.38);
+  --kll-danger: #ff8a80;
+  --kll-danger-bg: rgba(255, 138, 128, 0.08);
+  --kll-danger-border: rgba(255, 138, 128, 0.38);
+
+  --kll-shadow: rgba(2, 6, 18, 0.55);
+  --kll-hover: #12244a;
+  --kll-glow: rgba(50, 108, 229, 0.18);
+  --kll-nav-bg: rgba(8, 20, 41, 0.8);
 }
 
-/* ---- Tema CLARO (blanco suave, cómodo para la vista) ----------------- */
-/* No se usa blanco puro (#fff): el fondo es un hueso/gris muy claro para
-   reducir el deslumbramiento y la fatiga visual. */
+/* ---- Tema CLARO: plano en papel ------------------------------------- */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --kll-bg: #f3f1ec;          /* hueso cálido, no blanco puro */
-  --kll-bg-elevated: #faf9f6;  /* superficie elevada, apenas más clara */
-  --kll-border: #d9d4cb;       /* borde cálido suave */
-  --kll-text: #1f2328;         /* texto oscuro, no negro puro */
-  --kll-text-muted: #5b6069;   /* texto secundario con buen contraste */
-  --kll-accent: #1a66d1;       /* azul algo más oscuro para legibilidad */
-  --kll-accent-strong: #0a4fb0;
+  --kll-bg: #f3f6fb;
+  --kll-bg-elevated: #ffffff;
+  --kll-bg-sunken: #e8eef8;
+  --kll-border: #d2dcee;
+  --kll-border-strong: #b3c3e0;
+  --kll-text: #0b1a36;
+  --kll-text-muted: #4a5a7a;
+  --kll-accent: #2256c6;
+  --kll-accent-strong: #326ce5;
+  --kll-on-accent: #ffffff;
+  --kll-accent-rgb: 50, 108, 229;
+  --kll-grid: rgba(34, 86, 198, 0.07);
 
-  --kll-shadow: rgba(31, 35, 40, 0.12);
-  --kll-hover: #eceae3;
-  --kll-glow: rgba(26, 102, 209, 0.1);
+  --kll-success: #0f7a52;
+  --kll-success-bg: #e6f6ef;
+  --kll-success-border: #8fd3b5;
+  --kll-warn: #8a5a00;
+  --kll-warn-bg: #fdf4de;
+  --kll-warn-border: #e5c372;
+  --kll-danger: #b42318;
+  --kll-danger-bg: #fdecea;
+  --kll-danger-border: #f0a39b;
+
+  --kll-shadow: rgba(11, 26, 54, 0.12);
+  --kll-hover: #eaf0fa;
+  --kll-glow: rgba(50, 108, 229, 0.12);
+  --kll-nav-bg: rgba(243, 246, 251, 0.85);
 }
 
 /* ---- Reset mínimo ---------------------------------------------------- */
@@ -76,6 +138,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* las anclas no quedan bajo el nav fijo */
 }
 
 body {
@@ -83,11 +146,19 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--kll-bg);
+  background-color: var(--kll-bg);
   color: var(--kll-text);
   font-family: var(--kll-font-sans);
   font-size: 16px;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(var(--kll-accent-rgb), 0.28);
+  color: var(--kll-text);
 }
 
 /* ---- Tipografía y enlaces ------------------------------------------- */
@@ -95,13 +166,22 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.25;
+  font-family: var(--kll-font-display);
+  line-height: 1.2;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: var(--kll-accent);
   text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
 a:hover,
@@ -129,8 +209,9 @@ samp {
   z-index: 100;
   padding: var(--kll-space-2) var(--kll-space-3);
   background: var(--kll-accent-strong);
-  color: #fff;
-  border-radius: var(--kll-radius);
+  color: var(--kll-on-accent);
+  font-weight: 600;
+  border-radius: var(--kll-radius-sm);
   transition: top 0.15s ease-in-out;
 }
 
@@ -147,26 +228,81 @@ samp {
   padding: var(--kll-space-5) var(--kll-space-3);
 }
 
+/* ---- Footer --------------------------------------------------------- */
 .kll-footer {
+  background: var(--kll-bg-sunken);
   border-top: 1px solid var(--kll-border);
   color: var(--kll-text-muted);
   font-size: 0.85rem;
-  padding: var(--kll-space-4) var(--kll-space-3);
-  text-align: center;
+  padding-block: var(--kll-space-5);
+}
+
+.kll-footer__inner {
+  max-width: var(--kll-content-max);
+  margin-inline: auto;
+  padding-inline: var(--kll-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kll-space-3);
+}
+
+.kll-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--kll-text);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.kll-footer__brand:hover,
+.kll-footer__brand:focus-visible {
+  text-decoration: none;
+}
+
+.kll-footer p {
+  margin: 0;
+}
+
+/* ---- Marca Lumen (logo reutilizable) -------------------------------- */
+/* Un heptágono (los 7 lados del timón de Kubernetes) con un núcleo de luz:
+   "la luz dentro del clúster". Solo CSS; hereda el acento del tema. */
+.kll-logo {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--kll-accent-strong);
+  clip-path: polygon(50% 0%, 89% 19%, 99% 61%, 72% 95%, 28% 95%, 1% 61%, 11% 19%);
+}
+
+.kll-logo::after {
+  content: "";
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.85);
 }
 
 /* ---- Navegación ----------------------------------------------------- */
 .kll-nav {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: var(--kll-bg-elevated);
+  z-index: 20;
+  background: var(--kll-nav-bg);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--kll-border);
 }
 
 .kll-nav__inner {
   max-width: var(--kll-content-max);
   margin-inline: auto;
+  min-height: 3.75rem;
   padding: var(--kll-space-2) var(--kll-space-3);
   display: flex;
   flex-wrap: wrap;
@@ -177,25 +313,17 @@ samp {
 .kll-nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  font-family: var(--kll-font-display);
   font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
   color: var(--kll-text);
 }
 
 .kll-nav__brand:hover,
 .kll-nav__brand:focus-visible {
   text-decoration: none;
-}
-
-/* Punto de luz de la marca (identidad "Lumen"). */
-.kll-nav__brand-mark {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: var(--kll-accent);
-  box-shadow: 0 0 10px 2px rgba(88, 166, 255, 0.6);
 }
 
 .kll-nav__links {
@@ -209,69 +337,86 @@ samp {
 
 .kll-nav__link {
   color: var(--kll-text-muted);
-  padding: var(--kll-space-1) 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--kll-radius-sm);
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .kll-nav__link:hover,
 .kll-nav__link:focus-visible {
   color: var(--kll-text);
+  background: var(--kll-hover);
+  text-decoration: none;
 }
 
 /* Enlace de la sección activa (atributo aria-current="page"). */
+/* Sección activa: texto pleno y una línea de acento bajo el enlace,
+   alineada con el borde inferior del nav. */
 .kll-nav__link[aria-current="page"] {
+  position: relative;
   color: var(--kll-text);
-  border-bottom: 2px solid var(--kll-accent);
 }
-
-/* Acciones de sesión, alineadas a la derecha. */
-.kll-nav__auth {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: var(--kll-space-2);
+.kll-nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: calc(-0.5rem - 1px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--kll-accent-strong);
 }
 
 .kll-nav__signin {
   color: var(--kll-text-muted);
   font-size: 0.9rem;
   font-weight: 500;
-  padding: var(--kll-space-1) var(--kll-space-2);
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--kll-radius-sm);
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .kll-nav__signin:hover,
 .kll-nav__signin:focus-visible {
   color: var(--kll-text);
+  background: var(--kll-hover);
   text-decoration: none;
 }
 
 .kll-nav__cta {
   font-size: 0.9rem;
   font-weight: 600;
-  padding: 0.4rem 0.95rem;
+  padding: 0.45rem 1rem;
   border-radius: var(--kll-radius);
   background: var(--kll-accent-strong);
   border: 1px solid var(--kll-accent-strong);
-  color: #fff;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease,
-    box-shadow 0.15s ease;
+  color: var(--kll-on-accent);
+  transition: filter 0.15s ease;
 }
 
 .kll-nav__cta:hover,
 .kll-nav__cta:focus-visible {
-  background: var(--kll-accent);
-  border-color: var(--kll-accent);
+  filter: brightness(1.12);
   text-decoration: none;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(88, 166, 255, 0.3);
+
 }
 
-/* En pantallas estrechas, las acciones pasan a ocupar su propia fila. */
+.kll-nav__cta,
+.kll-nav__signin,
+.kll-nav__signout,
+.kll-nav__link {
+  white-space: nowrap;
+}
+
+/* En móvil todo cabe en una fila: se oculta "Iniciar sesión" (el registro
+   enlaza al login) y se compactan los espacios. */
 @media (max-width: 560px) {
-  .kll-nav__auth {
-    margin-left: 0;
-    width: 100%;
-    justify-content: flex-start;
-  }
+  .kll-nav__inner { flex-wrap: nowrap; gap: var(--kll-space-2); }
+  .kll-nav__end { gap: 0.35rem; }
+  .kll-nav__signin { display: none; }
+  .kll-nav__cta { padding: 0.4rem 0.7rem; }
 }
 
 /* ---- Formularios de autenticación (login / register / recuperar) ---- */
@@ -297,7 +442,7 @@ samp {
 .auth-field {
   display: flex;
   flex-direction: column;
-  gap: var(--kll-space-1);
+  gap: 0.35rem;
 }
 .auth-field__label {
   display: flex;
@@ -313,42 +458,44 @@ samp {
 }
 .auth-field__input {
   width: 100%;
-  padding: 0.6rem 0.8rem;
+  padding: 0.65rem 0.85rem;
   font: inherit;
   font-size: 0.95rem;
   color: var(--kll-text);
-  background: var(--kll-bg);
+  background: var(--kll-bg-sunken);
   border: 1px solid var(--kll-border);
-  border-radius: var(--kll-radius);
+  border-radius: var(--kll-radius-sm);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .auth-field__input::placeholder {
-  color: #6b7280;
+  color: var(--kll-text-muted);
+  opacity: 0.65;
+}
+.auth-field__input:hover {
+  border-color: var(--kll-border-strong);
 }
 .auth-field__input:focus-visible {
   outline: none;
   border-color: var(--kll-accent);
-  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(var(--kll-accent-rgb), 0.22);
 }
 .auth-submit {
   margin-top: var(--kll-space-1);
-  padding: 0.7rem 1rem;
+  padding: 0.72rem 1rem;
   font: inherit;
   font-size: 0.98rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--kll-on-accent);
   background: var(--kll-accent-strong);
   border: 1px solid var(--kll-accent-strong);
-  border-radius: var(--kll-radius);
+  border-radius: var(--kll-radius-sm);
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  transition: filter 0.15s ease;
 }
 .auth-submit:hover,
 .auth-submit:focus-visible {
-  background: var(--kll-accent);
-  border-color: var(--kll-accent);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(88, 166, 255, 0.3);
+  filter: brightness(1.12);
+
 }
 .auth-check {
   display: flex;
@@ -361,6 +508,7 @@ samp {
 .auth-check input {
   margin-top: 0.2rem;
   flex: none;
+  accent-color: var(--kll-accent-strong);
 }
 
 /* ---- Transición suave al cambiar de tema ---------------------------- */
@@ -372,37 +520,6 @@ body,
     border-color 0.25s ease;
 }
 
-/* ---- Botón de cambio de tema (claro/oscuro) ------------------------- */
-.kll-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  padding: 0;
-  border: 1px solid var(--kll-border);
-  border-radius: var(--kll-radius);
-  background: var(--kll-bg);
-  color: var(--kll-text-muted);
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-}
-
-.kll-theme-toggle:hover,
-.kll-theme-toggle:focus-visible {
-  color: var(--kll-accent);
-  border-color: var(--kll-accent);
-}
-
-/* Mostrar el icono correcto según el tema activo:
-   - tema oscuro → se ve el sol (acción: cambiar a claro)
-   - tema claro  → se ve la luna (acción: cambiar a oscuro) */
-.kll-theme-toggle__moon { display: none; }
-.kll-theme-toggle__sun { display: block; }
-
-:root[data-theme="light"] .kll-theme-toggle__sun { display: none; }
-:root[data-theme="light"] .kll-theme-toggle__moon { display: block; }
-
 /* El atributo `hidden` siempre oculta, aunque la clase del elemento declare
  * un `display` propio (p. ej. `.kll-nav__user { display: inline-flex }`). Sin
  * esto, por igualdad de especificidad entre `.clase` y `[hidden]` ganaba la
@@ -411,29 +528,223 @@ body,
   display: none !important;
 }
 
-/* ---- Estado de sesión en el nav ------------------------------------- */
-.kll-nav__guest,
-.kll-nav__user {
+/* ---- Utilidad: oculto visualmente, accesible a lectores de pantalla --- */
+.kll-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Zona derecha del nav ------------------------------------------- */
+.kll-nav__end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--kll-space-2);
+}
+
+.kll-nav__guest {
   display: inline-flex;
   align-items: center;
   gap: var(--kll-space-2);
 }
 
-.kll-nav__signout {
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 0.4rem 0.9rem;
+/* ---- Menú de cuenta / preferencias ---------------------------------- */
+.kll-menu {
+  position: relative;
+}
+
+.kll-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.25rem;
+  padding: 0 0.45rem 0 0.3rem;
   border: 1px solid var(--kll-border);
   border-radius: var(--kll-radius);
   background: transparent;
   color: var(--kll-text-muted);
+  font: inherit;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
-.kll-nav__signout:hover,
-.kll-nav__signout:focus-visible {
+.kll-menu__trigger:hover,
+.kll-menu__trigger[aria-expanded="true"] {
+  border-color: var(--kll-border-strong);
+  background: var(--kll-hover);
   color: var(--kll-text);
-  border-color: var(--kll-accent);
+}
+
+.kll-menu__icon,
+.kll-menu__user {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kll-menu__icon { padding-left: 0.15rem; }
+
+.kll-menu__chevron {
+  transition: transform 0.15s var(--kll-ease);
+}
+.kll-menu__trigger[aria-expanded="true"] .kll-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.kll-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--kll-accent-strong);
+  color: var(--kll-on-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.kll-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kll-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 30;
+  width: 17rem;
+  padding: 0.35rem;
+  border: 1px solid var(--kll-border-strong);
+  border-radius: var(--kll-radius-lg);
+  background: var(--kll-bg-elevated);
+  box-shadow: 0 18px 48px -12px var(--kll-shadow);
+  transform-origin: top right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kll-menu__panel:not([hidden]) {
+    animation: kll-menu-in 0.14s var(--kll-ease);
+  }
+}
+
+@keyframes kll-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.kll-menu__header {
+  padding: 0.6rem 0.65rem 0.7rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--kll-border);
+}
+
+.kll-menu__name {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--kll-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kll-menu__email {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--kll-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kll-menu__name:empty,
+.kll-menu__email:empty {
+  display: none;
+}
+
+.kll-menu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kll-space-2);
+  padding: 0.45rem 0.65rem;
+}
+
+.kll-menu__label {
+  font-size: 0.875rem;
+  color: var(--kll-text-muted);
+}
+
+.kll-menu__footer {
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--kll-border);
+}
+
+.kll-menu__signout {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 0;
+  border-radius: var(--kll-radius);
+  background: transparent;
+  color: var(--kll-text);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kll-menu__signout:hover,
+.kll-menu__signout:focus-visible {
+  background: var(--kll-hover);
+  color: var(--kll-danger);
+}
+
+/* ---- Control segmentado (tema) -------------------------------------- */
+.kll-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--kll-border);
+  border-radius: var(--kll-radius);
+  background: var(--kll-bg-sunken);
+}
+
+.kll-segmented__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-radius: calc(var(--kll-radius) - 2px);
+  background: transparent;
+  color: var(--kll-text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kll-segmented__opt:hover {
+  color: var(--kll-text);
+}
+
+.kll-segmented__opt[aria-pressed="true"] {
+  background: var(--kll-accent-strong);
+  color: var(--kll-on-accent);
 }

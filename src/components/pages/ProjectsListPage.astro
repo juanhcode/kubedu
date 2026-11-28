@@ -266,21 +266,21 @@ function levelsInRange(range: { from: Difficulty; to: Difficulty }): Difficulty[
   }
 
   .kll-difficulty__level--beginner {
-    --diff-bg: #0f2a1b;
-    --diff-fg: #6fd99a;
-    --diff-border: #1f6c43;
+    --diff-bg: var(--kll-success-bg);
+    --diff-fg: var(--kll-success);
+    --diff-border: var(--kll-success-border);
   }
 
   .kll-difficulty__level--intermediate {
-    --diff-bg: #2a2510;
-    --diff-fg: #e0c86a;
-    --diff-border: #6c5c1f;
+    --diff-bg: var(--kll-warn-bg);
+    --diff-fg: var(--kll-warn);
+    --diff-border: var(--kll-warn-border);
   }
 
   .kll-difficulty__level--advanced {
-    --diff-bg: #2a1414;
-    --diff-fg: #f08a8a;
-    --diff-border: #6c1f1f;
+    --diff-bg: var(--kll-danger-bg);
+    --diff-fg: var(--kll-danger);
+    --diff-border: var(--kll-danger-border);
   }
 
   /* Texto accesible del rango completo para lectores de pantalla. */

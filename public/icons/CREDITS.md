@@ -31,3 +31,21 @@ Respeta siempre las directrices de marca de cada proyecto.
   directrices de marca de la CNCF / The Linux Foundation.
 
 Última actualización: tarea 30.1 (sistema de iconos oficiales de tecnologías).
+
+## `cncf/` — logos oficiales del CNCF Artwork
+
+Los SVG de `public/icons/cncf/` se descargaron del repositorio oficial
+[`cncf/artwork`](https://github.com/cncf/artwork), ruta
+`projects/<proyecto>/icon/color/<proyecto>-icon-color.svg`, y se sirven
+localmente. Se usan solo para identificar cada tecnología en la portada
+(sección "landscape" y diagrama de clúster), respetando las directrices de
+marca de la CNCF / The Linux Foundation.
+
+Proyectos: Argo, Backstage, cert-manager, Cilium, containerd, CoreDNS,
+Crossplane, Envoy, etcd, Falco, Flux, Harbor, Helm, Istio, Jaeger, KEDA,
+Kubernetes, Kyverno, Linkerd, OpenTelemetry, Prometheus y Thanos.
+
+## Fuentes
+
+IBM Plex Sans e IBM Plex Mono (SIL Open Font License 1.1), autoalojadas vía
+los paquetes npm `@fontsource/ibm-plex-sans` y `@fontsource/ibm-plex-mono`.

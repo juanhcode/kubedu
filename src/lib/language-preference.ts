@@ -1,5 +1,5 @@
 /**
- * Preferencia de idioma de Kubedu (Language_Preference) para Guest.
+ * Preferencia de idioma de Lumen (Language_Preference) para Guest.
  *
  * Este módulo aísla TODA la interacción con `localStorage` relativa a la
  * preferencia de idioma: una **clave única** `kubedu:lang` cuyo valor es el

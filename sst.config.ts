@@ -1,11 +1,11 @@
 /// <reference path="./.sst/platform/config.d.ts" />
 
 /**
- * sst.config.ts — Infraestructura de Kubedu en AWS (SST v3/v4).
+ * sst.config.ts — Infraestructura de Lumen en AWS (SST v3/v4).
  *
  * NOTA: el `name` del app se mantiene como "lumen" a proposito. Es el
  * identificador INTERNO del stack de SST (no es visible para usuarios; la marca
- * publica es "Kubedu"). Cambiarlo crearia un stack nuevo (otro dominio
+ * publica es "Lumen"). Cambiarlo crearia un stack nuevo (otro dominio
  * CloudFront, otra tabla DynamoDB) y abandonaria el actual, rompiendo el
  * callback de GitHub. Por estabilidad de la infraestructura ya desplegada, el
  * identificador del stack permanece.

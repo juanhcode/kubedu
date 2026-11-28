@@ -71,9 +71,9 @@ const stepNumber = typeof index === 'number' ? index + 1 : undefined;
   .lab-step {
     margin: 1.5rem 0;
     padding: 1rem 1.1rem;
-    border: 1px solid #30363d;
+    border: 1px solid var(--kll-border);
     border-radius: 10px;
-    background: #161b22;
+    background: var(--kll-bg-elevated);
   }
 
   .lab-step__header {
@@ -91,9 +91,9 @@ const stepNumber = typeof index === 'number' ? index + 1 : undefined;
     width: 1.6rem;
     height: 1.6rem;
     border-radius: 50%;
-    background: #0d1117;
-    border: 1px solid #30363d;
-    color: #58a6ff;
+    background: var(--kll-bg);
+    border: 1px solid var(--kll-border);
+    color: var(--kll-accent);
     font-family:
       ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
     font-size: 0.85rem;
@@ -104,7 +104,7 @@ const stepNumber = typeof index === 'number' ? index + 1 : undefined;
   .lab-step__instruction {
     margin: 0;
     padding-top: 0.15rem;
-    color: #e6edf3;
+    color: var(--kll-text);
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -118,8 +118,8 @@ const stepNumber = typeof index === 'number' ? index + 1 : undefined;
   .lab-step__expected {
     margin-top: 0.75rem;
     padding: 0.6rem 0.85rem;
-    background: #0d1a12;
-    border: 1px solid #238636;
+    background: var(--kll-success-bg);
+    border: 1px solid var(--kll-success-border);
     border-radius: 8px;
   }
 
@@ -129,13 +129,13 @@ const stepNumber = typeof index === 'number' ? index + 1 : undefined;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #3fb950;
+    color: var(--kll-success);
   }
 
   .lab-step__expected-text {
     margin: 0;
     font-size: 0.9rem;
     line-height: 1.5;
-    color: #c9d1d9;
+    color: var(--kll-text);
   }
 </style>

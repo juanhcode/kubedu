@@ -1,0 +1,315 @@
+---
+/**
+ * ContributePage.astro — Página pública /contribute (es) y /en/contribute (en).
+ *
+ * El formulario NO se envía a Lumen: es un GET a la página "nuevo issue" de
+ * GitHub con la plantilla `propuesta-contenido.yml` y sus campos rellenos
+ * (ver src/lib/contribute.ts). El autor crea el issue con su propia cuenta,
+ * así que no hay tokens en el servidor y funciona sin JavaScript; el script
+ * solo añade el título "[Propuesta] <tema>".
+ *
+ * Los valores de los <select> son los textos EXACTOS de la plantilla (en
+ * español) aunque la etiqueta visible esté traducida.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, type Locale } from '../../i18n';
+import {
+  CONTRIBUTION_REPO,
+  PROPOSAL_TEMPLATE,
+  PROPOSAL_TYPES,
+  PROPOSAL_DIFFICULTIES,
+} from '../../lib/contribute';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const repoUrl = `https://github.com/${CONTRIBUTION_REPO}`;
+const typeLabels = [
+  t(locale, 'contribute.form.type.module'),
+  t(locale, 'contribute.form.type.project'),
+  t(locale, 'contribute.form.type.improve'),
+];
+const steps = [1, 2, 3, 4] as const;
+---
+
+<BaseLayout title={t(locale, 'contribute.title')} description={t(locale, 'contribute.description')}>
+  <div class="contribute">
+    <header class="contribute__header">
+      <h1>{t(locale, 'contribute.heading')}</h1>
+      <p class="contribute__intro">{t(locale, 'contribute.intro')}</p>
+    </header>
+
+    <div class="contribute__grid">
+      <section class="contribute__how" aria-labelledby="contribute-how">
+        <h2 id="contribute-how">{t(locale, 'contribute.steps.title')}</h2>
+        <ol class="pipeline">
+          {
+            steps.map((n) => (
+              <li class="pipeline__step">
+                <span class="pipeline__n" aria-hidden="true">{n}</span>
+                <div>
+                  <h3>{t(locale, `contribute.steps.${n}.title`)}</h3>
+                  <p>{t(locale, `contribute.steps.${n}.text`)}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <ul class="contribute__links">
+          <li><a href={`${repoUrl}/blob/main/docs/content-standards.md`}>{t(locale, 'contribute.standards')}</a></li>
+          <li><a href={`${repoUrl}/blob/main/CONTRIBUTING.md`}>{t(locale, 'contribute.guide')}</a></li>
+        </ul>
+      </section>
+
+      <form
+        class="proposal"
+        action={`${repoUrl}/issues/new`}
+        method="get"
+        target="_blank"
+        rel="noopener"
+        data-proposal
+        aria-labelledby="proposal-title"
+      >
+        <h2 id="proposal-title">{t(locale, 'contribute.form.title')}</h2>
+        <input type="hidden" name="template" value={PROPOSAL_TEMPLATE} />
+        <input type="hidden" name="title" value="" data-proposal-title />
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="p-tipo">{t(locale, 'contribute.form.type')}</label>
+          <select class="auth-field__input" id="p-tipo" name="tipo" required>
+            {PROPOSAL_TYPES.map((value, i) => <option value={value}>{typeLabels[i]}</option>)}
+          </select>
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="p-tema">{t(locale, 'contribute.form.topic')}</label>
+          <input
+            class="auth-field__input"
+            id="p-tema"
+            name="tema"
+            required
+            maxlength="120"
+            placeholder={t(locale, 'contribute.form.topicPlaceholder')}
+          />
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="p-objetivo">{t(locale, 'contribute.form.objective')}</label>
+          <textarea
+            class="auth-field__input"
+            id="p-objetivo"
+            name="objetivo"
+            rows="3"
+            required
+            placeholder={t(locale, 'contribute.form.objectivePlaceholder')}
+          ></textarea>
+        </div>
+
+        <fieldset class="proposal__difficulty">
+          <legend class="auth-field__label">{t(locale, 'contribute.form.difficulty')}</legend>
+          <div class="kll-segmented">
+            {
+              PROPOSAL_DIFFICULTIES.map((d, i) => (
+                <label class="proposal__radio">
+                  <input type="radio" name="dificultad" value={d} checked={i === 0} />
+                  <span>{t(locale, `difficulty.${d.toLowerCase() as Lowercase<typeof d>}`)}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="p-lab">{t(locale, 'contribute.form.lab')}</label>
+          <textarea
+            class="auth-field__input"
+            id="p-lab"
+            name="lab"
+            rows="4"
+            required
+            placeholder={t(locale, 'contribute.form.labPlaceholder')}
+          ></textarea>
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="p-challenge">{t(locale, 'contribute.form.challenge')}</label>
+          <textarea class="auth-field__input" id="p-challenge" name="challenge" rows="2"></textarea>
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-field__label" for="p-autor">{t(locale, 'contribute.form.about')}</label>
+          <textarea
+            class="auth-field__input"
+            id="p-autor"
+            name="autor"
+            rows="2"
+            placeholder={t(locale, 'contribute.form.aboutPlaceholder')}
+          ></textarea>
+        </div>
+
+        <button class="auth-submit" type="submit">{t(locale, 'contribute.form.submit')}</button>
+        <p class="proposal__note">{t(locale, 'contribute.form.note')}</p>
+      </form>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLFormElement>('[data-proposal]').forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', () => {
+        const tema = (form.elements.namedItem('tema') as HTMLInputElement).value.trim();
+        const title = form.querySelector<HTMLInputElement>('[data-proposal-title]');
+        if (title) title.value = tema ? `[Propuesta] ${tema}` : '';
+        // Los campos vacíos no se envían para no ensuciar la URL.
+        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((el) => {
+          el.disabled = el.type !== 'radio' && el.value.trim() === '';
+        });
+        setTimeout(() => form.querySelectorAll<HTMLInputElement>('[disabled]').forEach((el) => (el.disabled = false)));
+      });
+    });
+  }
+  setup();
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style>
+  .contribute__header {
+    max-width: 44rem;
+    margin-bottom: var(--kll-space-6);
+  }
+  .contribute__intro {
+    color: var(--kll-text-muted);
+    font-size: 1.05rem;
+  }
+  .contribute__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--kll-space-6);
+    align-items: start;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 0 0 var(--kll-space-4);
+  }
+
+  /* Pipeline vertical: los pasos SON una secuencia, por eso van numerados. */
+  .pipeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .pipeline::before {
+    content: '';
+    position: absolute;
+    left: 0.95rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 1px;
+    background: var(--kll-border-strong);
+  }
+  .pipeline__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: var(--kll-space-3);
+    padding-bottom: var(--kll-space-4);
+  }
+  .pipeline__n {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--kll-bg);
+    border: 1px solid var(--kll-accent);
+    color: var(--kll-accent);
+    font-family: var(--kll-font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .pipeline h3 {
+    font-size: 1rem;
+    margin: 0.2rem 0 0.25rem;
+  }
+  .pipeline p {
+    margin: 0;
+    color: var(--kll-text-muted);
+    font-size: 0.93rem;
+  }
+  .contribute__links {
+    list-style: none;
+    padding: 0;
+    margin: var(--kll-space-2) 0 0;
+    display: grid;
+    gap: var(--kll-space-2);
+    font-size: 0.93rem;
+  }
+
+  .proposal {
+    display: grid;
+    gap: var(--kll-space-3);
+    padding: var(--kll-space-5);
+    background: var(--kll-bg-elevated);
+    border: 1px solid var(--kll-border);
+    border-radius: var(--kll-radius-lg);
+  }
+  .proposal h2 {
+    margin-bottom: 0;
+  }
+  .proposal textarea {
+    resize: vertical;
+  }
+  .proposal__difficulty {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .proposal__difficulty .kll-segmented {
+    justify-self: start;
+  }
+  .proposal__radio {
+    position: relative;
+    cursor: pointer;
+  }
+  .proposal__radio input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .proposal__radio span {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--kll-radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--kll-text-muted);
+  }
+  .proposal__radio input:checked + span {
+    background: var(--kll-accent-strong);
+    color: var(--kll-on-accent);
+  }
+  .proposal__radio input:focus-visible + span {
+    outline: 2px solid var(--kll-accent);
+    outline-offset: 2px;
+  }
+  .proposal__note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--kll-text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .contribute__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

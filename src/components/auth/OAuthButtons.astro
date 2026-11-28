@@ -148,26 +148,21 @@ const lastLabel = t(locale, 'auth.oauth.last');
   .oauth__icon { flex: none; }
 
   /* Insignia "Último" del proveedor usado la última vez. */
-  .oauth__last {
-    position: absolute;
-    right: 0.6rem;
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--kll-accent);
-    background: var(--kll-hover);
-    padding: 0.1rem 0.4rem;
-    border-radius: 999px;
+  /* Las insignias van en línea tras el texto (antes eran absolutas y se
+     montaban sobre la etiqueta en pantallas estrechas). */
+  .oauth__last,
+  .oauth__soon {
+    flex: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--kll-radius-sm);
+    border: 1px solid var(--kll-border-strong);
+    color: var(--kll-text-muted);
   }
 
-  .oauth__soon {
-    position: absolute;
-    right: 0.6rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--kll-text-muted);
+  .oauth__last {
+    color: var(--kll-accent);
+    border-color: rgba(var(--kll-accent-rgb), 0.45);
   }
 </style>

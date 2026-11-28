@@ -225,16 +225,16 @@ export default function LearningPathList({
         .learning-path__notice {
           margin: 0;
           padding: 0.5rem 0.75rem;
-          border: 1px solid #f3cf9e;
-          border-radius: 0.5rem;
-          background: #fff4e5;
-          color: #8a4b00;
+          border: 1px solid var(--kll-warn-border);
+          border-radius: var(--kll-radius);
+          background: var(--kll-warn-bg);
+          color: var(--kll-warn);
           font-size: 0.875rem;
         }
 
         .learning-path__empty {
           margin: 0;
-          color: #555;
+          color: var(--kll-text-muted);
           font-size: 0.9375rem;
         }
 
@@ -256,10 +256,10 @@ export default function LearningPathList({
           align-items: center;
           gap: 0.75rem;
           width: 100%;
-          padding: 0.6rem 0.75rem;
-          border: 1px solid #e0e0e0;
-          border-radius: 0.5rem;
-          background: #fff;
+          padding: 0.7rem 0.85rem;
+          border: 1px solid var(--kll-border);
+          border-radius: var(--kll-radius);
+          background: var(--kll-bg-elevated);
           color: inherit;
           text-decoration: none;
           transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -267,13 +267,14 @@ export default function LearningPathList({
 
         .learning-path__link:hover,
         .learning-path__link:focus-visible {
-          border-color: #326ce5;
+          border-color: var(--kll-border-strong);
+          background: var(--kll-hover);
           text-decoration: none;
         }
 
         .learning-path__item--suggested .learning-path__link {
-          border-color: #326ce5;
-          box-shadow: 0 0 0 1px #326ce5 inset;
+          border-color: var(--kll-accent-strong);
+          box-shadow: 0 0 0 1px var(--kll-accent-strong) inset;
         }
 
         .learning-path__order {
@@ -284,8 +285,10 @@ export default function LearningPathList({
           width: 1.75rem;
           height: 1.75rem;
           border-radius: 50%;
-          background: #f0f0f0;
-          color: #1a1a1a;
+          border: 1px solid var(--kll-border-strong);
+          background: var(--kll-bg);
+          color: var(--kll-text-muted);
+          font-family: var(--kll-font-mono);
           font-size: 0.8125rem;
           font-weight: 600;
           font-variant-numeric: tabular-nums;
@@ -294,7 +297,7 @@ export default function LearningPathList({
         .learning-path__title {
           flex: 1 1 auto;
           font-weight: 600;
-          color: #1a1a1a;
+          color: var(--kll-text);
         }
 
         .difficulty-badge {
@@ -308,21 +311,21 @@ export default function LearningPathList({
         }
 
         .difficulty-badge--beginner {
-          color: #146c43;
-          background: #eafaf0;
-          border-color: #a8e0bf;
+          color: var(--kll-success);
+          background: var(--kll-success-bg);
+          border-color: var(--kll-success-border);
         }
 
         .difficulty-badge--intermediate {
-          color: #8a4b00;
-          background: #fff4e5;
-          border-color: #f3cf9e;
+          color: var(--kll-warn);
+          background: var(--kll-warn-bg);
+          border-color: var(--kll-warn-border);
         }
 
         .difficulty-badge--advanced {
-          color: #a11650;
-          background: #fdeef4;
-          border-color: #f3b9d2;
+          color: var(--kll-danger);
+          background: var(--kll-danger-bg);
+          border-color: var(--kll-danger-border);
         }
 
         /* Insignias de estado de progreso. Son estados (no categorías de
@@ -340,8 +343,8 @@ export default function LearningPathList({
           font-weight: 600;
           line-height: 1.4;
           white-space: nowrap;
-          color: var(--status-fg, #1a1a1a);
-          background: var(--status-bg, #f0f0f0);
+          color: var(--status-fg, var(--kll-text));
+          background: var(--status-bg, var(--kll-bg-sunken));
         }
 
         .status-badge__dot {
@@ -353,29 +356,29 @@ export default function LearningPathList({
         }
 
         .status-badge--no-iniciado {
-          --status-bg: #f0f0f0;
-          --status-fg: #555;
-          --status-border: #cfcfcf;
-          --status-accent: #9e9e9e;
+          --status-bg: var(--kll-bg-sunken);
+          --status-fg: var(--kll-text-muted);
+          --status-border: var(--kll-border-strong);
+          --status-accent: var(--kll-text-muted);
         }
 
         .status-badge--en-progreso {
-          --status-bg: #e8f0fe;
-          --status-fg: #1a4fbf;
-          --status-border: #a8c3f5;
-          --status-accent: #326ce5;
+          --status-bg: rgba(var(--kll-accent-rgb), 0.1);
+          --status-fg: var(--kll-accent);
+          --status-border: rgba(var(--kll-accent-rgb), 0.45);
+          --status-accent: var(--kll-accent-strong);
         }
 
         .status-badge--completado {
-          --status-bg: #eafaf0;
-          --status-fg: #146c43;
-          --status-border: #a8e0bf;
-          --status-accent: #1f9d57;
+          --status-bg: var(--kll-success-bg);
+          --status-fg: var(--kll-success);
+          --status-border: var(--kll-success-border);
+          --status-accent: var(--kll-success);
         }
 
         .learning-path__challenge {
           flex: none;
-          color: #146c43;
+          color: var(--kll-success);
           font-weight: 700;
         }
 
@@ -383,21 +386,19 @@ export default function LearningPathList({
           flex: none;
           padding: 0.1em 0.5em;
           border-radius: 999px;
-          background: #326ce5;
-          color: #fff;
-          font-size: 0.6875rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.03em;
+          background: var(--kll-accent-strong);
+          color: var(--kll-on-accent);
+          font-size: 0.75rem;
+          font-weight: 600;
         }
 
         .learning-path__excluded {
           padding: 0.6rem 0.75rem;
-          border: 1px dashed #cfcfcf;
-          border-radius: 0.5rem;
-          background: #fafafa;
+          border: 1px dashed var(--kll-border-strong);
+          border-radius: var(--kll-radius);
+          background: var(--kll-bg-sunken);
           font-size: 0.875rem;
-          color: #555;
+          color: var(--kll-text-muted);
         }
 
         .learning-path__excluded-title {
